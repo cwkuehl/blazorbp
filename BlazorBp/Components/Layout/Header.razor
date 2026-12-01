@@ -16,10 +16,10 @@ else
   {
     <EditForm Enhance method="post" Model="Model" OnSubmit="Submit" FormName="formheader">
       <button class="btn btn-outline-secondary btn-sm" type="submit" value="undo" name="Model" title="Rückgängig">
-        <i class="bi bi-arrow-left-nav-menu"></i> (@AnzahlUndo)
+        <i class="bi bi-arrow-left-nav-menu"></i> (@AnzahlUndo) @MeldungUndo @* Session-ID: @userDaten.SessionId *@
       </button>
       <button class="btn btn-outline-secondary btn-sm" type="submit" value="redo" name="Model" title="Wiederherstellen">
-        <i class="bi bi-arrow-right-nav-menu"></i> (@AnzahlRedo)
+        <i class="bi bi-arrow-right-nav-menu"></i> (@AnzahlRedo) @MeldungRedo
       </button>
     </EditForm>
   }
@@ -43,6 +43,12 @@ else
 
   /// <summary>Betroffene Größe des Redo-Stacks.</summary>
   private int AnzahlRedo = 0;
+
+  /// <summary>Meldung von Undo-Operation.</summary>
+  private string? MeldungUndo = null;
+
+  /// <summary>Meldung von Redo-Operation.</summary>
+  private string? MeldungRedo = null;
 
   [SupplyParameterFromForm]
   private string? Model { get; set; }
@@ -74,21 +80,29 @@ else
     if (Model == "undo")
     {
       // Rückgängig machen
-      if (undoService.Undo(userDaten))
+      MeldungUndo = null;
+      var (ok, meldung) = undoService.Undo(userDaten);
+      if (ok)
       {
         // Aktualisieren der aktuellen Seite.
         HttpContext.Session?.SetFormRefresh();
         navigation.NavigateTo(HttpContext.Request.Path, true);
       }
+      if (!string.IsNullOrEmpty(meldung))
+        MeldungUndo = meldung;
     }
     else if (Model == "redo")
     {
       // Wiederherstellen.
-      if (undoService.Redo(userDaten))
+      MeldungRedo = null;
+      var (ok, meldung) = undoService.Redo(userDaten);
+      if (ok)
       {
         HttpContext.Session?.SetFormRefresh();
         navigation.NavigateTo(HttpContext.Request.Path, true);
       }
+      if (!string.IsNullOrEmpty(meldung))
+        MeldungRedo = meldung;
     }
   }
 }

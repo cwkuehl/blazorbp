@@ -16,25 +16,25 @@ public class BlazorBpUndoService : IUndoService
   /// Letztes Kommando rückgängig machen.
   /// </summary>
   /// <param name="ud">Betroffene Benutzerdaten.</param>
-  /// <returns>True, wenn es ein letztes Kommando gab, das erfolgreich rückgängig gemacht werden konnte, sonst false.</returns>
-  public bool Undo(UserDaten ud)
+  /// <returns>True, wenn es ein letztes Kommando gab, das erfolgreich rückgängig gemacht werden konnte, sonst false. Evtl. Fehlermeldung.</returns>
+  public (bool Ok, string? Meldung) Undo(UserDaten ud)
   {
-    // TODO Session-spezifisches Undo.
+    // Session-spezifisches Undo.
     var daten = new CSBP.Services.Base.ServiceDaten(ud);
     var r = CSBP.Services.Factory.FactoryService.LoginService.Undo(daten);
-    return r.Ok && r.Ergebnis;
+    return (r.Ok && r.Ergebnis, r.GetErrors());
   }
 
   /// <summary>
   /// Letztes rückgängig gemachtes Kommando wiederherstellen.
   /// </summary>
   /// <param name="ud">Betroffene Benutzerdaten.</param>
-  /// <returns>True, wenn es ein letztes Kommando gab, das erfolgreich wiederhergestellt werden konnte, sonst false.</returns>
-  public bool Redo(UserDaten ud)
+  /// <returns>True, wenn es ein letztes Kommando gab, das erfolgreich wiederhergestellt werden konnte, sonst false. Evtl. Fehlermeldung.</returns>
+  public (bool Ok, string? Meldung) Redo(UserDaten ud)
   {
     // Implementation for redoing the last undone command.
     var daten = new CSBP.Services.Base.ServiceDaten(ud);
     var r = CSBP.Services.Factory.FactoryService.LoginService.Redo(daten);
-    return r.Ok && r.Ergebnis;
+    return (r.Ok && r.Ergebnis, r.GetErrors());
   }
 }

@@ -15,21 +15,21 @@ public class UndoService : IUndoService
   /// Letztes Kommando rückgängig machen.
   /// </summary>
   /// <param name="ud">Betroffene Benutzerdaten.</param>
-  /// <returns>True, wenn es ein letztes Kommando gab, das erfolgreich rückgängig gemacht werden konnte, sonst false.</returns>
-  public bool Undo(UserDaten ud)
+  /// <returns>True, wenn es ein letztes Kommando gab, das erfolgreich rückgängig gemacht werden konnte, sonst false. Evtl. Fehlermeldung.</returns>
+  public (bool Ok, string? Meldung) Undo(UserDaten ud)
   {
     // Implementation for undoing the last command.
-    return false;
+    return (false, null);
   }
 
   /// <summary>
   /// Letztes rückgängig gemachtes Kommando wiederherstellen.
   /// </summary>
   /// <param name="ud">Betroffene Benutzerdaten.</param>
-  /// <returns>True, wenn es ein letztes Kommando gab, das erfolgreich wiederhergestellt werden konnte, sonst false.</returns>
-  public bool Redo(UserDaten ud)
+  /// <returns>True, wenn es ein letztes Kommando gab, das erfolgreich wiederhergestellt werden konnte, sonst false. Evtl. Fehlermeldung.</returns>
+  public (bool Ok, string? Meldung) Redo(UserDaten ud)
   {
     // Implementation for redoing the last undone command.
-    return false;
+    return (false, null);
   }
 }

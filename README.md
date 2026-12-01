@@ -51,6 +51,7 @@ Folgende Funktionen sind implementiert:
 - rechtsbündige Spalten,
 - Umschalten zwischen Dark und Light Mode per Link.
 - Automatische Größenanpassung der Formulare (font size scaling in html-tag).
+- Session-spezifische Undo-Redo-Funktionalität.
 - Aktualisieren des Dialogs bei Undo und Redo, z.B. TB100.
 - Starten von asynchronen, länger laufenden Aufgaben, z.B. WP200.
 - Abrufen von Status-Meldungen bei länger laufenden Aufgaben.
@@ -60,7 +61,6 @@ Folgende Funktionen sind implementiert:
 - Für den internen HTTPS-Login wird `Security:LocalhostCertificateSha256` als SHA-256-Fingerabdruck des localhost-Zertifikats geprüft. Den Fingerabdruck in [appsettings.json](./BlazorBp/appsettings.json) nach jeder Zertifikatserneuerung aktualisieren. Für alle anderen Hosts bleibt die normale TLS-Zertifikatsprüfung aktiv.
 
 TODO Folgende Funktionen sind noch nicht implementiert:
-- dotnet new razorclasslib -o BlazorBp.Components, Vererbung der Component-Klasse,
 - Postback mit abhängigen Auswahllisten,
 - Meldungen und Entscheidungen,
 - TagHelper-Implementierung für Email, File, Time, Bust mit Demo-Seite,
