@@ -83,6 +83,9 @@ public class WP200Model : PageModelBase
     SetMandatoryHiddenReadonly(nameof(Konfiguration), false, false, false, false);
     SetMandatoryHiddenReadonly(nameof(Berechnen), false, false, false, false);
     SetMandatoryHiddenReadonly(nameof(Status), false, false, true, false);
+    SetMandatoryHiddenReadonly(nameof(Chart), false, false, false, false);
+    SetMandatoryHiddenReadonly(nameof(Floppy), false, true, false, false);
+    SetMandatoryHiddenReadonly(nameof(Refresh), false, false, false, false);
     SetMandatoryHiddenReadonly(nameof(Schliessen), false, false, false, false);
   }
 }
