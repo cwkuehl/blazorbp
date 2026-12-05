@@ -39,6 +39,13 @@ public static class DownloadData
       ServiceErgebnis<string>? r = null;
       switch (page)
       {
+        case "AD200":
+          {
+            var rm = BlazorComponentBaseStatic.ReadFormularFormModel<TableModelBase<AD200Model>>(s, page, id)?.ReadModel;
+            var sv = sp.GetService(typeof(IAddressService)) as IAddressService;
+            r = sv?.GetCsvString(daten, page, rm);
+            break;
+          }
         case "AG100":
           {
             var rm = BlazorComponentBaseStatic.ReadFormularTableModel<TableModelBase<AG100TableRowModel>>(s, page, id)?.ReadModel;

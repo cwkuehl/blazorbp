@@ -96,6 +96,7 @@ public class FormsModule : IFormModule
       { "AD110", new Formular { Action = "ad110", Area = "ad", Name = "Person" } },
       { "AD120", new Formular { Action = "ad120", Area = "ad", Name = "Geburtstage" } },
       { "AD130", new Formular { Action = "ad130", Area = "ad", Name = "Adressen" } },
+      { "AD200", new Formular { Action = "ad200", Area = "ad", Name = "Adresse-Schnittstelle" } },
       { "AG100", new Formular { Action = "ag100", Area = "ag", Name = "Mandanten" } },
       //// { "AG110", new Formular { Action = "ag110", Area = "ag", Name = "Mandant" } },
       { "AG200", new Formular { Action = "ag200", Area = "ag", Name = "Benutzer" } },

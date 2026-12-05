@@ -333,7 +333,11 @@ public static partial class Funktionen
     if (zufall)
       sb.Append('_').Append(NextRandom(1000, 10000));
     if (!string.IsNullOrEmpty(endung))
-      sb.Append('.').Append(endung);
+    {
+      if (!endung.StartsWith('.'))
+        sb.Append('.');
+      sb.Append(endung);
+    }
     return sb.ToString();
   }
 
