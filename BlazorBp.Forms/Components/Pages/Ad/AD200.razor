@@ -15,10 +15,10 @@
   <div class="row mt-1 g-0">
   </div>
   <div class="row mt-1 g-0">
-    <LabelInputValid AutoPostback="" type="checkbox" For="@(() => Model!.Loeschen)" VerticalColClass="form-group col"/>
   </div>
   <div class="row mt-1 g-0">
-    <input type="file" class="btn btn-secondary col-md-6" value="" name="filehochladen" id="filehochladen"/>
+    <input type="file" class="btn btn-secondary col-md-4" value="" name="filehochladen" id="filehochladen"/>
+    <LabelInputValid AutoPostback="" type="checkbox" NoLabel="true" TrailingLabel="true" For="@(() => Model!.Loeschen)" VerticalColClass="form-group col-md-2 ms-1"/>
     <SubmitButton class="btn btn-secondary col-md-2 ms-1" For="@(() => Model!.Importieren)"/>
   </div>
   <div class="modal-footer mt-2">

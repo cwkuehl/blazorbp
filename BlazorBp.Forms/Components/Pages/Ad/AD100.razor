@@ -152,7 +152,7 @@
     if (submit == nameof(Model.Floppy))
     {
       // Formular AD200 Adresse-Schnittstelle aufrufen.
-      var id2 = $"{Formular.ToShortString(DialogTypeEnum.New)}_{Guid.NewGuid().ToString()}";
+      var id2 = $"{Formular.ToShortString(DialogTypeEnum.Without)}_{Guid.NewGuid().ToString()}";
       var f = OpenFormular("AD200", id2);
       if (f != null)
         OpenFormular(f);
