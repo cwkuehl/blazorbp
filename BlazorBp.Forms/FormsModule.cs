@@ -5,6 +5,7 @@
 namespace BlazorBp.Forms;
 
 using BlazorBp.Forms.Auth;
+using BlazorBp.Forms.Base;
 using BlazorBp.Forms.Components.Pages;
 using BlazorBp.Forms.Undo;
 using BlazorSpa.Base;
@@ -17,6 +18,7 @@ using CSBP.Services.Base;
 using CSBP.Services.Factory;
 using CSBP.Services.Resources;
 using Microsoft.AspNetCore.Builder;
+using Microsoft.AspNetCore.Diagnostics.HealthChecks;
 using Microsoft.AspNetCore.Http;
 using Microsoft.Extensions.DependencyInjection;
 
@@ -148,12 +150,15 @@ public class FormsModule : IFormModule
     var temppath = builder.Configuration["App:TempPath"].TrimNull();
     BlazorSpa.Base.SpaBase.SetValues(sharedpath, temppath);
     BlazorSpa.Base.Services.StatusTask.Aufraeumen();
+    builder.Services.AddHealthChecks()
+      .AddCheck<DatabaseHealthCheck>("database");
   }
 
   /// <summary>App-Konfiguration ergänzen, z.B. mit MapGet.</summary>
   /// <param name="app">Betroffene WebApplication.</param>
   public void ConfigureApp(WebApplication app)
   {
+    app.MapHealthChecks("/health", new HealthCheckOptions());
   }
 
   /// <summary>Liefert eine Funktion zum Erzeugen von CSV-Dateien.</summary>
