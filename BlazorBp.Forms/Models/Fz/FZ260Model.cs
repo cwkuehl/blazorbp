@@ -130,7 +130,7 @@ public class FZ260Model : PageModelBase
       Datum = DateTime.Today;
     }
     SetMandatoryHiddenReadonly(nameof(Fahrrad), true, false, mode != New, false);
-    SetMandatoryHiddenReadonly(nameof(Datum), true, false, mode != New, false);
+    SetMandatoryHiddenReadonly(nameof(Datum), true, false, mode != New && mode != Copy, false);
     SetMandatoryHiddenReadonly(nameof(UnterNr), false, false, true, false);
     SetMandatoryHiddenReadonly(nameof(Zaehler), false, false, mode == Delete, false);
     SetMandatoryHiddenReadonly(nameof(Km), true, false, mode == Delete, mode == New || mode == Edit);

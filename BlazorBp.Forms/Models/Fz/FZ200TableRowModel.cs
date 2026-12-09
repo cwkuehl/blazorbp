@@ -8,7 +8,6 @@ using System.ComponentModel.DataAnnotations;
 using BlazorSpa.Core.Base;
 using CSBP.Services.Apis.Models;
 using CSBP.Services.Base;
-using static BlazorSpa.Core.Base.DialogTypeEnum;
 
 /// <summary>
 /// Model-Klasse für eine Zeile in der Tabelle von Formular FZ200 Fahrräder.
@@ -49,6 +48,7 @@ public class FZ200TableRowModel : TableRowModelBase
 
   /// <summary>Kopiert die Werte aus einem Model.</summary>
   /// <param name="m">Zu kopierendes Model.</param>
+  /// <returns>Das kopierte Model.</returns>
   public static FZ200TableRowModel From(FzFahrrad m)
   {
     return new FZ200TableRowModel

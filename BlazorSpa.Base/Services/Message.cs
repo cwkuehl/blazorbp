@@ -69,7 +69,7 @@ public class Message
   {
     get
     {
-      if (Parameter == null)
+      if (Parameter == null || Parameter.Length <= 0)
         return Text; // reiner Text
       return string.Format(Text ?? "", Parameter);
     }

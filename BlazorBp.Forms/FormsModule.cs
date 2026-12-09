@@ -48,6 +48,7 @@ public class FormsModule : IFormModule
         new("Personen / Adressen", "Personen bearbeiten", "/ad/ad100", "bi bi-dot-nav-menu"),
         new("Fahrradstände", "Fahrradstände bearbeiten", "/fz/fz250", "bi bi-dot-nav-menu"),
         new("Fahrräder", "Fahrräder bearbeiten", "/fz/fz200", "bi bi-dot-nav-menu"),
+        new("Autoren", "Autoren bearbeiten", "/fz/fz300", "bi bi-dot-nav-menu"),
         new("Statistik", "Statistik", "/fz/fz100", "bi bi-dot-nav-menu"),
       ]),
       new MainMenu("Haushalt", 130, "submenubudget", "bi bi-person-nav-menu", true, [], [
@@ -107,6 +108,8 @@ public class FormsModule : IFormModule
       { "EN100", new Formular { Action = "en100", Area = "en", Name = "Abfrage-Parameter" } },
       { "FZ100", new Formular { Action = "fz100", Area = "fz", Name = "Statistik" } },
       { "FZ200", new Formular { Action = "fz200", Area = "fz", Name = "Fahrräder" } },
+      { "FZ300", new Formular { Action = "fz300", Area = "fz", Name = "Autoren" } },
+      { "FZ310", new Formular { Action = "fz310", Area = "fz", Name = "Autor" } },
       { "FZ250", new Formular { Action = "fz250", Area = "fz", Name = "Fahrradstände" } },
       { "FZ700", new Formular { Action = "fz700", Area = "fz", Name = "Notizen" } },
       { "HH100", new Formular { Action = "hh100", Area = "hh", Name = "Perioden" } },

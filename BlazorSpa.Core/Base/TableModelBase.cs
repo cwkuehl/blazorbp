@@ -25,6 +25,7 @@ public class TableModelBase<T>
     new("10", "10"),
     new("15", "15"),
     new("20", "20"),
+    new("50", "50"),
   };
 
   /// <summary>Holt oder setzt die eindeutige Nummer des Models.</summary>
