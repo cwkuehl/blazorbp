@@ -31,6 +31,7 @@ public class GladeParserTests
     // Generator.Generate($"{basepath}/AD/AD120Birthdays.glade", null, null, resfile, genpath);
     // Generator.Generate($"{basepath}/AD/AD130Addresses.glade", null, null, resfile, genpath);
     // Generator.Generate($"{basepath}/AD/AD200Interface.glade", null, null, resfile, genpath);
-    Generator.Generate($"{basepath}/FZ/FZ300Authors.glade", null, $"{basepath}/FZ/FZ310Author.glade", resfile, genpath);
+    // Generator.Generate($"{basepath}/FZ/FZ300Authors.glade", null, $"{basepath}/FZ/FZ310Author.glade", resfile, genpath);
+    Generator.Generate($"{basepath}/FZ/FZ320Series.glade", null, $"{basepath}/FZ/FZ330Series.glade", resfile, genpath);
   }
 }

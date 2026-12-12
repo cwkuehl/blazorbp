@@ -100,17 +100,6 @@
   /// <returns>True, wenn das Formular geschlossen werden soll, sonst false.</returns>
   protected override bool Submit(string? submit)
   {
-    if (Valid && submit == "OK")
-    {
-      var daten = ServiceDaten;
-      var r = new ServiceErgebnis(); // TODO xxxService.yyy(daten, Model.abc);
-      if (r != null)
-      {
-        Get(r);
-        if (r.Ok)
-          return true;
-      }
-    }
     if (submit == nameof(Model.Refresh))
       Refresh();
     if (submit == nameof(Model.Schliessen))
