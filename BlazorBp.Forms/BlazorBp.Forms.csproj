@@ -14,7 +14,7 @@
   <ItemGroup>
     <ProjectReference Include="..\BlazorSpa.Core\BlazorSpa.Core.csproj" />
     <ProjectReference Include="..\..\csbp\CSBP.Services\CSBP.Services.csproj" />
-    <PackageReference Include="Microsoft.AspNetCore.Components.Web" Version="10.0.12" />
+    <PackageReference Include="Microsoft.AspNetCore.Components.Web" Version="10.0.16" />
   </ItemGroup>
 
   <ItemGroup>
