@@ -22,30 +22,56 @@ else
   [Parameter]
   public int Sekunden { get; set; } = 30;
 
+  /// <summary>Holt oder setzt den Navigation-Manager.</summary>
   [Inject]
   NavigationManager Navigation { get; set; } = default!;
 
+  /// <summary>Holt oder setzt den HTTP-Context.</summary>
   [CascadingParameter]
   protected HttpContext HttpContext { get; set; } = default!;
 
-  // [SupplyParameterFromForm]
+  /// <summary>Holt oder setzt das betroffene Model.</summary>
   private string? Model { get; set; } = "";
 
+  /// <summary>Initialisiert die Komponente.</summary>
+  /// <returns>Einen Task, die die Initialisierung darstellt.</returns>
   protected override async Task OnInitializedAsync()
   {
-    // Wegen static SSR KEIN async! Das Model muss sofort vorhanden sein.
-    // if (Model == null)
-    //   Model = "nix";
+    AuthenticationStateProvider.AuthenticationStateChanged += OnAuthenticationStateChanged;
     var authState = await AuthenticationStateProvider.GetAuthenticationStateAsync();
-    var user = authState.User;
-    if (user?.Identity?.IsAuthenticated ?? false)
-    {
-      Model = user.Identity.Name;
-    }
+    SetModel(authState);
   }
-   private async Task Submit()
+
+  /// <summary>Behandelt das Absenden des Formulars.</summary>
+  /// <returns>Einen Task, der die Bearbeitung darstellt.</returns>
+  private async Task Submit()
   {
     await Task.Delay(1);
     Navigation.NavigateTo($"/auth/logout", true);
+  }
+
+  /// <summary>Behandelt Änderungen des Authentifizierungsstatus und aktualisiert das Model entsprechend.</summary>
+  /// <param name="authStateTask">Betroffener Task.</param>
+  private async void OnAuthenticationStateChanged(Task<AuthenticationState> authStateTask)
+  {
+    var authState = await authStateTask;
+    SetModel(authState);
+    await InvokeAsync(StateHasChanged);
+  }
+
+  /// <summary>Setzt das Model basierend auf dem Authentifizierungsstatus.</summary>
+  /// <param name="authState">Betroffener Status.</param>
+  private void SetModel(AuthenticationState authState)
+  {
+    var user = authState.User;
+    Model = user.Identity?.IsAuthenticated == true
+      ? user.Identity.Name
+      : null;
+  }
+
+  /// <summary>Räumt die Ressourcen auf.</summary>
+  public void Dispose()
+  {
+    AuthenticationStateProvider.AuthenticationStateChanged -= OnAuthenticationStateChanged;
   }
 }

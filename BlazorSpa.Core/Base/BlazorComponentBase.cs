@@ -172,7 +172,7 @@ public class BlazorComponentBase<T, TV> : LayoutComponentBase
       {
         if (!string.IsNullOrEmpty(msubmit))
         {
-          mvalid = ModalEditContext?.Validate() ?? false;
+          mvalid = ModalEditContext?.ValidateAsync().GetAwaiter().GetResult() ?? false;
           //// if (!mvalid)
           //// {
           ////   // Doppelte Meldungen verhindern.
@@ -764,7 +764,7 @@ public class BlazorComponentBase<T, TV> : LayoutComponentBase
       var submit = Model.Submit ?? "";
       if (!string.IsNullOrEmpty(submit))
       {
-        Valid = EditContext?.Validate() ?? false;
+        Valid = EditContext?.ValidateAsync().GetAwaiter().GetResult() ?? false;
         //// if (!valid)
         //// {
         ////   Doppelte Meldungen verhindern.

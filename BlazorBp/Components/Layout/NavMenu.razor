@@ -1,4 +1,5 @@
 ﻿@using BlazorSpa.Core.Modules
+@implements IDisposable
 @inject IEnumerable<IFormModule> FormModules
 @inject AuthenticationStateProvider AuthStateProvider
 
@@ -28,19 +29,44 @@
 <OpenForms/>
 
 @code {
+  /// <summary>Holt oder setzt, ob die Anwendung interaktiv ist.</summary>
   [Parameter]
   public bool Interactive { get; set; }
 
+  /// <summary>Holt oder setzt die sichtbaren Menüs.</summary>
   private List<MainMenu>? _visibleMenues;
 
+  /// <summary>Initialisiert die Komponente.</summary>
+  /// <returns>Eine Task, die die Initialisierung darstellt.</returns>
   protected override async Task OnInitializedAsync()
   {
     if (!Interactive)
       Funktionen.MachNichts();
+    AuthStateProvider.AuthenticationStateChanged += OnAuthenticationStateChanged;
     var authState = await AuthStateProvider.GetAuthenticationStateAsync();
+    UpdateVisibleMenus(authState);
+  }
+
+  /// <summary>
+  /// Handler für Änderungen des Authentifizierungsstatus. Aktualisiert die sichtbaren Menüs basierend auf dem neuen Status.
+  /// </summary>
+  /// <param name="authStateTask">Betroffener Task.</param>
+  private async void OnAuthenticationStateChanged(Task<AuthenticationState> authStateTask)
+  {
+    var authState = await authStateTask;
+    await InvokeAsync(() =>
+    {
+      UpdateVisibleMenus(authState);
+      StateHasChanged();
+    });
+  }
+
+  /// <summary>Aktualisiert die sichtbaren Menüs basierend auf dem Authentifizierungsstatus.</summary>
+  /// <param name="authState">Betroffener Authentifizierungsstatus.</param>
+  private void UpdateVisibleMenus(AuthenticationState authState)
+  {
     var user = authState.User;
     var isAuthenticated = user.Identity?.IsAuthenticated ?? false;
-
     _visibleMenues = FormModules
       .SelectMany(module => module.GetMainMenues())
       .Where(menu => isAuthenticated && (menu.RequiredRoles == null || !menu.RequiredRoles.Any() || menu.RequiredRoles.Any(user.IsInRole)))
@@ -54,5 +80,11 @@
       .OrderBy(menu => menu.SortOrder)
       .ThenBy(menu => menu.Key)
       .ToList();
+  }
+
+  /// <summary>Räumt die Ressourcen auf.</summary>
+  public void Dispose()
+  {
+    AuthStateProvider.AuthenticationStateChanged -= OnAuthenticationStateChanged;
   }
 }
