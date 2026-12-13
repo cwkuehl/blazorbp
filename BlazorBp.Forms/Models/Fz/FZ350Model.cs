@@ -17,7 +17,7 @@ using static BlazorSpa.Core.Base.DialogTypeEnum;
 [Serializable]
 public class FZ350Model : PageModelBase
 {
-  /// <summary>Holt oder setzt Nr..</summary>
+  /// <summary>Holt oder setzt Nr.</summary>
   [Display(Name = "Nr.", Description = "Buch-Nr.")]
   public string? Nummer { get; set; }
 
@@ -58,93 +58,81 @@ public class FZ350Model : PageModelBase
 
   /// <summary>Holt oder setzt Seriennummer.</summary>
   [Display(Name = "Seriennummer", Description = "Nr. innerhalb der Serie")]
-  //// [Required(ErrorMessage = "Seriennummer muss angegeben werden.")]
-  //// [MaxLength(255, ErrorMessage = "Seriennummer darf maximal {1} Zeichen lang sein.")]
+  [MaxLength(5, ErrorMessage = "Seriennummer darf maximal {1} Zeichen lang sein.")]
   public string? Seriennummer { get; set; }
 
   /// <summary>Holt oder setzt Seiten.</summary>
   [Display(Name = "Seiten", Description = "Anzahl der Seiten")]
-  //// [Required(ErrorMessage = "Seiten muss angegeben werden.")]
-  //// [MaxLength(255, ErrorMessage = "Seiten darf maximal {1} Zeichen lang sein.")]
+  [MaxLength(5, ErrorMessage = "Seiten darf maximal {1} Zeichen lang sein.")]
   public string? Seiten { get; set; }
+
+  /// <summary>Holt oder setzt die Liste von Sprachen.</summary>
+  public List<ListItem>? AuswahlSprache { get; set; }
 
   /// <summary>Holt oder setzt Sprache.</summary>
   [Display(Name = "Spr_ache", Description = "")]
-  //// [Required(ErrorMessage = "Sprache muss angegeben werden.")]
-  //// [MaxLength(255, ErrorMessage = "Sprache darf maximal {1} Zeichen lang sein.")]
-  public string? Sprache0 { get; set; }
-
-  /// <summary>Holt oder setzt Deutsch.</summary>
-  [Display(Name = "Deutsch", Description = "Deutsch")]
-  //// [Required(ErrorMessage = "Deutsch muss angegeben werden.")]
-  //// [MaxLength(255, ErrorMessage = "Deutsch darf maximal {1} Zeichen lang sein.")]
-  public string? Sprache1 { get; set; }
-
-  /// <summary>Holt oder setzt Englisch.</summary>
-  [Display(Name = "Englisch", Description = "Englisch")]
-  //// [Required(ErrorMessage = "Englisch muss angegeben werden.")]
-  //// [MaxLength(255, ErrorMessage = "Englisch darf maximal {1} Zeichen lang sein.")]
-  public string? Sprache2 { get; set; }
-
-  /// <summary>Holt oder setzt Französisch.</summary>
-  [Display(Name = "Französisch", Description = "Französisch")]
-  //// [Required(ErrorMessage = "Französisch muss angegeben werden.")]
-  //// [MaxLength(255, ErrorMessage = "Französisch darf maximal {1} Zeichen lang sein.")]
-  public string? Sprache3 { get; set; }
-
-  /// <summary>Holt oder setzt Andere.</summary>
-  [Display(Name = "Andere", Description = "Andere Sprache")]
-  //// [Required(ErrorMessage = "Andere muss angegeben werden.")]
-  //// [MaxLength(255, ErrorMessage = "Andere darf maximal {1} Zeichen lang sein.")]
-  public string? Sprache4 { get; set; }
+  [Required(ErrorMessage = "Sprache muss angegeben werden.")]
+  public string? Sprache { get; set; }
 
   /// <summary>Holt oder setzt Besitz.</summary>
   [Display(Name = "_Besitz", Description = "Gehört Ihnen das Buch?")]
-  //// [Required(ErrorMessage = "Besitz muss angegeben werden.")]
-  //// [MaxLength(255, ErrorMessage = "Besitz darf maximal {1} Zeichen lang sein.")]
-  public string? Besitz { get; set; }
+  public bool Besitz { get; set; }
 
   /// <summary>Holt oder setzt Lesedatum.</summary>
   [Display(Name = "_Lesedatum", Description = "")]
-  //// [Required(ErrorMessage = "Lesedatum muss angegeben werden.")]
-  //// [MaxLength(255, ErrorMessage = "Lesedatum darf maximal {1} Zeichen lang sein.")]
   public string? Lesedatum { get; set; }
 
   /// <summary>Holt oder setzt Hördatum.</summary>
   [Display(Name = "_Hördatum", Description = "")]
-  //// [Required(ErrorMessage = "Hördatum muss angegeben werden.")]
-  //// [MaxLength(255, ErrorMessage = "Hördatum darf maximal {1} Zeichen lang sein.")]
   public string? Hoerdatum { get; set; }
 
   /// <summary>Holt oder setzt Notiz.</summary>
   [Display(Name = "Notiz", Description = "")]
-  //// [Required(ErrorMessage = "Notiz muss angegeben werden.")]
-  //// [MaxLength(255, ErrorMessage = "Notiz darf maximal {1} Zeichen lang sein.")]
+  [MaxLength(25500, ErrorMessage = "Notiz darf maximal {1} Zeichen lang sein.")]
   public string? Notiz { get; set; }
 
   /// <summary>Holt oder setzt Angelegt.</summary>
   [Display(Name = "Angelegt", Description = "Datum, Uhrzeit und Benutzer, der die Daten angelegt hat")]
-  //// [Required(ErrorMessage = "Angelegt muss angegeben werden.")]
-  //// [MaxLength(255, ErrorMessage = "Angelegt darf maximal {1} Zeichen lang sein.")]
   public string? Angelegt { get; set; }
 
   /// <summary>Holt oder setzt Geändert.</summary>
   [Display(Name = "Geändert", Description = "Datum, Uhrzeit und Benutzer, der die Daten geändert hat")]
-  //// [Required(ErrorMessage = "Geändert muss angegeben werden.")]
-  //// [MaxLength(255, ErrorMessage = "Geändert darf maximal {1} Zeichen lang sein.")]
   public string? Geaendert { get; set; }
 
   /// <summary>Holt oder setzt OK.</summary>
   [Display(Name = "_OK", Description = "Dialog mit Speichern schließen")]
-  //// [Required(ErrorMessage = "OK muss angegeben werden.")]
-  //// [MaxLength(255, ErrorMessage = "OK darf maximal {1} Zeichen lang sein.")]
   public string? Ok { get; set; }
 
   /// <summary>Holt oder setzt Abbrechen.</summary>
   [Display(Name = "Abbre_chen", Description = "Dialog ohne Speichern schließen")]
-  //// [Required(ErrorMessage = "Abbrechen muss angegeben werden.")]
-  //// [MaxLength(255, ErrorMessage = "Abbrechen darf maximal {1} Zeichen lang sein.")]
   public string? Abbrechen { get; set; }
+
+  /// <summary>Kopiert die Werte in ein Model.</summary>
+  /// <param name="daten">Service-Daten für den Datenbankzugriff.</param>
+  /// <returns>Das kopierte Model.</returns>
+  public FzBuch To(ServiceDaten daten)
+  {
+    return new FzBuch
+    {
+      Mandant_Nr = daten.MandantNr,
+      Uid = Nummer,
+      Titel = Titel,
+      Untertitel = Untertitel,
+      Autor_Uid = Autor,
+      Serie_Uid = Serie,
+      // Seriennummer = Seriennummer,
+      // Seiten = Seiten,
+      // Sprache0 = Sprache0,
+      // Sprache1 = Sprache1,
+      // Sprache2 = Sprache2,
+      // Sprache3 = Sprache3,
+      // Sprache4 = Sprache4,
+      // Besitz = Besitz,
+      // Lesedatum = Lesedatum,
+      // Hoerdatum = Hoerdatum,
+      Notiz = Notiz,
+    };
+  }
 
   /// <summary>Setzt die Werte und Modi für das Model.</summary>
   /// <param name="mode">Betroffener Modus.</param>

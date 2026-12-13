@@ -41,9 +41,10 @@ public class FZ340Model : PageModelBase
   /// <param name="mode">Betroffener Modus.</param>
   public void SetMhrf(DialogTypeEnum mode)
   {
-    if (mode == New)
+    if (mode == New || mode == Copy)
     {
-      // Nummer = null;
+      Autor = null;
+      Serie = null;
     }
     SetMandatoryHiddenReadonly(nameof(Autor), false, false, false, false);
     SetMandatoryHiddenReadonly(nameof(Serie), false, false, false, false);

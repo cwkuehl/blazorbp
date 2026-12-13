@@ -16,17 +16,11 @@
   @* <InputText type="hidden" @bind-Value="Model!.ReadonlyHiddenError"/> *@
   <input type="hidden" name="SubmitControl"/>
   <div class="row mt-1 g-0">
-  </div>
-  <div class="row mt-1 g-0">
-    <LabelInputValid AutoPostback="" For="@(() => Model!.Sprache1)" VerticalColClass="form-group col-md-2"/>
-    <LabelInputValid AutoPostback="" For="@(() => Model!.Sprache2)" VerticalColClass="form-group col-md-2"/>
-    <LabelInputValid AutoPostback="" For="@(() => Model!.Sprache3)" VerticalColClass="form-group col-md-2"/>
-    <LabelInputValid AutoPostback="" For="@(() => Model!.Sprache4)" VerticalColClass="form-group col-md-2"/>
-  </div>
-  <div class="row mt-1 g-0">
     <LabelInputValid AutoPostback="" For="@(() => Model!.Nummer)" VerticalColClass="form-group col-md-2"/>
-    <LabelInputValid AutoPostback="" For="@(() => Model!.Titel)" VerticalColClass="form-group col-md-2"/>
-    <LabelInputValid AutoPostback="" For="@(() => Model!.Untertitel)" VerticalColClass="form-group col-md-2"/>
+  </div>
+  <div class="row mt-1 g-0">
+    <LabelInputValid AutoPostback="" For="@(() => Model!.Titel)" VerticalColClass="form-group col-md-6"/>
+    <LabelInputValid AutoPostback="" For="@(() => Model!.Untertitel)" VerticalColClass="form-group col ms-1"/>
   </div>
   <div class="row mt-1 g-0">
     <LabelInputValid AutoPostback="x" type="combobox" DataList="Model!.AuswahlAutor" For="@(() => Model!.Autor)" VerticalColClass="form-group col-md-2"/>
@@ -38,11 +32,15 @@
   </div>
   <div class="row mt-1 g-0">
     <LabelInputValid AutoPostback="" For="@(() => Model!.Seriennummer)" VerticalColClass="form-group col-md-2"/>
-    <LabelInputValid AutoPostback="" For="@(() => Model!.Seiten)" VerticalColClass="form-group col-md-2"/>
-    <LabelInputValid AutoPostback="" For="@(() => Model!.Sprache0)" VerticalColClass="form-group col-md-2"/>
-    <LabelInputValid AutoPostback="" For="@(() => Model!.Besitz)" VerticalColClass="form-group col-md-2"/>
+    <LabelInputValid AutoPostback="" For="@(() => Model!.Seiten)" VerticalColClass="form-group col-md-2 ms-1"/>
+  </div>
+  <div class="row mt-1 g-0">
+    <LabelInputValid type="radio" AutoPostback="" DataList="Model!.AuswahlSprache" For="@(() => Model!.Sprache)" VerticalColClass="form-group col-md-2"/>
+  </div>
+  <div class="row mt-1 g-0">
     <LabelInputValid AutoPostback="" For="@(() => Model!.Lesedatum)" VerticalColClass="form-group col-md-2"/>
-    <LabelInputValid AutoPostback="" For="@(() => Model!.Hoerdatum)" VerticalColClass="form-group col-md-2"/>
+    <LabelInputValid AutoPostback="" For="@(() => Model!.Hoerdatum)" VerticalColClass="form-group col-md-2 ms-1"/>
+    <LabelInputValid AutoPostback="" For="@(() => Model!.Besitz)" VerticalColClass="form-group col-md-2 ms-1"/>
   </div>
   <div class="row mt-1 g-0">
     <LabelInputValid AutoPostback="" maxlength="25500" rows="3" For="@(() => Model!.Notiz)" VerticalColClass="form-group col"/>
@@ -97,6 +95,13 @@
     Model.AuswahlAutor = InsertEmpty(la?.Select(a => new ListItem(a.Uid, a.CompleteName)).ToList());
     var ls = Get(PrivateService.GetSeriesList(daten, null));
     Model.AuswahlSerie = InsertEmpty(ls?.Select(s => new ListItem(s.Uid, s.Name)).ToList());
+    Model.AuswahlSprache = new List<ListItem>
+    {
+      new("1", CSBP.Services.Resources.Messages.Enum_language_german),
+      new("2", CSBP.Services.Resources.Messages.Enum_language_english),
+      new("3", CSBP.Services.Resources.Messages.Enum_language_french),
+      new("0", CSBP.Services.Resources.Messages.Enum_language_other),
+    };
   }
 
   /// <summary>Initialisierung der Komponente.</summary>

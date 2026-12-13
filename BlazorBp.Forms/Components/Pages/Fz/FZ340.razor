@@ -9,28 +9,22 @@
 <CascadingValue Value="this">
 <SortableTable Table="Table" NoData="" FormName="fz340" NoModal="true" EditAktion="true" DeleteAktion="true" CopyAktion="true" NewAktion="true" TModel="FZ340Model" TRTable="FZ340TableRowModel">
   <ChildContent>
-    <TableColumn Field="@nameof(FZ340TableRowModel.Nummer)" SortField="@nameof(FZ340TodoModel.Nummer)" TModel="FZ340Model" TRTable="FZ340TableRowModel"/>
-    <TableColumn Field="@nameof(FZ340TableRowModel.Titel)" SortField="@nameof(FZ340TodoModel.Titel)" TModel="FZ340Model" TRTable="FZ340TableRowModel"/>
-    <TableColumn Field="@nameof(FZ340TableRowModel.Untertitel)" SortField="@nameof(FZ340TodoModel.Untertitel)" TModel="FZ340Model" TRTable="FZ340TableRowModel"/>
-    <TableColumn Field="@nameof(FZ340TableRowModel.Autor)" SortField="@nameof(FZ340TodoModel.Autor)" TModel="FZ340Model" TRTable="FZ340TableRowModel"/>
-    <TableColumn Field="@nameof(FZ340TableRowModel.Autorneu)" SortField="@nameof(FZ340TodoModel.Autorneu)" TModel="FZ340Model" TRTable="FZ340TableRowModel"/>
-    <TableColumn Field="@nameof(FZ340TableRowModel.Serie)" SortField="@nameof(FZ340TodoModel.Serie)" TModel="FZ340Model" TRTable="FZ340TableRowModel"/>
-    <TableColumn Field="@nameof(FZ340TableRowModel.Serieneu)" SortField="@nameof(FZ340TodoModel.Serieneu)" TModel="FZ340Model" TRTable="FZ340TableRowModel"/>
-    <TableColumn Field="@nameof(FZ340TableRowModel.Seriennummer)" SortField="@nameof(FZ340TodoModel.Seriennummer)" TModel="FZ340Model" TRTable="FZ340TableRowModel"/>
-    <TableColumn Field="@nameof(FZ340TableRowModel.Seiten)" SortField="@nameof(FZ340TodoModel.Seiten)" TModel="FZ340Model" TRTable="FZ340TableRowModel"/>
-    <TableColumn Field="@nameof(FZ340TableRowModel.Sprache0)" SortField="@nameof(FZ340TodoModel.Sprache0)" TModel="FZ340Model" TRTable="FZ340TableRowModel"/>
-    <TableColumn Field="@nameof(FZ340TableRowModel.Sprache1)" SortField="@nameof(FZ340TodoModel.Sprache1)" TModel="FZ340Model" TRTable="FZ340TableRowModel"/>
-    <TableColumn Field="@nameof(FZ340TableRowModel.Sprache2)" SortField="@nameof(FZ340TodoModel.Sprache2)" TModel="FZ340Model" TRTable="FZ340TableRowModel"/>
-    <TableColumn Field="@nameof(FZ340TableRowModel.Sprache3)" SortField="@nameof(FZ340TodoModel.Sprache3)" TModel="FZ340Model" TRTable="FZ340TableRowModel"/>
-    <TableColumn Field="@nameof(FZ340TableRowModel.Sprache4)" SortField="@nameof(FZ340TodoModel.Sprache4)" TModel="FZ340Model" TRTable="FZ340TableRowModel"/>
-    <TableColumn Field="@nameof(FZ340TableRowModel.Besitz)" SortField="@nameof(FZ340TodoModel.Besitz)" TModel="FZ340Model" TRTable="FZ340TableRowModel"/>
-    <TableColumn Field="@nameof(FZ340TableRowModel.Lesedatum)" SortField="@nameof(FZ340TodoModel.Lesedatum)" TModel="FZ340Model" TRTable="FZ340TableRowModel"/>
-    <TableColumn Field="@nameof(FZ340TableRowModel.Hoerdatum)" SortField="@nameof(FZ340TodoModel.Hoerdatum)" TModel="FZ340Model" TRTable="FZ340TableRowModel"/>
-    <TableColumn Field="@nameof(FZ340TableRowModel.Notiz)" SortField="@nameof(FZ340TodoModel.Notiz)" TModel="FZ340Model" TRTable="FZ340TableRowModel"/>
-    <TableColumn Field="@nameof(FZ340TableRowModel.AngelegtAm)" SortField="@nameof(FZ340TodoModel.Angelegt_Am)" TModel="FZ340Model" TRTable="FZ340TableRowModel"/>
-    <TableColumn Field="@nameof(FZ340TableRowModel.AngelegtVon)" SortField="@nameof(FZ340TodoModel.Angelegt_Von)" TModel="FZ340Model" TRTable="FZ340TableRowModel"/>
-    <TableColumn Field="@nameof(FZ340TableRowModel.GeaendertAm)" SortField="@nameof(FZ340TodoModel.Geaendert_Am)" TModel="FZ340Model" TRTable="FZ340TableRowModel"/>
-    <TableColumn Field="@nameof(FZ340TableRowModel.GeaendertVon)" SortField="@nameof(FZ340TodoModel.Geaendert_Von)" TModel="FZ340Model" TRTable="FZ340TableRowModel"/>
+    @* <TableColumn Field="@nameof(FZ340TableRowModel.Nummer)" SortField="@nameof(FzBuch.Uid)" TModel="FZ340Model" TRTable="FZ340TableRowModel"/> *@
+    <TableColumn Field="@nameof(FZ340TableRowModel.Titel)" SortField="@nameof(FzBuch.Titel)" TModel="FZ340Model" TRTable="FZ340TableRowModel"/>
+    @* <TableColumn Field="@nameof(FZ340TableRowModel.Untertitel)" SortField="@nameof(FzBuch.Untertitel)" TModel="FZ340Model" TRTable="FZ340TableRowModel"/> *@
+    <TableColumn Field="@nameof(FZ340TableRowModel.Autor)" SortField="@nameof(FzBuch.Autor_Uid)" TModel="FZ340Model" TRTable="FZ340TableRowModel"/>
+    <TableColumn Field="@nameof(FZ340TableRowModel.Serie)" SortField="@nameof(FzBuch.Serie_Uid)" TModel="FZ340Model" TRTable="FZ340TableRowModel"/>
+    <TableColumn Field="@nameof(FZ340TableRowModel.Seriennummer)" SortField="@nameof(FzBuch.Seriennummer)" TModel="FZ340Model" TRTable="FZ340TableRowModel"/>
+    <TableColumn Field="@nameof(FZ340TableRowModel.Seiten)" SortField="@nameof(FzBuch.Seiten)" TModel="FZ340Model" TRTable="FZ340TableRowModel"/>
+    <TableColumn Field="@nameof(FZ340TableRowModel.Sprache)" SortField="@nameof(FzBuch.Sprache_Nr)" TModel="FZ340Model" TRTable="FZ340TableRowModel"/>
+    <TableColumn Field="@nameof(FZ340TableRowModel.Besitz)" SortField="@nameof(FzBuch.StatePossession)" TModel="FZ340Model" TRTable="FZ340TableRowModel"/>
+    <TableColumn Field="@nameof(FZ340TableRowModel.Lesedatum)" SortField="@nameof(FzBuch.StateRead)" TModel="FZ340Model" TRTable="FZ340TableRowModel"/>
+    <TableColumn Field="@nameof(FZ340TableRowModel.Hoerdatum)" SortField="@nameof(FzBuch.StateHeard)" TModel="FZ340Model" TRTable="FZ340TableRowModel"/>
+    @* <TableColumn Field="@nameof(FZ340TableRowModel.Notiz)" SortField="@nameof(FzBuch.Notiz)" TModel="FZ340Model" TRTable="FZ340TableRowModel"/> *@
+    <TableColumn Field="@nameof(FZ340TableRowModel.AngelegtAm)" SortField="@nameof(FzBuch.Angelegt_Am)" TModel="FZ340Model" TRTable="FZ340TableRowModel"/>
+    <TableColumn Field="@nameof(FZ340TableRowModel.AngelegtVon)" SortField="@nameof(FzBuch.Angelegt_Von)" TModel="FZ340Model" TRTable="FZ340TableRowModel"/>
+    <TableColumn Field="@nameof(FZ340TableRowModel.GeaendertAm)" SortField="@nameof(FzBuch.Geaendert_Am)" TModel="FZ340Model" TRTable="FZ340TableRowModel"/>
+    <TableColumn Field="@nameof(FZ340TableRowModel.GeaendertVon)" SortField="@nameof(FzBuch.Geaendert_Von)" TModel="FZ340Model" TRTable="FZ340TableRowModel"/>
   </ChildContent>
 </SortableTable>
 </CascadingValue>
@@ -81,17 +75,23 @@
       Table = new TableModelBase<FZ340TableRowModel>
       {
         SelectedPage = 1,
-        RowsPerPage = 10,
+        RowsPerPage = 20,
         SelectedRow = 1,
-        SortColumn = $"{nameof(FZ340TodoModel.Nummer)}#+",
+        SortColumn = $"{nameof(FzBuch.Angelegt_Am)}#-",
       };
     Table.Nr = id;
     InitEditContext(Model);
     // Lesen der Listen für Auswahlfelder.
-    var la = Get(PrivateService.GetAuthorList(daten, null));
-    Model.AuswahlAutor = InsertEmpty(la?.Select(a => new ListItem(a.Uid, a.CompleteName)).ToList());
-    var ls = Get(PrivateService.GetSeriesList(daten, null));
-    Model.AuswahlSerie = InsertEmpty(ls?.Select(s => new ListItem(s.Uid, s.Name)).ToList());
+    if (Model.AuswahlAutor == null)
+    {
+      var la = Get(PrivateService.GetAuthorList(daten, null));
+      Model.AuswahlAutor = InsertEmpty(la?.Select(a => new ListItem(a.Uid, a.CompleteName)).ToList());
+    }
+    if (Model.AuswahlSerie == null)
+    {
+      var ls = Get(PrivateService.GetSeriesList(daten, null));
+      Model.AuswahlSerie = InsertEmpty(ls?.Select(s => new ListItem(s.Uid, s.Name)).ToList());
+    }
   }
 
   /// <summary>
@@ -131,7 +131,7 @@
   /// <returns>True, wenn das Formular geschlossen werden soll, sonst false.</returns>
   protected override bool Submit(string? submit)
   {
-    if (submit == nameof(Model.Refresh))
+    if (Table != null && (submit == nameof(Model.Refresh) || submit == nameof(Model.Autor) || submit == nameof(Model.Serie)))
       Refresh();
     if (submit == nameof(Model.Schliessen))
       return true;
@@ -148,30 +148,8 @@
   {
     var rm = m?.ReadModel;
     var daten = ServiceDaten;
-    var r = new ServiceErgebnis<List<FZ340TodoModel>>(new List<FZ340TodoModel>());
-    r.Ergebnis.Add(new FZ340TodoModel()
-    {
-      Nummer = "1",
-      Sprache1 = "Sprache11",
-      Sprache2 = "Sprache21",
-      Sprache3 = "Sprache31",
-      Sprache4 = "Sprache41",
-      Notiz = "Notiz1",
-      Titel = "Titel1",
-      Untertitel = "Untertitel1",
-      Autor = "Autor1",
-      Serie = "Serie1",
-      Seriennummer = "Seriennummer1",
-      Seiten = "Seiten1",
-      Sprache0 = "Sprache01",
-      Besitz = "Besitz1",
-      Lesedatum = "Lesedatum1",
-      Hoerdatum = "Hoerdatum1",
-    });
-    if (rm != null)
-      rm.PageCount = 0;
-    // TODO var l0 = Get(PrivateService.GetClientList(daten, rm), messages);
-    var l = r.Ergebnis?.Select(a => FZ340TableRowModel.From(a)).ToList() ?? new List<FZ340TableRowModel>();
+    var l0 = Get(PrivateService.GetBookList(daten, rm, Model.Autor, Model.Serie, null, null), messages);
+    var l = l0?.Select(a => FZ340TableRowModel.From(a)).ToList() ?? new List<FZ340TableRowModel>();
     return UpdateTable(m, rm, l);
   }
 
@@ -183,5 +161,7 @@
   protected override void CopyNotPostbackData(FZ340Model model, FZ340Model model0)
   {
     model.ReadonlyHiddenError = model0.ReadonlyHiddenError;
+    model.AuswahlAutor = model0.AuswahlAutor;
+    model.AuswahlSerie = model0.AuswahlSerie;
   }
 }
