@@ -30,6 +30,10 @@ public class BlazorComponentBase<T, TV> : LayoutComponentBase
   [Parameter]
   public string? Id { get; set; }
 
+  /// <summary>Holt oder setzt den Service-Provider.</summary>
+  [Inject]
+  protected IServiceProvider ServiceProvider { get; set; } = default!;
+
   /// <summary>Betroffener Formular-Titel.</summary>
   protected string Title { get; set; } = "";
 
@@ -318,9 +322,7 @@ public class BlazorComponentBase<T, TV> : LayoutComponentBase
       ////     Console.WriteLine("Validation triggered");
       //// };
       //// kein <DataAnnotationsValidator/> in EditForm, daher hier die Validierung aktivieren, damit die Fehlermeldungen in ModalMessages gesetzt werden.
-#pragma warning disable CS0618
-      ModalEditContext.EnableDataAnnotationsValidation();
-#pragma warning disable CS0618
+      ModalEditContext.EnableDataAnnotationsValidation(ServiceProvider);
       ModalMessages = new(ModalEditContext);
     }
     if (modal2model != null)
