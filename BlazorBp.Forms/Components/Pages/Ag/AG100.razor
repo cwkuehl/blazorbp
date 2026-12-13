@@ -66,8 +66,7 @@
       Table = new TableModelBase<AG100TableRowModel>
       {
         SelectedPage = 1,
-        // PageCount = 5,
-        RowsPerPage = 10,
+        RowsPerPage = GetRowsPerPage(),
         SortColumn = $"{nameof(CSBP.Services.Apis.Models.MaMandant.Nr)}#+",
         SelectedRow = 1,
       };

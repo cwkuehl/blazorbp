@@ -82,7 +82,7 @@
       Table = new TableModelBase<WP400TableRowModel>
       {
         SelectedPage = 1,
-        RowsPerPage = 10,
+        RowsPerPage = GetRowsPerPage(),
         SelectedRow = 1,
         SortColumn = $"{nameof(WpBuchung.Datum)}#-",
       };

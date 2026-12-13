@@ -87,7 +87,7 @@
       Table = new TableModelBase<WP200TableRowModel>
       {
         SelectedPage = 1,
-        RowsPerPage = 10,
+        RowsPerPage = GetRowsPerPage(),
         SelectedRow = 1,
         SortColumn = $"{nameof(WpWertpapier.Bezeichnung)}#+",
       };

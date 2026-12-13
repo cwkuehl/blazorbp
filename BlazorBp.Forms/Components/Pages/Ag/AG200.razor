@@ -124,8 +124,7 @@
       Table = new TableModelBase<AG200TableRowModel>
       {
         SelectedPage = 1,
-        // PageCount = 5,
-        RowsPerPage = 10,
+        RowsPerPage = GetRowsPerPage(),
         SortColumn = $"{nameof(Benutzer.Person_Nr)}#+",
         SelectedRow = 1,
       };

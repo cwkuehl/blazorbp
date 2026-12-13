@@ -178,8 +178,7 @@ else
       Table = new TableModelBase<DM200TableRowModel>
       {
         SelectedPage = 1,
-        // PageCount = 5,
-        RowsPerPage = 10,
+        RowsPerPage = GetRowsPerPage(),
         SortColumn = $"{nameof(Objekt.Id)}#+",
         SelectedRow = 1,
       };

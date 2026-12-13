@@ -63,7 +63,7 @@
       Table = new TableModelBase<FZ300TableRowModel>
       {
         SelectedPage = 1,
-        RowsPerPage = 20,
+        RowsPerPage = GetRowsPerPage(),
         SelectedRow = 1,
         SortColumn = $"{nameof(FzBuchautor.Name)}#+",
       };

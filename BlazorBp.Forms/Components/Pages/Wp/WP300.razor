@@ -126,7 +126,7 @@
       Table = new TableModelBase<WP300TableRowModel>
       {
         SelectedPage = 1,
-        RowsPerPage = 10,
+        RowsPerPage = GetRowsPerPage(),
         SelectedRow = 1,
         SortColumn = $"{nameof(WpKonfiguration.Bezeichnung)}#+",
       };

@@ -65,7 +65,7 @@
       Table = new TableModelBase<HH300TableRowModel>
       {
         SelectedPage = 1,
-        RowsPerPage = 10,
+        RowsPerPage = GetRowsPerPage(),
         SelectedRow = 1,
         SortColumn = $"{nameof(HhEreignis.Bezeichnung)}#+",
       };

@@ -62,7 +62,7 @@
       Table = new TableModelBase<FZ320TableRowModel>
       {
         SelectedPage = 1,
-        RowsPerPage = 20,
+        RowsPerPage = GetRowsPerPage(),
         SelectedRow = 1,
         SortColumn = $"{nameof(FzBuchserie.Name)}#+",
       };

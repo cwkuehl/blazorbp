@@ -113,6 +113,12 @@ public class TableModelBase<T>
         return false;
       if (request.Form["SubmitControl"] == nameof(Search))
         Handler = null;
+      if (request.Form["SubmitControl"] == nameof(RowsPerPage) && RowsPerPage > 0)
+      {
+        var data = request.HttpContext.Session?.GetFormData() ?? new FormData();
+        data["RowsPerPage"] = Funktionen.ToString(RowsPerPage);
+        request.HttpContext.Session?.SetFormData(data);
+      }
       if (columns != null)
       {
         VisibleColumns = "";

@@ -121,8 +121,7 @@
       Table = new TableModelBase<AM500TableRowModel>
       {
         SelectedPage = 1,
-        // PageCount = 5,
-        RowsPerPage = 10,
+        RowsPerPage = GetRowsPerPage(),
         SortColumn = $"{nameof(MaParameter.Schluessel)}#+",
         SelectedRow = 1,
       };

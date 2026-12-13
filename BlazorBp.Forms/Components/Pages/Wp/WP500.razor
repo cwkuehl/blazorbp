@@ -70,7 +70,7 @@
       Table = new TableModelBase<WP500TableRowModel>
       {
         SelectedPage = 1,
-        RowsPerPage = 20,
+        RowsPerPage = GetRowsPerPage(),
         SelectedRow = 1,
         SortColumn = $"{nameof(WpStand.StockDescription)}#+",
       };

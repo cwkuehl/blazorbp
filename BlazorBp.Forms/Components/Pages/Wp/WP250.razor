@@ -97,7 +97,7 @@
       Table = new TableModelBase<WP250TableRowModel>
       {
         SelectedPage = 1,
-        RowsPerPage = 15,
+        RowsPerPage = GetRowsPerPage(),
         SelectedRow = 1,
         SortColumn = $"{nameof(WpAnlage.Bezeichnung)}#+",
       };

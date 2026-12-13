@@ -999,4 +999,15 @@ public class BlazorComponentBase<T, TV> : LayoutComponentBase
     var data = HttpContext.Session?.GetFormData() ?? new FormData();
     return Funktionen.TrimNull(data[key]) ?? defaultValue;
   }
+
+  /// <summary>
+  /// Lesen eines String-Werts aus der Session.
+  /// </summary> <param name="key">Betroffener Schlüssel.</param>
+  /// <param name="defaultValue">Betroffener Standardwert.</param>
+  /// <returns>Betroffener Wert.</returns>
+  protected int GetRowsPerPage()
+  {
+    var rpp = GetStringData("RowsPerPage", "10");
+    return Funktionen.ToInt32(rpp);
+  }
 }

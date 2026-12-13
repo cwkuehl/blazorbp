@@ -778,7 +778,7 @@ else
       Table = new TableModelBase<{{rowmodel}}>
       {
         SelectedPage = 1,
-        RowsPerPage = 10,
+        RowsPerPage = GetRowsPerPage(),
         SelectedRow = 1,
         SortColumn = $"{nameof({{form}}TodoModel.{{first}})}#+",
       };
@@ -803,7 +803,7 @@ else
       Table = new TableModelBase<{{rowmodel}}>
       {
         SelectedPage = 1,
-        RowsPerPage = 10,
+        RowsPerPage = GetRowsPerPage(),
         SelectedRow = 1,
         SortColumn = $"{nameof({{form}}TodoModel.{{first}})}#+",
       };

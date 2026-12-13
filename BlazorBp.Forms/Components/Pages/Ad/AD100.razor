@@ -71,7 +71,7 @@
       Table = new TableModelBase<AD100TableRowModel>
       {
         SelectedPage = 1,
-        RowsPerPage = 15,
+        RowsPerPage = GetRowsPerPage(),
         SelectedRow = 1,
         SortColumn = $"{nameof(AdSitz.PersonNameSort)}#+",
       };
