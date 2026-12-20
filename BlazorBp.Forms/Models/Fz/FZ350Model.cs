@@ -5,6 +5,7 @@
 namespace BlazorBp.Forms.Models.Fz;
 
 using System.ComponentModel.DataAnnotations;
+using BlazorSpa.Base;
 using BlazorSpa.Core.Base;
 using BlazorSpa.Core.Models;
 using CSBP.Services.Apis.Models;
@@ -80,11 +81,11 @@ public class FZ350Model : PageModelBase
 
   /// <summary>Holt oder setzt Lesedatum.</summary>
   [Display(Name = "_Lesedatum", Description = "")]
-  public string? Lesedatum { get; set; }
+  public DateTime? Lesedatum { get; set; }
 
   /// <summary>Holt oder setzt Hördatum.</summary>
   [Display(Name = "_Hördatum", Description = "")]
-  public string? Hoerdatum { get; set; }
+  public DateTime? Hoerdatum { get; set; }
 
   /// <summary>Holt oder setzt Notiz.</summary>
   [Display(Name = "Notiz", Description = "")]
@@ -120,55 +121,78 @@ public class FZ350Model : PageModelBase
       Untertitel = Untertitel,
       Autor_Uid = Autor,
       Serie_Uid = Serie,
-      // Seriennummer = Seriennummer,
-      // Seiten = Seiten,
-      // Sprache0 = Sprache0,
-      // Sprache1 = Sprache1,
-      // Sprache2 = Sprache2,
-      // Sprache3 = Sprache3,
-      // Sprache4 = Sprache4,
-      // Besitz = Besitz,
-      // Lesedatum = Lesedatum,
-      // Hoerdatum = Hoerdatum,
+      Seriennummer = Functions.ToInt32(Seriennummer),
+      Seiten = Functions.ToInt32(Seiten),
+      Sprache_Nr = Functions.ToInt32(Sprache),
+      StatePossession = Besitz,
+      StateRead = Lesedatum,
+      StateHeard = Hoerdatum,
       Notiz = Notiz,
     };
   }
 
+  /// <summary>Kopiert die Werte aus einem Model.</summary>
+  /// <param name="m">Zu kopierendes Model.</param>
+  public void From(FzBuch m) =>
+  (
+    Nummer,
+    Titel,
+    Untertitel,
+    Autor,
+    Serie,
+    Seriennummer,
+    Seiten,
+    Sprache,
+    Besitz,
+    Lesedatum,
+    Hoerdatum,
+    Notiz,
+    Angelegt,
+    Geaendert
+  ) = (
+    m.Uid,
+    m.Titel,
+    m.Untertitel,
+    m.Autor_Uid,
+    m.Serie_Uid,
+    Funktionen.ToString(m.Seriennummer == 0 ? (int?)null : m.Seriennummer),
+    Funktionen.ToString(m.Seiten == 0 ? (int?)null : m.Seiten),
+    Funktionen.ToString(m.Sprache_Nr),
+    m.StatePossession,
+    m.StateRead,
+    m.StateHeard,
+    m.Notiz,
+    ModelBase.FormatDateOf(m.Angelegt_Am, m.Angelegt_Von),
+    ModelBase.FormatDateOf(m.Geaendert_Am, m.Geaendert_Von)
+  );
+
   /// <summary>Setzt die Werte und Modi für das Model.</summary>
   /// <param name="mode">Betroffener Modus.</param>
-  public void SetMhrf(DialogTypeEnum mode)
+  /// <param name="daten">Service-Daten für den Datenbankzugriff.</param>
+  public void SetMhrf(DialogTypeEnum mode, ServiceDaten daten)
   {
     if (mode == New || mode == Copy)
     {
       Nummer = "";
+      Lesedatum = daten.Heute;
     }
-    // TODO SetMandatoryHiddenReadonly(nameof(Nummer), true, false, true, false);
-    // SetMandatoryHiddenReadonly(nameof(Thema), true, false, mode == Delete, mode == New);
-    // SetMandatoryHiddenReadonly(nameof(Nummer), false, false, mode == Delete, false);
-    // SetMandatoryHiddenReadonly(nameof(Titel), false, false, mode == Delete, false);
-    // SetMandatoryHiddenReadonly(nameof(Untertitel), false, false, mode == Delete, false);
-    // SetMandatoryHiddenReadonly(nameof(Autor), false, false, mode == Delete, false);
-    // SetMandatoryHiddenReadonly(nameof(Autorneu), false, false, mode == Delete, false);
-    // SetMandatoryHiddenReadonly(nameof(Serie), false, false, mode == Delete, false);
-    // SetMandatoryHiddenReadonly(nameof(Serieneu), false, false, mode == Delete, false);
-    // SetMandatoryHiddenReadonly(nameof(Seriennummer), false, false, mode == Delete, false);
-    // SetMandatoryHiddenReadonly(nameof(Seiten), false, false, mode == Delete, false);
-    // SetMandatoryHiddenReadonly(nameof(Sprache0), false, false, mode == Delete, false);
-    // SetMandatoryHiddenReadonly(nameof(Sprache1), false, false, mode == Delete, false);
-    // SetMandatoryHiddenReadonly(nameof(Sprache2), false, false, mode == Delete, false);
-    // SetMandatoryHiddenReadonly(nameof(Sprache3), false, false, mode == Delete, false);
-    // SetMandatoryHiddenReadonly(nameof(Sprache4), false, false, mode == Delete, false);
-    // SetMandatoryHiddenReadonly(nameof(Besitz), false, false, mode == Delete, false);
-    // SetMandatoryHiddenReadonly(nameof(Lesedatum), false, false, mode == Delete, false);
-    // SetMandatoryHiddenReadonly(nameof(Hoerdatum), false, false, mode == Delete, false);
-    // SetMandatoryHiddenReadonly(nameof(Notiz), false, false, mode == Delete, false);
-    // SetMandatoryHiddenReadonly(nameof(Angelegt), false, false, mode == Delete, false);
-    // SetMandatoryHiddenReadonly(nameof(Geaendert), false, false, mode == Delete, false);
-    // SetMandatoryHiddenReadonly(nameof(Ok), false, false, mode == Delete, false);
-    // SetMandatoryHiddenReadonly(nameof(Abbrechen), false, false, mode == Delete, false);
-
-    // SetMandatoryHiddenReadonly(nameof(Angelegt), false, mode == New, true);
-    // SetMandatoryHiddenReadonly(nameof(Geaendert), false, mode == New, true);
-    // SetMandatoryHiddenReadonly(nameof(Ok), false, false, false, mode == Delete);
+    SetMandatoryHiddenReadonly(nameof(Nummer), true, false, true, false);
+    SetMandatoryHiddenReadonly(nameof(Titel), true, false, mode == Delete, mode == New);
+    SetMandatoryHiddenReadonly(nameof(Untertitel), false, false, mode == Delete, false);
+    SetMandatoryHiddenReadonly(nameof(Autor), true, false, mode == Delete, false);
+    SetMandatoryHiddenReadonly(nameof(Autorneu), false, mode == Delete, false, false);
+    SetMandatoryHiddenReadonly(nameof(Serie), true, false, mode == Delete, false);
+    SetMandatoryHiddenReadonly(nameof(Serieneu), false, mode == Delete, false, false);
+    SetMandatoryHiddenReadonly(nameof(Seriennummer), false, false, mode == Delete, false);
+    SetMandatoryHiddenReadonly(nameof(Seiten), false, false, mode == Delete, false);
+    SetMandatoryHiddenReadonly(nameof(Sprache), true, false, mode == Delete, false);
+    SetMandatoryHiddenReadonly(nameof(Besitz), false, false, mode == Delete, false);
+    SetMandatoryHiddenReadonly(nameof(Lesedatum), false, false, mode == Delete, false);
+    SetMandatoryHiddenReadonly(nameof(Hoerdatum), false, false, mode == Delete, false);
+    SetMandatoryHiddenReadonly(nameof(Notiz), false, false, mode == Delete, false);
+    SetMandatoryHiddenReadonly(nameof(Angelegt), false, mode == New, true);
+    SetMandatoryHiddenReadonly(nameof(Geaendert), false, mode == New, true);
+    SetMandatoryHiddenReadonly(nameof(Ok), false, false, false, mode == Delete);
+    SetMandatoryHiddenReadonly(nameof(Abbrechen), false, false, mode == Delete, false);
   }
 }

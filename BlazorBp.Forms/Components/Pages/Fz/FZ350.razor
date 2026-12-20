@@ -40,7 +40,7 @@
   <div class="row mt-1 g-0">
     <LabelInputValid AutoPostback="" For="@(() => Model!.Lesedatum)" VerticalColClass="form-group col-md-2"/>
     <LabelInputValid AutoPostback="" For="@(() => Model!.Hoerdatum)" VerticalColClass="form-group col-md-2 ms-1"/>
-    <LabelInputValid AutoPostback="" For="@(() => Model!.Besitz)" VerticalColClass="form-group col-md-2 ms-1"/>
+    <LabelInputValid type="checkbox" NoLabel="true" TrailingLabel="true" AutoPostback="" For="@(() => Model!.Besitz)" VerticalColClass="form-group col-md-2 ms-1"/>
   </div>
   <div class="row mt-1 g-0">
     <LabelInputValid AutoPostback="" maxlength="25500" rows="3" For="@(() => Model!.Notiz)" VerticalColClass="form-group col"/>
@@ -81,16 +81,16 @@
       };
       if (dt == DialogTypeEnum.Edit || dt == DialogTypeEnum.Delete || dt == DialogTypeEnum.Copy)
       {
-        // Lesen des Models aus der Datenbank, z.B.:
+        // Lesen des Models aus der Datenbank.
         var r = PrivateService.GetBook(daten, id ?? "");
-        // if (r.Ok && r.Ergebnis != null)
-        //   Model.From(r.Ergebnis);
+        if (r.Ok && r.Ergebnis != null)
+          Model.From(r.Ergebnis);
       }
-      Model.SetMhrf(dt);
+      Model.SetMhrf(dt, daten);
     }
     Model.Nr = id;
     InitEditContext(Model);
-    // Lesen der Listen für Auswahlfelder, z.B.:
+    // Lesen der Listen für Auswahlfelder.
     var la = Get(PrivateService.GetAuthorList(daten, null));
     Model.AuswahlAutor = InsertEmpty(la?.Select(a => new ListItem(a.Uid, a.CompleteName)).ToList());
     var ls = Get(PrivateService.GetSeriesList(daten, null));
@@ -121,17 +121,18 @@
     var daten = ServiceDaten;
     if (Valid && submit == nameof(Model.Ok))
     {
-      // var o = Model.To(daten);
-      // var r = Model.DialogType == DialogTypeEnum.Delete
-      //   ? StockService.DeleteStock(daten, o)
-      //   : StockService.SaveStock(daten, o.Uid, o.Bezeichnung, o.Kuerzel, o.SignalPrice1, o.Sorting, o.Datenquelle, o.Status, o.Relation_Uid, o.Notiz, o.Type, o.Currency, Model.Anlage);
-      // if (r.Ok)
-      // {
-      //   SetFormRefresh();
-      //   return true;
-      // }
-      // else
-      //   Get(r, ModalMessages);
+      var o = Model.To(daten);
+      var r = Model.DialogType == DialogTypeEnum.Delete
+        ? PrivateService.DeleteBook(daten, o)
+        : PrivateService.SaveBook(daten, o.Uid, o.Autor_Uid, o.Serie_Uid, o.Seriennummer, o.Titel,
+          o.Untertitel, o.Seiten, o.Sprache_Nr, o.StatePossession, o.StateRead, o.StateHeard, o.Notiz);
+      if (r.Ok)
+      {
+        SetFormRefresh();
+        return true;
+      }
+      else
+        Get(r, ModalMessages);
     }
     if (submit == nameof(Model.Abbrechen))
       return true;
