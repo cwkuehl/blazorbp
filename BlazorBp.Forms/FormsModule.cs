@@ -62,7 +62,10 @@ public class FormsModule : IFormModule
         new("G+V-Rechnung", "G+V-Rechnung", "/hh/hh500/GV", "bi bi-dot-nav-menu"),
         new("Eröffnungsbilanz", "Eröffnungsbilanz", "/hh/hh500/EB", "bi bi-dot-nav-menu"),
       ]),
-      new MainMenu("Wertpapiere", 140, "submenustocks", "bi bi-person-nav-menu", true, [], [
+      new MainMenu("Stammbaum", 140, "submenupedigree", "bi bi-person-nav-menu", true, [], [
+        new("Quellen", "Quellen bearbeiten", "/sb/sb400", "bi bi-dot-nav-menu"),
+      ]),
+      new MainMenu("Wertpapiere", 150, "submenustocks", "bi bi-person-nav-menu", true, [], [
         new("Wertpapiere", "Wertpapiere bearbeiten", "/wp/wp200", "bi bi-dot-nav-menu"),
         new("Konfigurationen", "Konfigurationen bearbeiten", "/wp/wp300", "bi bi-dot-nav-menu"),
         new("Wertpapier-Chart", "Wertpapier-Chart", "/wp/wp100", "bi bi-dot-nav-menu"),
@@ -70,7 +73,7 @@ public class FormsModule : IFormModule
         new("WP-Buchungen", "WP-Buchungen bearbeiten", "/wp/wp400", "bi bi-dot-nav-menu"),
         new("Stände", "Stände bearbeiten", "/wp/wp500", "bi bi-dot-nav-menu"),
       ]),
-      new MainMenu("Energie", 150, "submenuenergy", "bi bi-person-nav-menu", true, [], [
+      new MainMenu("Energie", 160, "submenuenergy", "bi bi-person-nav-menu", true, [], [
         new("Abfrage-Parameter", "Abfrage-Parameter bearbeiten", "/en/en100", "bi bi-dot-nav-menu"),
       ]),
     };
@@ -129,6 +132,8 @@ public class FormsModule : IFormModule
       { "HH500" + Constants.KZBI_GV, new Formular { Action = "hh500", Area = "hh", Name = M.HH500_title_GV, Id = Constants.KZBI_GV } },
       { "HH500" + Constants.KZBI_EROEFFNUNG, new Formular { Action = "hh500", Area = "hh", Name = M.HH500_title_EB, Id = Constants.KZBI_EROEFFNUNG } },
       { "HH510", new Formular { Action = "hh510", Area = "hh", Name = "Drucken" } },
+      { "SB400", new Formular { Action = "sb400", Area = "sb", Name = "Quellen" } },
+      { "SB410", new Formular { Action = "sb410", Area = "sb", Name = "Quelle" } },
       { "TB100", new Formular { Action = "tb100", Area = "tb", Name = "Tagebuch" } },
       { "TB200", new Formular { Action = "tb200", Area = "tb", Name = "Positionen" } },
       { "WP100", new Formular { Action = "wp100", Area = "wp", Name = "Wertpapier-Chart" } },

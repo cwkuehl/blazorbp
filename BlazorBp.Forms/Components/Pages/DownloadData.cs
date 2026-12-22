@@ -9,6 +9,7 @@ using BlazorBp.Forms.Models.Ag;
 using BlazorBp.Forms.Models.Am;
 using BlazorBp.Forms.Models.Fz;
 using BlazorBp.Forms.Models.Hh;
+using BlazorBp.Forms.Models.Sb;
 using BlazorBp.Forms.Models.Tb;
 using BlazorBp.Forms.Models.Wp;
 using BlazorSpa.Base.Services;
@@ -108,6 +109,13 @@ public static class DownloadData
             var pm = BlazorComponentBaseStatic.ReadFormularFormModel<HH400Model>(s, page, id);
             var sv = sp.GetService(typeof(IBudgetService)) as IBudgetService;
             r = sv?.GetCsvString(daten, page, rm, pm?.Kennzeichen != "0", pm?.Von, pm?.Bis, pm?.Konto, pm?.Betrag);
+            break;
+          }
+        case "SB400":
+          {
+            var pm = BlazorComponentBaseStatic.ReadFormularFormModel<SB400Model>(s, page, id);
+            var sv = sp.GetService(typeof(IPedigreeService)) as IPedigreeService;
+            //// TODO r = sv?.GetCsvString(daten, page, rm, pm?.Kennzeichen != "0", pm?.Von, pm?.Bis, pm?.Konto, pm?.Betrag);
             break;
           }
         case "TB100":
