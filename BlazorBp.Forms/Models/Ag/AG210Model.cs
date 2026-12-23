@@ -97,8 +97,8 @@ public class AG210Model : PageModelBase
     SetMandatoryHiddenReadonly(nameof(Kennwort), mode == New, false, mode == Delete);
     SetMandatoryHiddenReadonly(nameof(Berechtigung), true, false, mode == Delete);
     SetMandatoryHiddenReadonly(nameof(Geburt), true, false, mode == Delete);
-    SetMandatoryHiddenReadonly(nameof(Angelegt), false, mode == New, true);
-    SetMandatoryHiddenReadonly(nameof(Geaendert), false, mode == New, true);
+    SetMandatoryHiddenReadonly(nameof(Angelegt), false, mode == New || mode == Copy, true);
+    SetMandatoryHiddenReadonly(nameof(Geaendert), false, mode == New || mode == Copy, true);
     SetMandatoryHiddenReadonly(nameof(Ok), false, false, false, mode == Delete);
   }
 }

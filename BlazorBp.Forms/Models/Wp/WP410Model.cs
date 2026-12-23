@@ -224,8 +224,8 @@ public class WP410Model : PageModelBase
     SetMandatoryHiddenReadonly(nameof(BText), true, false, mode == Delete, false);
     SetMandatoryHiddenReadonly(nameof(Buchung), false, false, true, false);
     SetMandatoryHiddenReadonly(nameof(Fixtext), false, false, mode == Delete, false);
-    SetMandatoryHiddenReadonly(nameof(Angelegt), false, mode == New, true, false);
-    SetMandatoryHiddenReadonly(nameof(Geaendert), false, mode == New, true, false);
+    SetMandatoryHiddenReadonly(nameof(Angelegt), false, mode == New || mode == Copy, true, false);
+    SetMandatoryHiddenReadonly(nameof(Geaendert), false, mode == New || mode == Copy, true, false);
     SetMandatoryHiddenReadonly(nameof(Hhbuchung), false, false, true, false);
     SetMandatoryHiddenReadonly(nameof(HhAendern), false, false, b || mode == Delete, false);
     SetMandatoryHiddenReadonly(nameof(HhStorno), false, false, b || mode == Delete, false);

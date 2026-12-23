@@ -165,8 +165,8 @@ public class WP310Model : PageModelBase
     SetMandatoryHiddenReadonly(nameof(Methode), true, false, mode == Delete, false);
     SetMandatoryHiddenReadonly(nameof(Dauer), true, false, mode == Delete, false);
     SetMandatoryHiddenReadonly(nameof(Status), true, false, mode == Delete, false);
-    SetMandatoryHiddenReadonly(nameof(Angelegt), false, mode == New, true);
-    SetMandatoryHiddenReadonly(nameof(Geaendert), false, mode == New, true);
+    SetMandatoryHiddenReadonly(nameof(Angelegt), false, mode == New || mode == Copy, true);
+    SetMandatoryHiddenReadonly(nameof(Geaendert), false, mode == New || mode == Copy, true);
     SetMandatoryHiddenReadonly(nameof(Ok), false, false, false, mode == Delete);
   }
 }

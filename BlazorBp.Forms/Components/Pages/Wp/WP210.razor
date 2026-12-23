@@ -42,7 +42,7 @@
     <LabelInputValid type="combobox" AutoPostback="" For="@(() => Model!.Relation)" DataList="Model!.AuswahlRelation" VerticalColClass="form-group col ms-1"/>
   </div>
   <div class="row mt-1 g-0">
-    <LabelInputValid rows="3" AutoPostback="" For="@(() => Model!.Notiz)" VerticalColClass="form-group col"/>
+    <LabelInputValid rows="3" maxlength="25500" AutoPostback="" For="@(() => Model!.Notiz)" VerticalColClass="form-group col"/>
   </div>
   <div class="row mt-1 g-0">
     <LabelInputValid AutoPostback="" For="@(() => Model!.Angelegt)" VerticalColClass="form-group col-md-6"/>

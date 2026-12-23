@@ -67,8 +67,8 @@ public class AG110Model : PageModelBase
     }
     SetMandatoryHiddenReadonly(nameof(Nummer), true, false, mode != New, mode == New);
     SetMandatoryHiddenReadonly(nameof(Beschreibung), true, false, mode == Delete, mode == Edit);
-    SetMandatoryHiddenReadonly(nameof(Angelegt), false, mode == New, true);
-    SetMandatoryHiddenReadonly(nameof(Geaendert), false, mode == New, true);
+    SetMandatoryHiddenReadonly(nameof(Angelegt), false, mode == New || mode == Copy, true);
+    SetMandatoryHiddenReadonly(nameof(Geaendert), false, mode == New || mode == Copy, true);
     SetMandatoryHiddenReadonly(nameof(Ok), false, false, false, mode == Delete);
   }
 }

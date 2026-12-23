@@ -190,8 +190,8 @@ public class FZ350Model : PageModelBase
     SetMandatoryHiddenReadonly(nameof(Lesedatum), false, false, mode == Delete, false);
     SetMandatoryHiddenReadonly(nameof(Hoerdatum), false, false, mode == Delete, false);
     SetMandatoryHiddenReadonly(nameof(Notiz), false, false, mode == Delete, false);
-    SetMandatoryHiddenReadonly(nameof(Angelegt), false, mode == New, true);
-    SetMandatoryHiddenReadonly(nameof(Geaendert), false, mode == New, true);
+    SetMandatoryHiddenReadonly(nameof(Angelegt), false, mode == New || mode == Copy, true);
+    SetMandatoryHiddenReadonly(nameof(Geaendert), false, mode == New || mode == Copy, true);
     SetMandatoryHiddenReadonly(nameof(Ok), false, false, false, mode == Delete);
     SetMandatoryHiddenReadonly(nameof(Abbrechen), false, false, mode == Delete, false);
   }

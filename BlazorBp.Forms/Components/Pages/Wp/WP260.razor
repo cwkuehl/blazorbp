@@ -31,7 +31,7 @@
     <LabelInputValid type="combobox" AutoPostback="" For="@(() => Model!.Ertrag)" DataList="Model!.AuswahlErtrag" VerticalColClass="form-group col-md-4 ms-1"/>
   </div>
   <div class="row mt-1 g-0">
-    <LabelInputValid rows="2" AutoPostback="" For="@(() => Model!.Notiz)" VerticalColClass="form-group col"/>
+    <LabelInputValid rows="2" maxlength="25500" AutoPostback="" For="@(() => Model!.Notiz)" VerticalColClass="form-group col"/>
   </div>
   <div class="row mt-1 g-0">
     <LabelInputValid rows="8" AutoPostback="" For="@(() => Model!.Data)" VerticalColClass="form-group col"/>

@@ -230,8 +230,8 @@ public class EN110Model : PageModelBase
     SetMandatoryHiddenReadonly(nameof(Param5), false, false, mode == Delete, false);
     SetMandatoryHiddenReadonly(nameof(Status), true, false, mode == Delete, false);
     SetMandatoryHiddenReadonly(nameof(Notiz), false, false, mode == Delete, false);
-    SetMandatoryHiddenReadonly(nameof(Angelegt), false, mode == New, true);
-    SetMandatoryHiddenReadonly(nameof(Geaendert), false, mode == New, true);
+    SetMandatoryHiddenReadonly(nameof(Angelegt), false, mode == New || mode == Copy, true);
+    SetMandatoryHiddenReadonly(nameof(Geaendert), false, mode == New || mode == Copy, true);
     SetMandatoryHiddenReadonly(nameof(Wert), false, mode == Delete, false, false);
     SetMandatoryHiddenReadonly(nameof(Lesen), false, mode == Delete, false, false);
     SetMandatoryHiddenReadonly(nameof(Schreiben), false, mode == Delete || !Schreibbarkeit, false, false);

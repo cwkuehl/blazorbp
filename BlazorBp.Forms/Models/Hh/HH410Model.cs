@@ -209,8 +209,8 @@ public class HH410Model : PageModelBase
     SetMandatoryHiddenReadonly(nameof(BelegNr), false, false, mode == Delete, false);
     SetMandatoryHiddenReadonly(nameof(NeueNr), false, mode == Delete, false, false);
     SetMandatoryHiddenReadonly(nameof(BelegDatum), true, false, mode == Delete, false);
-    SetMandatoryHiddenReadonly(nameof(Angelegt), false, mode == New, true, false);
-    SetMandatoryHiddenReadonly(nameof(Geaendert), false, mode == New, true, false);
+    SetMandatoryHiddenReadonly(nameof(Angelegt), false, mode == New || mode == Copy, true, false);
+    SetMandatoryHiddenReadonly(nameof(Geaendert), false, mode == New || mode == Copy, true, false);
     SetMandatoryHiddenReadonly(nameof(Buchung), false, mode == Delete || string.IsNullOrEmpty(Buchung), false, false);
     SetMandatoryHiddenReadonly(nameof(Ok), false, false, false, mode == Delete);
     SetMandatoryHiddenReadonly(nameof(Kontentausch), false, mode == Delete, false, false);

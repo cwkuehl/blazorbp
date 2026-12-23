@@ -58,7 +58,7 @@ else
             <LabelInputValid type="combobox" AutoPostback="" For="@(() => WP310Model!.Status)" DataList="WP310Model!.AuswahlStatus" VerticalColClass="form-group col"/>
           </div>
           <div class="row mt-1 g-0">
-            <LabelInputValid rows="3" AutoPostback="" For="@(() => WP310Model!.Notiz)" VerticalColClass="form-group col"/>
+            <LabelInputValid rows="3" maxlength="25500" AutoPostback="" For="@(() => WP310Model!.Notiz)" VerticalColClass="form-group col"/>
           </div>
           <div class="row mt-1 g-0">
             <LabelInputValid AutoPostback="" For="@(() => WP310Model!.Angelegt)" VerticalColClass="form-group col-md-6"/>

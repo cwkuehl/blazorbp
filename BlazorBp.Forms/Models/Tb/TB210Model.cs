@@ -129,8 +129,8 @@ public class TB210Model : PageModelBase
     SetMandatoryHiddenReadonly(nameof(Hoehe), false, false, mode == Delete, false);
     SetMandatoryHiddenReadonly(nameof(Zeitzone), false, false, mode == Delete, false);
     SetMandatoryHiddenReadonly(nameof(Notiz), false, false, mode == Delete, false);
-    SetMandatoryHiddenReadonly(nameof(Angelegt), false, mode == New, true);
-    SetMandatoryHiddenReadonly(nameof(Geaendert), false, mode == New, true);
+    SetMandatoryHiddenReadonly(nameof(Angelegt), false, mode == New || mode == Copy, true);
+    SetMandatoryHiddenReadonly(nameof(Geaendert), false, mode == New || mode == Copy, true);
     SetMandatoryHiddenReadonly(nameof(Ok), false, false, false, mode == Delete);
   }
 }

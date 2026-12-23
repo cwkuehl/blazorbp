@@ -97,8 +97,8 @@ public class WP510Model : PageModelBase
     SetMandatoryHiddenReadonly(nameof(Wertpapier), true, false, mode == Edit || mode == Delete, mode == New);
     SetMandatoryHiddenReadonly(nameof(Valuta), true, false, mode == Edit || mode == Delete, false);
     SetMandatoryHiddenReadonly(nameof(Betrag), true, false, mode == Delete, mode == Edit);
-    SetMandatoryHiddenReadonly(nameof(Angelegt), false, mode == New, true);
-    SetMandatoryHiddenReadonly(nameof(Geaendert), false, mode == New, true);
+    SetMandatoryHiddenReadonly(nameof(Angelegt), false, mode == New || mode == Copy, true);
+    SetMandatoryHiddenReadonly(nameof(Geaendert), false, mode == New || mode == Copy, true);
     SetMandatoryHiddenReadonly(nameof(Ok), false, false, false, mode == Delete);
   }
 }

@@ -83,8 +83,8 @@ public class AM510Model : PageModelBase
     SetMandatoryHiddenReadonly(nameof(Wert), false, false, mode == Delete, mode == Edit);
     SetMandatoryHiddenReadonly(nameof(Beschreibung), false, false, true);
     SetMandatoryHiddenReadonly(nameof(Standard), false, false, true);
-    SetMandatoryHiddenReadonly(nameof(Angelegt), false, mode == New, true);
-    SetMandatoryHiddenReadonly(nameof(Geaendert), false, mode == New, true);
+    SetMandatoryHiddenReadonly(nameof(Angelegt), false, mode == New || mode == Copy, true);
+    SetMandatoryHiddenReadonly(nameof(Geaendert), false, mode == New || mode == Copy, true);
     SetMandatoryHiddenReadonly(nameof(Ok), false, false, false, mode == Delete);
   }
 }

@@ -96,8 +96,8 @@ public class FZ210Model : PageModelBase
     SetMandatoryHiddenReadonly(nameof(Nummer), false, false, true, false);
     SetMandatoryHiddenReadonly(nameof(Bezeichnung), true, false, mode == Delete, mode == New);
     SetMandatoryHiddenReadonly(nameof(Typ), true, false, mode == Delete, mode == Edit);
-    SetMandatoryHiddenReadonly(nameof(Angelegt), false, mode == New, true);
-    SetMandatoryHiddenReadonly(nameof(Geaendert), false, mode == New, true);
+    SetMandatoryHiddenReadonly(nameof(Angelegt), false, mode == New || mode == Copy, true);
+    SetMandatoryHiddenReadonly(nameof(Geaendert), false, mode == New || mode == Copy, true);
     SetMandatoryHiddenReadonly(nameof(Ok), false, false, false, mode == Delete);
   }
 }

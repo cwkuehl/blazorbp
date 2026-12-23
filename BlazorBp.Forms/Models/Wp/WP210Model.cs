@@ -208,8 +208,8 @@ public class WP210Model : PageModelBase
     SetMandatoryHiddenReadonly(nameof(Sortierung), false, false, mode == Delete, false);
     SetMandatoryHiddenReadonly(nameof(Relation), false, false, mode == Delete, false);
     SetMandatoryHiddenReadonly(nameof(Notiz), false, false, mode == Delete, false);
-    SetMandatoryHiddenReadonly(nameof(Angelegt), false, mode == New, true);
-    SetMandatoryHiddenReadonly(nameof(Geaendert), false, mode == New, true);
+    SetMandatoryHiddenReadonly(nameof(Angelegt), false, mode == New || mode == Copy, true);
+    SetMandatoryHiddenReadonly(nameof(Geaendert), false, mode == New || mode == Copy, true);
     SetMandatoryHiddenReadonly(nameof(Anlage), false, mode == Delete, mode == Delete, false);
     SetMandatoryHiddenReadonly(nameof(Ok), false, false, false, mode == Delete);
   }

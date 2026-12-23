@@ -98,8 +98,8 @@ public class FZ310Model : PageModelBase
     SetMandatoryHiddenReadonly(nameof(Vorname), false, false, mode == Delete, mode != Delete);
     SetMandatoryHiddenReadonly(nameof(Name), true, false, mode == Delete, false);
     SetMandatoryHiddenReadonly(nameof(Notiz), false, false, mode == Delete, false);
-    SetMandatoryHiddenReadonly(nameof(Angelegt), false, mode == New, true);
-    SetMandatoryHiddenReadonly(nameof(Geaendert), false, mode == New, true);
+    SetMandatoryHiddenReadonly(nameof(Angelegt), false, mode == New || mode == Copy, true);
+    SetMandatoryHiddenReadonly(nameof(Geaendert), false, mode == New || mode == Copy, true);
     SetMandatoryHiddenReadonly(nameof(Ok), false, false, false, mode == Delete);
     SetMandatoryHiddenReadonly(nameof(Abbrechen), false, false, false, false);
   }

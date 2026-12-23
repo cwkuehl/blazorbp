@@ -264,8 +264,8 @@ public class AD110Model : PageModelBase
     SetMandatoryHiddenReadonly(nameof(Notiz), false, false, mode == Delete, false);
     SetMandatoryHiddenReadonly(nameof(SitzStatus), false, false, mode == Delete, false);
     SetMandatoryHiddenReadonly(nameof(AdresseAnzahl), false, false, false, false);
-    SetMandatoryHiddenReadonly(nameof(Angelegt), false, mode == New, true);
-    SetMandatoryHiddenReadonly(nameof(Geaendert), false, mode == New, true);
+    SetMandatoryHiddenReadonly(nameof(Angelegt), false, mode == New || mode == Copy, true);
+    SetMandatoryHiddenReadonly(nameof(Geaendert), false, mode == New || mode == Copy, true);
     SetMandatoryHiddenReadonly(nameof(Ok), false, false, false, mode == Delete);
     SetMandatoryHiddenReadonly(nameof(AdresseDupl), false, mode == Delete, false, false);
     SetMandatoryHiddenReadonly(nameof(AdresseWechseln), false, mode == Delete, false, false);

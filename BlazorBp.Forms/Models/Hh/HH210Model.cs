@@ -135,8 +135,8 @@ public class HH210Model : PageModelBase
     SetMandatoryHiddenReadonly(nameof(Von), false, false, mode == Delete, false);
     SetMandatoryHiddenReadonly(nameof(Bis), false, false, mode == Delete, false);
     SetMandatoryHiddenReadonly(nameof(Betrag), false, false, mode == Delete, false);
-    SetMandatoryHiddenReadonly(nameof(Angelegt), false, mode == New, true);
-    SetMandatoryHiddenReadonly(nameof(Geaendert), false, mode == New, true);
+    SetMandatoryHiddenReadonly(nameof(Angelegt), false, mode == New || mode == Copy, true);
+    SetMandatoryHiddenReadonly(nameof(Geaendert), false, mode == New || mode == Copy, true);
     SetMandatoryHiddenReadonly(nameof(Buchung), false, mode == New || mode == Copy, true);
     SetMandatoryHiddenReadonly(nameof(Ok), false, false, false, mode == Delete);
     SetMandatoryHiddenReadonly(nameof(Abbrechen), false, false, false, false);

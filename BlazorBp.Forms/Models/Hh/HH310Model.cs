@@ -125,8 +125,8 @@ public class HH310Model : PageModelBase
     SetMandatoryHiddenReadonly(nameof(EText), true, false, mode == Delete, false);
     SetMandatoryHiddenReadonly(nameof(Sollkonto), true, false, mode == Delete, false);
     SetMandatoryHiddenReadonly(nameof(Habenkonto), true, false, mode == Delete, false);
-    SetMandatoryHiddenReadonly(nameof(Angelegt), false, mode == New, true);
-    SetMandatoryHiddenReadonly(nameof(Geaendert), false, mode == New, true);
+    SetMandatoryHiddenReadonly(nameof(Angelegt), false, mode == New || mode == Copy, true);
+    SetMandatoryHiddenReadonly(nameof(Geaendert), false, mode == New || mode == Copy, true);
     SetMandatoryHiddenReadonly(nameof(Ok), false, false, false, mode == Delete);
     SetMandatoryHiddenReadonly(nameof(Kontentausch), false, mode == Delete, false, false);
     SetMandatoryHiddenReadonly(nameof(Abbrechen), false, false, false, false);

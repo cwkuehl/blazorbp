@@ -68,7 +68,7 @@ else
             <LabelInputValid type="combobox" AutoPostback="" For="@(() => EN110Model!.Status)" maxlength="10" DataList="EN110Model!.AuswahlStatus" VerticalColClass="form-group col"/>
           </div>
           <div class="row mt-1 g-0">
-            <LabelInputValid rows="3" AutoPostback="" For="@(() => EN110Model!.Notiz)" VerticalColClass="form-group col"/>
+            <LabelInputValid rows="3" maxlength="25500" AutoPostback="" For="@(() => EN110Model!.Notiz)" VerticalColClass="form-group col"/>
           </div>
           <div class="row mt-1 g-0">
             <LabelInputValid AutoPostback="" For="@(() => EN110Model!.Angelegt)" VerticalColClass="form-group col-md-6"/>

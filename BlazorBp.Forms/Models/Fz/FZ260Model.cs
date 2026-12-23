@@ -136,8 +136,8 @@ public class FZ260Model : PageModelBase
     SetMandatoryHiddenReadonly(nameof(Km), true, false, mode == Delete, mode == New || mode == Edit);
     SetMandatoryHiddenReadonly(nameof(Schnitt), false, false, mode == Delete, false);
     SetMandatoryHiddenReadonly(nameof(Beschreibung), false, false, mode == Delete, false);
-    SetMandatoryHiddenReadonly(nameof(Angelegt), false, mode == New, true);
-    SetMandatoryHiddenReadonly(nameof(Geaendert), false, mode == New, true);
+    SetMandatoryHiddenReadonly(nameof(Angelegt), false, mode == New || mode == Copy, true);
+    SetMandatoryHiddenReadonly(nameof(Geaendert), false, mode == New || mode == Copy, true);
     SetMandatoryHiddenReadonly(nameof(Ok), false, false, false, mode == Delete);
   }
 }

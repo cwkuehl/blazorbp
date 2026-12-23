@@ -57,7 +57,7 @@ else
             <LabelInputValid AutoPostback="" type="combobox" DataList="TB210Model!.AuswahlZeitzone" For="@(() => TB210Model!.Zeitzone)" VerticalColClass="form-group col"/>
           </div>
           <div class="row mt-1 g-0">
-            <LabelInputValid rows="5" AutoPostback="" For="@(() => TB210Model!.Notiz)" VerticalColClass="form-group col"/>
+            <LabelInputValid rows="5" maxlength="25500" AutoPostback="" For="@(() => TB210Model!.Notiz)" VerticalColClass="form-group col"/>
           </div>
           <div class="modal-footer mt-2 p-0">
             <SubmitButton class="btn btn-primary col-md-2" For="@(() => TB210Model!.Ok)"/>

@@ -131,8 +131,8 @@ public class FZ710Model : PageModelBase
     SetMandatoryHiddenReadonly(nameof(Thema), true, false, mode == Delete, mode == New);
     SetMandatoryHiddenReadonly(nameof(Notiz), false, false, mode == Delete, mode == Edit);
     SetMandatoryHiddenReadonly(nameof(Tabelle), false, false, true, false);
-    SetMandatoryHiddenReadonly(nameof(Angelegt), false, mode == New, true);
-    SetMandatoryHiddenReadonly(nameof(Geaendert), false, mode == New, true);
+    SetMandatoryHiddenReadonly(nameof(Angelegt), false, mode == New || mode == Copy, true);
+    SetMandatoryHiddenReadonly(nameof(Geaendert), false, mode == New || mode == Copy, true);
     SetMandatoryHiddenReadonly(nameof(Ok), false, false, false, mode == Delete);
   }
 

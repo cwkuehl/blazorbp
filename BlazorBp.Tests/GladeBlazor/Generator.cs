@@ -334,8 +334,8 @@ public class {{form}}{{prefix}}Model : {{baseclass}}
     // TODO SetMandatoryHiddenReadonly(nameof(Nummer), true, false, true, false);
     // SetMandatoryHiddenReadonly(nameof(Thema), true, false, mode == Delete, mode == New);
 {{Functions.Iif(sbt7.Length <= 2, "", sbt7.ToString())}}
-    // SetMandatoryHiddenReadonly(nameof(Angelegt), false, mode == New, true);
-    // SetMandatoryHiddenReadonly(nameof(Geaendert), false, mode == New, true);
+    // SetMandatoryHiddenReadonly(nameof(Angelegt), false, mode == New || mode == Copy, true);
+    // SetMandatoryHiddenReadonly(nameof(Geaendert), false, mode == New || mode == Copy, true);
     // SetMandatoryHiddenReadonly(nameof(Ok), false, false, false, mode == Delete);
   }
 """;
