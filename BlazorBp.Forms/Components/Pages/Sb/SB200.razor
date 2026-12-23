@@ -1,0 +1,198 @@
+@page "/sb/sb200/{id?}"
+@using CSBP.Services.Apis.Models
+@inherits BlazorComponent<SB200Model, SB200TableRowModel>
+@attribute [Authorize(Roles = "User, Admin, Superadmin")]
+
+<SectionContent SectionName="title">@Title</SectionContent>
+<PageTitle>@Title</PageTitle>
+
+<CascadingValue Value="this">
+<SortableTable Table="Table" NoData="" FormName="sb200" NoModal="true" EditAktion="true" DeleteAktion="true" CopyAktion="true" NewAktion="true" TModel="SB200Model" TRTable="SB200TableRowModel">
+  <ChildContent>
+    @* <TableColumn Field="@nameof(SB200TableRowModel.Nummer)" SortField="@nameof(SbPerson.Uid)" TModel="SB200Model" TRTable="SB200TableRowModel"/> *@
+    <TableColumn Field="@nameof(SB200TableRowModel.Geburtsname)" SortField="@nameof(SbPerson.Geburtsname)" TModel="SB200Model" TRTable="SB200TableRowModel"/>
+    <TableColumn Field="@nameof(SB200TableRowModel.Vorname)" SortField="@nameof(SbPerson.Vorname)" TModel="SB200Model" TRTable="SB200TableRowModel"/>
+    <TableColumn Field="@nameof(SB200TableRowModel.Name)" SortField="@nameof(SbPerson.Name)" TModel="SB200Model" TRTable="SB200TableRowModel"/>
+    <TableColumn Field="@nameof(SB200TableRowModel.Geschlecht0)" SortField="@nameof(SbPerson.Geschlecht)" TModel="SB200Model" TRTable="SB200TableRowModel"/>
+    @* <TableColumn Field="@nameof(SB200TableRowModel.Bilddaten)" SortField="@nameof(SbPerson.Bilddaten)" TModel="SB200Model" TRTable="SB200TableRowModel"/> *@
+    <TableColumn Field="@nameof(SB200TableRowModel.Geburtsdatum)" SortField="@nameof(SbPerson.Birthdate)" TModel="SB200Model" TRTable="SB200TableRowModel"/>
+    @* <TableColumn Field="@nameof(SB200TableRowModel.Geburtsbem)" SortField="@nameof(SbPerson.Geburtsbem)" TModel="SB200Model" TRTable="SB200TableRowModel"/>
+    <TableColumn Field="@nameof(SB200TableRowModel.Geburtsort)" SortField="@nameof(SbPerson.Geburtsort)" TModel="SB200Model" TRTable="SB200TableRowModel"/>
+    <TableColumn Field="@nameof(SB200TableRowModel.Taufdatum)" SortField="@nameof(SbPerson.Taufdatum)" TModel="SB200Model" TRTable="SB200TableRowModel"/>
+    <TableColumn Field="@nameof(SB200TableRowModel.Taufbem)" SortField="@nameof(SbPerson.Taufbem)" TModel="SB200Model" TRTable="SB200TableRowModel"/>
+    <TableColumn Field="@nameof(SB200TableRowModel.Taufort)" SortField="@nameof(SbPerson.Taufort)" TModel="SB200Model" TRTable="SB200TableRowModel"/> *@
+    <TableColumn Field="@nameof(SB200TableRowModel.Todesdatum)" SortField="@nameof(SbPerson.Deathdate)" TModel="SB200Model" TRTable="SB200TableRowModel"/>
+    @* <TableColumn Field="@nameof(SB200TableRowModel.Todesbem)" SortField="@nameof(SbPerson.Todesbem)" TModel="SB200Model" TRTable="SB200TableRowModel"/>
+    <TableColumn Field="@nameof(SB200TableRowModel.Todesort)" SortField="@nameof(SbPerson.Todesort)" TModel="SB200Model" TRTable="SB200TableRowModel"/>
+    <TableColumn Field="@nameof(SB200TableRowModel.Begraebnisdatum)" SortField="@nameof(SbPerson.Begraebnisdatum)" TModel="SB200Model" TRTable="SB200TableRowModel"/>
+    <TableColumn Field="@nameof(SB200TableRowModel.Begraebnisbem)" SortField="@nameof(SbPerson.Begraebnisbem)" TModel="SB200Model" TRTable="SB200TableRowModel"/>
+    <TableColumn Field="@nameof(SB200TableRowModel.Begraebnisort)" SortField="@nameof(SbPerson.Begraebnisort)" TModel="SB200Model" TRTable="SB200TableRowModel"/>
+    <TableColumn Field="@nameof(SB200TableRowModel.Konfession)" SortField="@nameof(SbPerson.Konfession)" TModel="SB200Model" TRTable="SB200TableRowModel"/>
+    <TableColumn Field="@nameof(SB200TableRowModel.Bemerkung)" SortField="@nameof(SbPerson.Bemerkung)" TModel="SB200Model" TRTable="SB200TableRowModel"/>
+    <TableColumn Field="@nameof(SB200TableRowModel.Titel)" SortField="@nameof(SbPerson.Titel)" TModel="SB200Model" TRTable="SB200TableRowModel"/>
+    <TableColumn Field="@nameof(SB200TableRowModel.Gatte)" SortField="@nameof(SbPerson.Gatte)" TModel="SB200Model" TRTable="SB200TableRowModel"/>
+    <TableColumn Field="@nameof(SB200TableRowModel.GatteNr)" SortField="@nameof(SbPerson.GatteNr)" TModel="SB200Model" TRTable="SB200TableRowModel"/>
+    <TableColumn Field="@nameof(SB200TableRowModel.Vater)" SortField="@nameof(SbPerson.Vater)" TModel="SB200Model" TRTable="SB200TableRowModel"/>
+    <TableColumn Field="@nameof(SB200TableRowModel.VaterNr)" SortField="@nameof(SbPerson.VaterNr)" TModel="SB200Model" TRTable="SB200TableRowModel"/>
+    <TableColumn Field="@nameof(SB200TableRowModel.Mutter)" SortField="@nameof(SbPerson.Mutter)" TModel="SB200Model" TRTable="SB200TableRowModel"/>
+    <TableColumn Field="@nameof(SB200TableRowModel.MutterNr)" SortField="@nameof(SbPerson.MutterNr)" TModel="SB200Model" TRTable="SB200TableRowModel"/>
+    <TableColumn Field="@nameof(SB200TableRowModel.Quelle)" SortField="@nameof(SbPerson.Quelle)" TModel="SB200Model" TRTable="SB200TableRowModel"/>
+    <TableColumn Field="@nameof(SB200TableRowModel.Status1)" SortField="@nameof(SbPerson.Status1)" TModel="SB200Model" TRTable="SB200TableRowModel"/>
+    <TableColumn Field="@nameof(SB200TableRowModel.Status2)" SortField="@nameof(SbPerson.Status2)" TModel="SB200Model" TRTable="SB200TableRowModel"/>
+    <TableColumn Field="@nameof(SB200TableRowModel.Status3)" SortField="@nameof(SbPerson.Status3)" TModel="SB200Model" TRTable="SB200TableRowModel"/> *@
+    <TableColumn Field="@nameof(SB200TableRowModel.AngelegtAm)" SortField="@nameof(SbPerson.Angelegt_Am)" TModel="SB200Model" TRTable="SB200TableRowModel"/>
+    <TableColumn Field="@nameof(SB200TableRowModel.AngelegtVon)" SortField="@nameof(SbPerson.Angelegt_Von)" TModel="SB200Model" TRTable="SB200TableRowModel"/>
+    <TableColumn Field="@nameof(SB200TableRowModel.GeaendertAm)" SortField="@nameof(SbPerson.Geaendert_Am)" TModel="SB200Model" TRTable="SB200TableRowModel"/>
+    <TableColumn Field="@nameof(SB200TableRowModel.GeaendertVon)" SortField="@nameof(SbPerson.Geaendert_Von)" TModel="SB200Model" TRTable="SB200TableRowModel"/>
+  </ChildContent>
+</SortableTable>
+</CascadingValue>
+
+<EditForm Enhance method="post" EditContext="EditContext" OnValidSubmit="Submit" FormName="sb200">
+  <DataAnnotationsValidator/>
+  <ValidationSummary class="text-danger"/>
+  <InputText type="hidden" @bind-Value="Model!.Nr"/>
+  <input type="hidden" name="SubmitControl"/>
+  <div class="row mt-1 g-0">
+    <LabelInputValid AutoPostback="" For="@(() => Model!.Name)" maxlength="255" VerticalColClass="form-group col-md-2"/>
+    <LabelInputValid AutoPostback="" For="@(() => Model!.Vorname)" maxlength="255" VerticalColClass="form-group col-md-2 ms-1"/>
+    <LabelInputValid type="checkbox" AutoPostback="" For="@(() => Model!.Filtern)" maxlength="255" VerticalColClass="form-group col-md-2 ms-1"/>
+  </div>
+  <div class="row mt-1 g-0">
+    <LabelInputValid type="label" AutoPostback="" For="@(() => Model!.Springen0)" VerticalColClass="form-group col-md-2"/>
+    <SubmitButton class="btn btn-secondary col-md-1 ms-1" For="@(() => Model!.SpName)"/>
+    <SubmitButton class="btn btn-secondary col-md-1 ms-1" For="@(() => Model!.SpVater)"/>
+    <SubmitButton class="btn btn-secondary col-md-1 ms-1" For="@(() => Model!.SpMutter)"/>
+    <SubmitButton class="btn btn-secondary col-md-1 ms-1" For="@(() => Model!.SpKind)"/>
+    <SubmitButton class="btn btn-secondary col-md-1 ms-1" For="@(() => Model!.SpEhegatte)"/>
+    <SubmitButton class="btn btn-secondary col-md-1 ms-1" For="@(() => Model!.SpGeschwister)"/>
+    <SubmitButton class="btn btn-secondary col-md-1 ms-1" For="@(() => Model!.SpFamilie)"/>
+    <SubmitButton class="btn btn-secondary col-md-1 ms-1" For="@(() => Model!.SpFamilienKind)"/>
+  </div>
+  <div class="modal-footer mt-2 p-0">
+    <SubmitButton class="btn btn-secondary col-md-1 ms-1" imageclass="bi bi-printer-fill-nav-menu" For="@(() => Model!.Print)"/>
+    <SubmitButton class="btn btn-secondary col-md-1 ms-1" imageclass="bi bi-floppy-button" For="@(() => Model!.Floppy)"/>
+    <SubmitButton class="btn btn-primary col-md-2 ms-1" imageclass="bi bi-arrow-clockwise-button" For="@(() => Model!.Refresh)"/>
+    <SubmitButton class="btn btn-secondary col-md-2 ms-1" imageclass="bi bi-x-lg-button" For="@(() => Model!.Schliessen)"/>
+  </div>
+</EditForm>
+
+@code {
+  /// <summary>Holt oder setzt den betroffenen Service.</summary>
+  [Inject]
+  private CSBP.Services.Apis.Services.IPedigreeService PedigreeService { get; set; } = default!;
+
+  /// <summary>
+  /// Initialisierung des Models.
+  /// </summary>
+  /// <param name="id">Betroffene Id.</param>
+  /// <param name="model">Evtl. gelesenes Model.</param>
+  /// <param name="table">Evtl. gelesenes Table-Model.</param>
+  protected override void Init(string? id, SB200Model? model = null, TableModelBase<SB200TableRowModel>? table = null)
+  {
+    var daten = ServiceDaten;
+    if (model != null)
+      Model = model;
+    if (Model == null)
+    {
+      Model = new SB200Model
+      {
+        Nr = id,
+      };
+      Model.SetMhrf(DialogTypeEnum.New);
+    }
+    Model.Nr = id;
+    if (table != null)
+      Table = table;
+    if (Table == null)
+      Table = new TableModelBase<SB200TableRowModel>
+      {
+        SelectedPage = 1,
+        RowsPerPage = GetRowsPerPage(),
+        SelectedRow = 1,
+        SortColumn = $"{nameof(SbPerson.Geburtsname)}#+",
+      };
+    Table.Nr = id;
+    InitEditContext(Model);
+  }
+
+  /// <summary>
+  /// Initialisierung des Formulars kann wegen EditContext nicht asynchron sein:
+  /// -Formular-Manager braucht eine Id, ansonsten Redirect mit neuer Guid.
+  /// -Lesen des Models aus der Session, ansonsten Initialisierung des Models.
+  /// </summary>
+  protected override void OnInitialized()
+  {
+    if (OnInitializedFormular("SB200", "Ahnen - SB200", Id, true))
+      return;
+
+    // Alle Submit-Aktionen, die vor dem Rendern der Komponenten ausgeführt werden müssen.
+    var handler = HttpContext.Request.Query["handler"];
+    if (handler == "Table_All")
+    {
+      Model.SetMhrf(DialogTypeEnum.Copy);
+      WriteFormularModel(Model.Nr ?? "0", Model);
+    }
+  }
+
+  /// <summary>
+  /// Dialog wird über Tabellen-Aktion informiert und kann für den Aufruf eines nicht modalen Dialogs benutzt werden.
+  /// </summary>
+  /// <param name="form">Betroffenes Postback-Formular.</param>
+  /// <param name="handler">Handler aus Tabellen-Aktion.</param>
+  /// <param name="id">Id aus Tabellen-Aktion.</param>
+  public override void HandleNoModal(string? form, string? handler, string? id)
+  {
+    HandleNoModal1(form, handler, id, "SB210");
+  }
+
+  /// <summary>
+  /// Verarbeitung des Postbacks.
+  /// </summary>
+  /// <param name="submit">Betroffener Submit-Parameter.</param>
+  /// <returns>True, wenn das Formular geschlossen werden soll, sonst false.</returns>
+  protected override bool Submit(string? submit)
+  {
+    if (Valid && submit == "OK")
+    {
+      var daten = ServiceDaten;
+      var r = new ServiceErgebnis(); // TODO xxxService.yyy(daten, Model.abc);
+      if (r != null)
+      {
+        Get(r);
+        if (r.Ok)
+          return true;
+      }
+    }
+    if (submit == nameof(Model.Refresh))
+      Refresh();
+    if (submit == nameof(Model.Schliessen))
+      return true;
+    return false;
+  }
+
+  /// <summary>
+  /// Bereitstellen der Tabellen-Daten mit Berücksichtigung der Filterung, Sortierung und Paginierung.
+  /// </summary>
+  /// <param name="m">Betroffenes TableRowModel.</param>
+  /// <param name="messages">Betroffene Fehlermeldungen.</param>
+  /// <returns>Tabellen-Daten als Liste.</returns>
+  protected override List<SB200TableRowModel> TableData(TableModelBase<SB200TableRowModel>? m, ValidationMessageStore? messages)
+  {
+    var rm = m?.ReadModel;
+    var daten = ServiceDaten;
+    var l0 = Get(PedigreeService.GetAncestorList(daten, rm), messages);
+    var l = l0?.Select(a => SB200TableRowModel.From(a)).ToList() ?? new List<SB200TableRowModel>();
+    return UpdateTable(m, rm, l);
+  }
+
+  /// <summary>
+  /// Kopieren von Daten im Model, die nicht über Postback gesendet werden.
+  /// </summary>
+  /// <param name="model">Betroffenes Model, das geändert werden soll.</param>
+  /// <param name="model0">Model, aus dem kopiert werden soll.</param>
+  protected override void CopyNotPostbackData(SB200Model model, SB200Model model0)
+  {
+    model.ReadonlyHiddenError = model0.ReadonlyHiddenError;
+  }
+}
