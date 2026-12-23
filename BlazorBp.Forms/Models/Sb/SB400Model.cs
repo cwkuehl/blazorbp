@@ -30,14 +30,7 @@ public class SB400Model : PageModelBase
     {
       // Nummer = "";
     }
-    // TODO SetMandatoryHiddenReadonly(nameof(Nummer), true, false, true, false);
-    // SetMandatoryHiddenReadonly(nameof(Thema), true, false, mode == Delete, mode == New);
-    // SetMandatoryHiddenReadonly(nameof(Refresh), false, false, mode == Delete, false);
-    // SetMandatoryHiddenReadonly(nameof(Quellen), false, false, mode == Delete, false);
-    // SetMandatoryHiddenReadonly(nameof(Schliessen), false, false, mode == Delete, false);
-
-    // SetMandatoryHiddenReadonly(nameof(Angelegt), false, mode == New, true);
-    // SetMandatoryHiddenReadonly(nameof(Geaendert), false, mode == New, true);
-    // SetMandatoryHiddenReadonly(nameof(Ok), false, false, false, mode == Delete);
+    SetMandatoryHiddenReadonly(nameof(Refresh), false, false, false, false);
+    SetMandatoryHiddenReadonly(nameof(Schliessen), false, false, false, false);
   }
 }

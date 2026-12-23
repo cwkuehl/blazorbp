@@ -9,15 +9,15 @@
 <CascadingValue Value="this">
 <SortableTable Table="Table" NoData="" FormName="sb400" NoModal="true" EditAktion="true" DeleteAktion="true" CopyAktion="true" NewAktion="true" TModel="SB400Model" TRTable="SB400TableRowModel">
   <ChildContent>
-    <TableColumn Field="@nameof(SB400TableRowModel.Nummer)" SortField="@nameof(SB400TodoModel.Nummer)" TModel="SB400Model" TRTable="SB400TableRowModel"/>
-    <TableColumn Field="@nameof(SB400TableRowModel.Autor)" SortField="@nameof(SB400TodoModel.Autor)" TModel="SB400Model" TRTable="SB400TableRowModel"/>
-    <TableColumn Field="@nameof(SB400TableRowModel.Beschreibung)" SortField="@nameof(SB400TodoModel.Beschreibung)" TModel="SB400Model" TRTable="SB400TableRowModel"/>
-    <TableColumn Field="@nameof(SB400TableRowModel.Zitat)" SortField="@nameof(SB400TodoModel.Zitat)" TModel="SB400Model" TRTable="SB400TableRowModel"/>
-    <TableColumn Field="@nameof(SB400TableRowModel.Bemerkung)" SortField="@nameof(SB400TodoModel.Bemerkung)" TModel="SB400Model" TRTable="SB400TableRowModel"/>
-    <TableColumn Field="@nameof(SB400TableRowModel.AngelegtAm)" SortField="@nameof(SB400TodoModel.Angelegt_Am)" TModel="SB400Model" TRTable="SB400TableRowModel"/>
-    <TableColumn Field="@nameof(SB400TableRowModel.AngelegtVon)" SortField="@nameof(SB400TodoModel.Angelegt_Von)" TModel="SB400Model" TRTable="SB400TableRowModel"/>
-    <TableColumn Field="@nameof(SB400TableRowModel.GeaendertAm)" SortField="@nameof(SB400TodoModel.Geaendert_Am)" TModel="SB400Model" TRTable="SB400TableRowModel"/>
-    <TableColumn Field="@nameof(SB400TableRowModel.GeaendertVon)" SortField="@nameof(SB400TodoModel.Geaendert_Von)" TModel="SB400Model" TRTable="SB400TableRowModel"/>
+    @* <TableColumn Field="@nameof(SB400TableRowModel.Nummer)" SortField="@nameof(SbQuelle.Uid)" TModel="SB400Model" TRTable="SB400TableRowModel"/> *@
+    <TableColumn Field="@nameof(SB400TableRowModel.Autor)" SortField="@nameof(SbQuelle.Autor)" TModel="SB400Model" TRTable="SB400TableRowModel"/>
+    <TableColumn Field="@nameof(SB400TableRowModel.Beschreibung)" SortField="@nameof(SbQuelle.Beschreibung)" TModel="SB400Model" TRTable="SB400TableRowModel"/>
+    @* <TableColumn Field="@nameof(SB400TableRowModel.Zitat)" SortField="@nameof(SbQuelle.Zitat)" TModel="SB400Model" TRTable="SB400TableRowModel"/>
+    <TableColumn Field="@nameof(SB400TableRowModel.Bemerkung)" SortField="@nameof(SbQuelle.Bemerkung)" TModel="SB400Model" TRTable="SB400TableRowModel"/> *@
+    <TableColumn Field="@nameof(SB400TableRowModel.AngelegtAm)" SortField="@nameof(SbQuelle.Angelegt_Am)" TModel="SB400Model" TRTable="SB400TableRowModel"/>
+    <TableColumn Field="@nameof(SB400TableRowModel.AngelegtVon)" SortField="@nameof(SbQuelle.Angelegt_Von)" TModel="SB400Model" TRTable="SB400TableRowModel"/>
+    <TableColumn Field="@nameof(SB400TableRowModel.GeaendertAm)" SortField="@nameof(SbQuelle.Geaendert_Am)" TModel="SB400Model" TRTable="SB400TableRowModel"/>
+    <TableColumn Field="@nameof(SB400TableRowModel.GeaendertVon)" SortField="@nameof(SbQuelle.Geaendert_Von)" TModel="SB400Model" TRTable="SB400TableRowModel"/>
   </ChildContent>
 </SortableTable>
 </CascadingValue>
@@ -34,10 +34,9 @@
 </EditForm>
 
 @code {
-
   /// <summary>Holt oder setzt den betroffenen Service.</summary>
   [Inject]
-  private CSBP.Services.Apis.Services.IStockService StockService { get; set; } = default!;
+  private CSBP.Services.Apis.Services.IPedigreeService PedigreeService { get; set; } = default!;
 
   /// <summary>
   /// Initialisierung des Models.
@@ -55,7 +54,6 @@
       Model = new SB400Model
       {
         Nr = id,
-        // TODO Mandant = daten.MandantNr,
       };
       Model.SetMhrf(DialogTypeEnum.New);
     }
@@ -68,13 +66,10 @@
         SelectedPage = 1,
         RowsPerPage = GetRowsPerPage(),
         SelectedRow = 1,
-        SortColumn = $"{nameof(SB400TodoModel.Nummer)}#+",
+        SortColumn = $"{nameof(SbQuelle.Autor)}#+",
       };
     Table.Nr = id;
     InitEditContext(Model);
-    // TODO Lesen der Listen für Auswahlfelder, z.B.:
-    // var lk = Get(StockService.GetConfigurationList(daten, null, "1"));
-    // Model.AuswahlKonfiguration = InsertEmpty(lk?.Select(a => new ListItem(a.Uid, a.Bezeichnung)).ToList());
   }
 
   /// <summary>
@@ -86,19 +81,6 @@
   {
     if (OnInitializedFormular("SB400", "Quellen - SB400", Id, true))
       return;
-
-    // TODO Alle Submit-Aktionen, die vor dem Rendern der Komponenten ausgeführt werden müssen.
-    // var handler = HttpContext.Request.Query["handler"];
-    // if (handler == "Table_All")
-    // {
-    //   Model.SetMhrf(DialogTypeEnum.Copy, ServiceDaten);
-    //   WriteFormularModel(Model.Nr ?? "0", Model);
-    // }
-    // var submit = Model.Submit ?? "";
-    // if (submit == nameof(Model.Import))
-    // {
-    //   var l = SaveUploadFiles("SB400", "filehochladen");
-    // }
   }
 
   /// <summary>
@@ -119,17 +101,6 @@
   /// <returns>True, wenn das Formular geschlossen werden soll, sonst false.</returns>
   protected override bool Submit(string? submit)
   {
-    if (Valid && submit == "OK")
-    {
-      var daten = ServiceDaten;
-      var r = new ServiceErgebnis(); // TODO xxxService.yyy(daten, Model.abc);
-      if (r != null)
-      {
-        Get(r);
-        if (r.Ok)
-          return true;
-      }
-    }
     if (submit == nameof(Model.Refresh))
       Refresh();
     if (submit == nameof(Model.Schliessen))
@@ -147,19 +118,8 @@
   {
     var rm = m?.ReadModel;
     var daten = ServiceDaten;
-    var r = new ServiceErgebnis<List<SB400TodoModel>>(new List<SB400TodoModel>());
-    r.Ergebnis.Add(new SB400TodoModel()
-    {
-      Nummer = "1",
-      Zitat = "Zitat1",
-      Bemerkung = "Bemerkung1",
-      Autor = "Autor1",
-      Beschreibung = "Beschreibung1",
-    });
-    if (rm != null)
-      rm.PageCount = 0;
-    // TODO var l0 = Get(PrivateService.GetClientList(daten, rm), messages);
-    var l = r.Ergebnis?.Select(a => SB400TableRowModel.From(a)).ToList() ?? new List<SB400TableRowModel>();
+    var l0 = Get(PedigreeService.GetSourceList(daten, rm), messages);
+    var l = l0?.Select(a => SB400TableRowModel.From(a)).ToList() ?? new List<SB400TableRowModel>();
     return UpdateTable(m, rm, l);
   }
 

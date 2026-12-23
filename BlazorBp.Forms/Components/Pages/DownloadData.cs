@@ -113,9 +113,10 @@ public static class DownloadData
           }
         case "SB400":
           {
+            var rm = BlazorComponentBaseStatic.ReadFormularTableModel<TableModelBase<SB400TableRowModel>>(s, page, id)?.ReadModel;
             var pm = BlazorComponentBaseStatic.ReadFormularFormModel<SB400Model>(s, page, id);
             var sv = sp.GetService(typeof(IPedigreeService)) as IPedigreeService;
-            //// TODO r = sv?.GetCsvString(daten, page, rm, pm?.Kennzeichen != "0", pm?.Von, pm?.Bis, pm?.Konto, pm?.Betrag);
+            r = sv?.GetCsvString(daten, page, rm);
             break;
           }
         case "TB100":

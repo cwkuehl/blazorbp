@@ -94,7 +94,7 @@ public class FZ310Model : PageModelBase
     {
       Nummer = null;
     }
-    SetMandatoryHiddenReadonly(nameof(Nummer), false, false, mode == Delete, false);
+    SetMandatoryHiddenReadonly(nameof(Nummer), false, false, true, false);
     SetMandatoryHiddenReadonly(nameof(Vorname), false, false, mode == Delete, mode != Delete);
     SetMandatoryHiddenReadonly(nameof(Name), true, false, mode == Delete, false);
     SetMandatoryHiddenReadonly(nameof(Notiz), false, false, mode == Delete, false);

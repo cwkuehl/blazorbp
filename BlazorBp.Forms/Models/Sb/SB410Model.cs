@@ -68,20 +68,14 @@ public class SB410Model : PageModelBase
     {
       Nummer = "";
     }
-    // TODO SetMandatoryHiddenReadonly(nameof(Nummer), true, false, true, false);
-    // SetMandatoryHiddenReadonly(nameof(Thema), true, false, mode == Delete, mode == New);
-    // SetMandatoryHiddenReadonly(nameof(Nummer), false, false, mode == Delete, false);
-    // SetMandatoryHiddenReadonly(nameof(Autor), false, false, mode == Delete, false);
-    // SetMandatoryHiddenReadonly(nameof(Beschreibung), false, false, mode == Delete, false);
-    // SetMandatoryHiddenReadonly(nameof(Zitat), false, false, mode == Delete, false);
-    // SetMandatoryHiddenReadonly(nameof(Bemerkung), false, false, mode == Delete, false);
-    // SetMandatoryHiddenReadonly(nameof(Angelegt), false, false, mode == Delete, false);
-    // SetMandatoryHiddenReadonly(nameof(Geaendert), false, false, mode == Delete, false);
-    // SetMandatoryHiddenReadonly(nameof(Ok), false, false, mode == Delete, false);
-    // SetMandatoryHiddenReadonly(nameof(Abbrechen), false, false, mode == Delete, false);
-
-    // SetMandatoryHiddenReadonly(nameof(Angelegt), false, mode == New, true);
-    // SetMandatoryHiddenReadonly(nameof(Geaendert), false, mode == New, true);
-    // SetMandatoryHiddenReadonly(nameof(Ok), false, false, false, mode == Delete);
+    SetMandatoryHiddenReadonly(nameof(Nummer), false, false, true, false);
+    SetMandatoryHiddenReadonly(nameof(Autor), false, false, mode == Delete, mode != Delete);
+    SetMandatoryHiddenReadonly(nameof(Beschreibung), true, false, mode == Delete, false);
+    SetMandatoryHiddenReadonly(nameof(Zitat), false, false, mode == Delete, false);
+    SetMandatoryHiddenReadonly(nameof(Bemerkung), false, false, mode == Delete, false);
+    SetMandatoryHiddenReadonly(nameof(Angelegt), false, mode == New, true);
+    SetMandatoryHiddenReadonly(nameof(Geaendert), false, mode == New, true);
+    SetMandatoryHiddenReadonly(nameof(Ok), false, false, false, mode == Delete);
+    SetMandatoryHiddenReadonly(nameof(Abbrechen), false, false, false, false);
   }
 }
