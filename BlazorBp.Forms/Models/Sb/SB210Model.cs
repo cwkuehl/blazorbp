@@ -6,6 +6,7 @@ namespace BlazorBp.Forms.Models.Sb;
 
 using System.ComponentModel.DataAnnotations;
 using BlazorSpa.Core.Base;
+using BlazorSpa.Core.Models;
 using CSBP.Services.Apis.Models;
 using CSBP.Services.Base;
 using static BlazorSpa.Core.Base.DialogTypeEnum;
@@ -44,29 +45,13 @@ public class SB210Model : PageModelBase
   [Display(Name = "Bilder", Description = "Bilder")]
   public string? Bilder { get; set; }
 
+  /// <summary>Holt oder setzt die Liste von Geschlecht.</summary>
+  public List<ListItem>? AuswahlGeschlecht { get; set; }
+
   /// <summary>Holt oder setzt Geschlecht.</summary>
-  [Display(Name = "Geschlecht", Description = "")]
-  //// [Required(ErrorMessage = "Geschlecht muss angegeben werden.")]
-  //// [MaxLength(255, ErrorMessage = "Geschlecht darf maximal {1} Zeichen lang sein.")]
-  public string? Geschlecht0 { get; set; }
-
-  /// <summary>Holt oder setzt männlich.</summary>
-  [Display(Name = "männlich", Description = "männlich")]
-  //// [Required(ErrorMessage = "männlich muss angegeben werden.")]
-  //// [MaxLength(255, ErrorMessage = "männlich darf maximal {1} Zeichen lang sein.")]
-  public string? Geschlecht1 { get; set; }
-
-  /// <summary>Holt oder setzt weiblich.</summary>
-  [Display(Name = "weiblich", Description = "weiblich")]
-  //// [Required(ErrorMessage = "weiblich muss angegeben werden.")]
-  //// [MaxLength(255, ErrorMessage = "weiblich darf maximal {1} Zeichen lang sein.")]
-  public string? Geschlecht2 { get; set; }
-
-  /// <summary>Holt oder setzt unbekannt.</summary>
-  [Display(Name = "unbekannt", Description = "unbekannt")]
-  //// [Required(ErrorMessage = "unbekannt muss angegeben werden.")]
-  //// [MaxLength(255, ErrorMessage = "unbekannt darf maximal {1} Zeichen lang sein.")]
-  public string? Geschlecht3 { get; set; }
+  [Display(Name = "Geschlecht", Description = "Geschlecht des Ahnen")]
+  [Required(ErrorMessage = "Geschlecht muss angegeben werden.")]
+  public string? Geschlecht { get; set; }
 
   /// <summary>Holt oder setzt Bilddaten.</summary>
   [Display(Name = "Bilddaten", Description = "")]
@@ -260,22 +245,17 @@ public class SB210Model : PageModelBase
   {
     if (mode == New || mode == Copy)
     {
-      // TODO Nummer = "";
+      Nummer = "";
     }
     if (mode == New)
     {
-      // TODO Thema = null;
+      Geschlecht = CSBP.Services.Apis.Enums.GenderEnum.MAENNLICH.ToString();
     }
-    // TODO SetMandatoryHiddenReadonly(nameof(Nummer), true, false, true, false);
-    // SetMandatoryHiddenReadonly(nameof(Thema), true, false, mode == Delete, mode == New);
-    // SetMandatoryHiddenReadonly(nameof(Nummer), false, false, mode == Delete, false);
-    // SetMandatoryHiddenReadonly(nameof(Geburtsname), false, false, mode == Delete, false);
-    // SetMandatoryHiddenReadonly(nameof(Vorname), false, false, mode == Delete, false);
-    // SetMandatoryHiddenReadonly(nameof(Name), false, false, mode == Delete, false);
-    // SetMandatoryHiddenReadonly(nameof(Geschlecht0), false, false, mode == Delete, false);
-    // SetMandatoryHiddenReadonly(nameof(Geschlecht1), false, false, mode == Delete, false);
-    // SetMandatoryHiddenReadonly(nameof(Geschlecht2), false, false, mode == Delete, false);
-    // SetMandatoryHiddenReadonly(nameof(Geschlecht3), false, false, mode == Delete, false);
+    SetMandatoryHiddenReadonly(nameof(Nummer), false, false, true, false);
+    SetMandatoryHiddenReadonly(nameof(Geburtsname), true, false, mode == Delete, mode == New || mode == Copy);
+    SetMandatoryHiddenReadonly(nameof(Vorname), false, false, mode == Delete, false);
+    SetMandatoryHiddenReadonly(nameof(Name), false, false, mode == Delete, false);
+    SetMandatoryHiddenReadonly(nameof(Geschlecht), true, false, mode == Delete, false);
     // SetMandatoryHiddenReadonly(nameof(Bilddaten), false, false, mode == Delete, false);
     // SetMandatoryHiddenReadonly(nameof(Geburtsdatum), false, false, mode == Delete, false);
     // SetMandatoryHiddenReadonly(nameof(Geburtsbem), false, false, mode == Delete, false);
@@ -302,14 +282,10 @@ public class SB210Model : PageModelBase
     // SetMandatoryHiddenReadonly(nameof(Status1), false, false, mode == Delete, false);
     // SetMandatoryHiddenReadonly(nameof(Status2), false, false, mode == Delete, false);
     // SetMandatoryHiddenReadonly(nameof(Status3), false, false, mode == Delete, false);
-    // SetMandatoryHiddenReadonly(nameof(Angelegt), false, false, mode == Delete, false);
-    // SetMandatoryHiddenReadonly(nameof(Geaendert), false, false, mode == Delete, false);
-    // SetMandatoryHiddenReadonly(nameof(Ok), false, false, mode == Delete, false);
     // SetMandatoryHiddenReadonly(nameof(Hinzufuegen), false, false, mode == Delete, false);
-    // SetMandatoryHiddenReadonly(nameof(Abbrechen), false, false, mode == Delete, false);
-
-    // SetMandatoryHiddenReadonly(nameof(Angelegt), false, mode == New || mode == Copy, true);
-    // SetMandatoryHiddenReadonly(nameof(Geaendert), false, mode == New || mode == Copy, true);
-    // SetMandatoryHiddenReadonly(nameof(Ok), false, false, false, mode == Delete);
+    SetMandatoryHiddenReadonly(nameof(Angelegt), false, mode == New || mode == Copy, true);
+    SetMandatoryHiddenReadonly(nameof(Geaendert), false, mode == New || mode == Copy, true);
+    SetMandatoryHiddenReadonly(nameof(Ok), false, false, false, mode == Delete);
+    SetMandatoryHiddenReadonly(nameof(Abbrechen), false, false, false, false);
   }
 }

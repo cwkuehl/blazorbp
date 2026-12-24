@@ -16,71 +16,89 @@
   @* <InputText type="hidden" @bind-Value="Model!.ReadonlyHiddenError"/> *@
   <input type="hidden" name="SubmitControl"/>
   <div class="row mt-1 g-0">
-    <LabelInputValid AutoPostback="" For="@(() => Model!.Bilder)" VerticalColClass="form-group col-md-2"/>
+    <div class="col-md-6">
+      <div class="row">
+        <LabelInputValid AutoPostback="" For="@(() => Model!.Nummer)" VerticalColClass="form-group col-md-4"/>
+        <LabelInputValid AutoPostback="" For="@(() => Model!.Geburtsname)" VerticalColClass="form-group col ms-1"/>
+      </div>
+      <div class="row mt-1 g-0">
+        <LabelInputValid AutoPostback="" For="@(() => Model!.Vorname)" VerticalColClass="form-group col-md-4"/>
+        <LabelInputValid AutoPostback="" For="@(() => Model!.Name)" VerticalColClass="form-group col ms-1"/>
+      </div>
+      <div class="row mt-1 g-0">
+        <LabelInputValid type="radio" AutoPostback="" DataList="Model!.AuswahlGeschlecht" For="@(() => Model!.Geschlecht)" VerticalColClass="form-group col"/>
+      </div>
+    </div>
+    <div class="col ms-1">
+      <div class="row mt-1 g-0">
+        <LabelInputValid rows="8" AutoPostback="" For="@(() => Model!.Bilder)" VerticalColClass="form-group col"/>
+      </div>
+    </div>
   </div>
   <div class="row mt-1 g-0">
-    <LabelInputValid AutoPostback="" For="@(() => Model!.Geschlecht1)" VerticalColClass="form-group col-md-2"/>
-    <LabelInputValid AutoPostback="" For="@(() => Model!.Geschlecht2)" VerticalColClass="form-group col-md-2"/>
-    <LabelInputValid AutoPostback="" For="@(() => Model!.Geschlecht3)" VerticalColClass="form-group col-md-2"/>
+    <LabelInputValid AutoPostback="" For="@(() => Model!.Bilddaten)" VerticalColClass="form-group col"/>
   </div>
   <div class="row mt-1 g-0">
-    <LabelInputValid AutoPostback="" For="@(() => Model!.Bilddaten)" VerticalColClass="form-group col-md-2"/>
+    <LabelInputValid AutoPostback="" For="@(() => Model!.Geburtsdatum)" VerticalColClass="form-group col-md-3"/>
+    <LabelInputValid AutoPostback="" For="@(() => Model!.Geburtsort)" VerticalColClass="form-group col-md-3 ms-1"/>
+    <LabelInputValid rows="2" AutoPostback="" For="@(() => Model!.Geburtsbem)" VerticalColClass="form-group col ms-1"/>
   </div>
   <div class="row mt-1 g-0">
-    <LabelInputValid AutoPostback="" For="@(() => Model!.Geburtsbem)" VerticalColClass="form-group col-md-2"/>
+    <LabelInputValid AutoPostback="" For="@(() => Model!.Taufdatum)" VerticalColClass="form-group col-md-3"/>
+    <LabelInputValid AutoPostback="" For="@(() => Model!.Taufort)" VerticalColClass="form-group col-md-3 ms-1"/>
+    <LabelInputValid rows="2" AutoPostback="" For="@(() => Model!.Taufbem)" VerticalColClass="form-group col ms-1"/>
   </div>
   <div class="row mt-1 g-0">
-    <LabelInputValid AutoPostback="" For="@(() => Model!.Taufbem)" VerticalColClass="form-group col-md-2"/>
+    <LabelInputValid AutoPostback="" For="@(() => Model!.Todesdatum)" VerticalColClass="form-group col-md-3"/>
+    <LabelInputValid AutoPostback="" For="@(() => Model!.Todesort)" VerticalColClass="form-group col-md-3 ms-1"/>
+    <LabelInputValid rows="2" AutoPostback="" For="@(() => Model!.Todesbem)" VerticalColClass="form-group col ms-1"/>
   </div>
   <div class="row mt-1 g-0">
-    <LabelInputValid AutoPostback="" For="@(() => Model!.Todesbem)" VerticalColClass="form-group col-md-2"/>
+    <LabelInputValid AutoPostback="" For="@(() => Model!.Begraebnisdatum)" VerticalColClass="form-group col-md-3"/>
+    <LabelInputValid AutoPostback="" For="@(() => Model!.Begraebnisort)" VerticalColClass="form-group col-md-3 ms-1"/>
+    <LabelInputValid rows="2" AutoPostback="" For="@(() => Model!.Begraebnisbem)" VerticalColClass="form-group col ms-1"/>
   </div>
   <div class="row mt-1 g-0">
-    <LabelInputValid AutoPostback="" For="@(() => Model!.Begraebnisbem)" VerticalColClass="form-group col-md-2"/>
-  </div>
-  <div class="row mt-1 g-0">
-    <LabelInputValid AutoPostback="" For="@(() => Model!.Bemerkung)" VerticalColClass="form-group col-md-2"/>
+    <LabelInputValid AutoPostback="" For="@(() => Model!.Konfession)" VerticalColClass="form-group col-md-3"/>
+    <LabelInputValid AutoPostback="" For="@(() => Model!.Titel)" VerticalColClass="form-group col-md-3 ms-1"/>
+    <LabelInputValid rows="2" AutoPostback="" For="@(() => Model!.Bemerkung)" VerticalColClass="form-group col ms-1"/>
   </div>
   <div class="row mt-1 g-0">
     <LabelInputValid AutoPostback="" For="@(() => Model!.Status1)" VerticalColClass="form-group col-md-2"/>
-    <LabelInputValid AutoPostback="" For="@(() => Model!.Status2)" VerticalColClass="form-group col-md-2"/>
-    <LabelInputValid AutoPostback="" For="@(() => Model!.Status3)" VerticalColClass="form-group col-md-2"/>
+    <LabelInputValid AutoPostback="" For="@(() => Model!.Status2)" VerticalColClass="form-group col-md-2 ms-1"/>
+    <LabelInputValid AutoPostback="" For="@(() => Model!.Status3)" VerticalColClass="form-group col-md-2 ms-1"/>
   </div>
   <div class="row mt-1 g-0">
+    <LabelInputValid AutoPostback="" For="@(() => Model!.Gatte)" VerticalColClass="form-group col-md-6"/>
+    <LabelInputValid AutoPostback="" For="@(() => Model!.GatteNr)" VerticalColClass="form-group col ms-1"/>
+  </div>
+  <div class="row mt-1 g-0">
+    <LabelInputValid AutoPostback="" For="@(() => Model!.Vater)" VerticalColClass="form-group col-md-6"/>
+    <LabelInputValid AutoPostback="" For="@(() => Model!.VaterNr)" VerticalColClass="form-group col ms-1"/>
+  </div>
+  <div class="row mt-1 g-0">
+    <LabelInputValid AutoPostback="" For="@(() => Model!.Mutter)" VerticalColClass="form-group col-md-6"/>
+    <LabelInputValid AutoPostback="" For="@(() => Model!.MutterNr)" VerticalColClass="form-group col ms-1"/>
+  </div>
+  <div class="row mt-1 g-0">
+    <LabelInputValid AutoPostback="" For="@(() => Model!.Quelle)" VerticalColClass="form-group col"/>
+  </div>
+  <div class="row mt-1 g-0">
+    <LabelInputValid AutoPostback="" For="@(() => Model!.Angelegt)" VerticalColClass="form-group col-md-6"/>
+    <LabelInputValid AutoPostback="" For="@(() => Model!.Geaendert)" VerticalColClass="form-group col ms-1"/>
+  </div>
+  <div class="modal-footer mt-2 p-0">
     <SubmitButton class="btn btn-primary col-md-2 ms-1" For="@(() => Model!.Ok)"/>
     <SubmitButton class="btn btn-secondary col-md-2 ms-1" For="@(() => Model!.Hinzufuegen)"/>
     <SubmitButton class="btn btn-secondary col-md-2 ms-1" For="@(() => Model!.Abbrechen)"/>
-    @* TODO <button type="button" class="btn btn-secondary col-md-2 ms-1" data-bs-dismiss="modal">Abbrechen</button> *@
-  </div>
-  <div class="row mt-1 g-0">
-    <LabelInputValid AutoPostback="" For="@(() => Model!.Nummer)" VerticalColClass="form-group col-md-2"/>
-    <LabelInputValid AutoPostback="" For="@(() => Model!.Geburtsname)" VerticalColClass="form-group col-md-2"/>
-    <LabelInputValid AutoPostback="" For="@(() => Model!.Vorname)" VerticalColClass="form-group col-md-2"/>
-    <LabelInputValid AutoPostback="" For="@(() => Model!.Name)" VerticalColClass="form-group col-md-2"/>
-    <LabelInputValid AutoPostback="" For="@(() => Model!.Geschlecht0)" VerticalColClass="form-group col-md-2"/>
-    <LabelInputValid AutoPostback="" For="@(() => Model!.Geburtsdatum)" VerticalColClass="form-group col-md-2"/>
-    <LabelInputValid AutoPostback="" For="@(() => Model!.Geburtsort)" VerticalColClass="form-group col-md-2"/>
-    <LabelInputValid AutoPostback="" For="@(() => Model!.Taufdatum)" VerticalColClass="form-group col-md-2"/>
-    <LabelInputValid AutoPostback="" For="@(() => Model!.Taufort)" VerticalColClass="form-group col-md-2"/>
-    <LabelInputValid AutoPostback="" For="@(() => Model!.Todesdatum)" VerticalColClass="form-group col-md-2"/>
-    <LabelInputValid AutoPostback="" For="@(() => Model!.Todesort)" VerticalColClass="form-group col-md-2"/>
-    <LabelInputValid AutoPostback="" For="@(() => Model!.Begraebnisdatum)" VerticalColClass="form-group col-md-2"/>
-    <LabelInputValid AutoPostback="" For="@(() => Model!.Begraebnisort)" VerticalColClass="form-group col-md-2"/>
-    <LabelInputValid AutoPostback="" For="@(() => Model!.Konfession)" VerticalColClass="form-group col-md-2"/>
-    <LabelInputValid AutoPostback="" For="@(() => Model!.Titel)" VerticalColClass="form-group col-md-2"/>
-    <LabelInputValid AutoPostback="" For="@(() => Model!.Gatte)" VerticalColClass="form-group col-md-2"/>
-    <LabelInputValid AutoPostback="" For="@(() => Model!.GatteNr)" VerticalColClass="form-group col-md-2"/>
-    <LabelInputValid AutoPostback="" For="@(() => Model!.Vater)" VerticalColClass="form-group col-md-2"/>
-    <LabelInputValid AutoPostback="" For="@(() => Model!.VaterNr)" VerticalColClass="form-group col-md-2"/>
-    <LabelInputValid AutoPostback="" For="@(() => Model!.Mutter)" VerticalColClass="form-group col-md-2"/>
-    <LabelInputValid AutoPostback="" For="@(() => Model!.MutterNr)" VerticalColClass="form-group col-md-2"/>
-    <LabelInputValid AutoPostback="" For="@(() => Model!.Quelle)" VerticalColClass="form-group col-md-2"/>
-    <LabelInputValid AutoPostback="" For="@(() => Model!.Angelegt)" VerticalColClass="form-group col-md-2"/>
-    <LabelInputValid AutoPostback="" For="@(() => Model!.Geaendert)" VerticalColClass="form-group col-md-2"/>
   </div>
 </EditForm>
 
 @code {
+  /// <summary>Holt oder setzt den betroffenen Service.</summary>
+  [Inject]
+  private CSBP.Services.Apis.Services.IPedigreeService PedigreeService { get; set; } = default!;
+
   /// <summary>
   /// Initialisierung des Models.
   /// </summary>
@@ -89,31 +107,32 @@
   /// <param name="table">Evtl. gelesenes Table-Model.</param>
   protected override void Init(string? id0, SB210Model? model = null, TableModelBase<TableRowModelBase>? table = null)
   {
-    var daten = ServiceDaten;
-    var (dt, id) = Formular.GetDtId(id0);
-    if (model != null)
-      Model = model;
-    if (Model == null)
-    {
-      Model = new SB210Model
+      var daten = ServiceDaten;
+      var (dt, id) = Formular.GetDtId(id0);
+      if (model != null)
+          Model = model;
+      if (Model == null)
       {
-        DialogType = dt,
-        Nr = id,
-      };
-      if (dt == DialogTypeEnum.Edit || dt == DialogTypeEnum.Delete || dt == DialogTypeEnum.Copy)
+          Model = new SB210Model
+    {
+      DialogType = dt,
+      Nr = id,
+    };
+      if (dt == BlazorSpa.Core.Base.DialogTypeEnum.Edit || dt == DialogTypeEnum.Delete || dt == DialogTypeEnum.Copy)
       {
         // TODO Lesen des Models aus der Datenbank, z.B.:
-        // var r = StockService.GetStock(daten, id ?? "");
-        // if (r.Ok && r.Ergebnis != null)
-        //   Model.From(r.Ergebnis);
+        var r = PedigreeService.GetAncestor(daten, id ?? "");
+        //if (r.Ok && r.Ergebnis != null)
+        //  Model.From(r.Ergebnis);
       }
       Model.SetMhrf(dt);
     }
     Model.Nr = id;
     InitEditContext(Model);
-    // TODO Lesen der Listen für Auswahlfelder, z.B.:
-    // var l0 = Get(StockService.GetStateList(daten));
-    // Model.AuswahlStatus = InsertEmpty(l0?.Select(a => new ListItem(a.Schluessel, a.Wert)).ToList());
+
+    // Lesen der Listen für Auswahlfelder.
+    if (Model.AuswahlGeschlecht == null)
+      Model.AuswahlGeschlecht = [ new ListItem(CSBP.Services.Apis.Enums.GenderEnum.MAENNLICH.ToString(), "männlich"),new ListItem(CSBP.Services.Apis.Enums.GenderEnum.WEIBLICH.ToString(), "weiblich"), new ListItem(CSBP.Services.Apis.Enums.GenderEnum.NEUTRUM.ToString(), "unbekannt") ];
   }
 
   /// <summary>Initialisierung der Komponente.</summary>
@@ -159,5 +178,6 @@
   {
     model.DialogType = model0.DialogType;
     model.ReadonlyHiddenError = model0.ReadonlyHiddenError;
+    model.AuswahlGeschlecht = model0.AuswahlGeschlecht;
   }
 }
