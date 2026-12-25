@@ -110,28 +110,21 @@ public class SB200Model : PageModelBase
   {
     if (mode == New || mode == Copy)
     {
-      Name = "";
-      Vorname = "";
+      Name = "%%";
+      Vorname = "%%";
     }
-    // TODO SetMandatoryHiddenReadonly(nameof(Nummer), true, false, true, false);
-    // SetMandatoryHiddenReadonly(nameof(Thema), true, false, mode == Delete, mode == New);
-    // SetMandatoryHiddenReadonly(nameof(Ahnen), false, false, mode == Delete, false);
-    // SetMandatoryHiddenReadonly(nameof(Name), false, false, mode == Delete, false);
-    // SetMandatoryHiddenReadonly(nameof(Vorname), false, false, mode == Delete, false);
-    // SetMandatoryHiddenReadonly(nameof(Filtern), false, false, mode == Delete, false);
-    // SetMandatoryHiddenReadonly(nameof(Springen0), false, false, mode == Delete, false);
-    // SetMandatoryHiddenReadonly(nameof(SpName), false, false, mode == Delete, false);
-    // SetMandatoryHiddenReadonly(nameof(SpVater), false, false, mode == Delete, false);
-    // SetMandatoryHiddenReadonly(nameof(SpMutter), false, false, mode == Delete, false);
-    // SetMandatoryHiddenReadonly(nameof(SpKind), false, false, mode == Delete, false);
-    // SetMandatoryHiddenReadonly(nameof(SpEhegatte), false, false, mode == Delete, false);
-    // SetMandatoryHiddenReadonly(nameof(SpGeschwister), false, false, mode == Delete, false);
-    // SetMandatoryHiddenReadonly(nameof(SpFamilie), false, false, mode == Delete, false);
-    // SetMandatoryHiddenReadonly(nameof(SpFamilienKind), false, false, mode == Delete, false);
-
-    // SetMandatoryHiddenReadonly(nameof(Angelegt), false, mode == New || mode == Copy, true);
-    // SetMandatoryHiddenReadonly(nameof(Geaendert), false, mode == New || mode == Copy, true);
-    // SetMandatoryHiddenReadonly(nameof(Ok), false, false, false, mode == Delete);
+    SetMandatoryHiddenReadonly(nameof(Name), false, false, false, false);
+    SetMandatoryHiddenReadonly(nameof(Vorname), false, false, false, false);
+    SetMandatoryHiddenReadonly(nameof(Filtern), false, false, false, false);
+    SetMandatoryHiddenReadonly(nameof(Springen0), false, false, false, false);
+    SetMandatoryHiddenReadonly(nameof(SpName), false, false, false, false);
+    SetMandatoryHiddenReadonly(nameof(SpVater), false, false, false, false);
+    SetMandatoryHiddenReadonly(nameof(SpMutter), false, false, false, false);
+    SetMandatoryHiddenReadonly(nameof(SpKind), false, false, false, false);
+    SetMandatoryHiddenReadonly(nameof(SpEhegatte), false, false, false, false);
+    SetMandatoryHiddenReadonly(nameof(SpGeschwister), false, false, false, false);
+    SetMandatoryHiddenReadonly(nameof(SpFamilie), false, false, false, false);
+    SetMandatoryHiddenReadonly(nameof(SpFamilienKind), false, false, false, false);
     SetMandatoryHiddenReadonly(nameof(Print), false, false, false, false);
     SetMandatoryHiddenReadonly(nameof(Floppy), false, false, false, false);
     SetMandatoryHiddenReadonly(nameof(Refresh), false, false, false, false);

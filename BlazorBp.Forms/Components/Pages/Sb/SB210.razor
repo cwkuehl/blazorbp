@@ -31,7 +31,7 @@
     </div>
     <div class="col ms-1">
       <div class="row mt-1 g-0">
-        <LabelInputValid rows="8" AutoPostback="" For="@(() => Model!.Bilder)" VerticalColClass="form-group col"/>
+        <LabelInputValid rows="7" AutoPostback="" For="@(() => Model!.Bilder)" VerticalColClass="form-group col"/>
       </div>
     </div>
   </div>
@@ -41,27 +41,27 @@
   <div class="row mt-1 g-0">
     <LabelInputValid AutoPostback="" For="@(() => Model!.Geburtsdatum)" VerticalColClass="form-group col-md-3"/>
     <LabelInputValid AutoPostback="" For="@(() => Model!.Geburtsort)" VerticalColClass="form-group col-md-3 ms-1"/>
-    <LabelInputValid rows="2" AutoPostback="" For="@(() => Model!.Geburtsbem)" VerticalColClass="form-group col ms-1"/>
+    <LabelInputValid rows="1" AutoPostback="" For="@(() => Model!.Geburtsbem)" VerticalColClass="form-group col ms-1"/>
   </div>
   <div class="row mt-1 g-0">
     <LabelInputValid AutoPostback="" For="@(() => Model!.Taufdatum)" VerticalColClass="form-group col-md-3"/>
     <LabelInputValid AutoPostback="" For="@(() => Model!.Taufort)" VerticalColClass="form-group col-md-3 ms-1"/>
-    <LabelInputValid rows="2" AutoPostback="" For="@(() => Model!.Taufbem)" VerticalColClass="form-group col ms-1"/>
+    <LabelInputValid rows="1" AutoPostback="" For="@(() => Model!.Taufbem)" VerticalColClass="form-group col ms-1"/>
   </div>
   <div class="row mt-1 g-0">
     <LabelInputValid AutoPostback="" For="@(() => Model!.Todesdatum)" VerticalColClass="form-group col-md-3"/>
     <LabelInputValid AutoPostback="" For="@(() => Model!.Todesort)" VerticalColClass="form-group col-md-3 ms-1"/>
-    <LabelInputValid rows="2" AutoPostback="" For="@(() => Model!.Todesbem)" VerticalColClass="form-group col ms-1"/>
+    <LabelInputValid rows="1" AutoPostback="" For="@(() => Model!.Todesbem)" VerticalColClass="form-group col ms-1"/>
   </div>
   <div class="row mt-1 g-0">
     <LabelInputValid AutoPostback="" For="@(() => Model!.Begraebnisdatum)" VerticalColClass="form-group col-md-3"/>
     <LabelInputValid AutoPostback="" For="@(() => Model!.Begraebnisort)" VerticalColClass="form-group col-md-3 ms-1"/>
-    <LabelInputValid rows="2" AutoPostback="" For="@(() => Model!.Begraebnisbem)" VerticalColClass="form-group col ms-1"/>
+    <LabelInputValid rows="1" AutoPostback="" For="@(() => Model!.Begraebnisbem)" VerticalColClass="form-group col ms-1"/>
   </div>
   <div class="row mt-1 g-0">
     <LabelInputValid AutoPostback="" For="@(() => Model!.Konfession)" VerticalColClass="form-group col-md-3"/>
     <LabelInputValid AutoPostback="" For="@(() => Model!.Titel)" VerticalColClass="form-group col-md-3 ms-1"/>
-    <LabelInputValid rows="2" AutoPostback="" For="@(() => Model!.Bemerkung)" VerticalColClass="form-group col ms-1"/>
+    <LabelInputValid rows="1" AutoPostback="" For="@(() => Model!.Bemerkung)" VerticalColClass="form-group col ms-1"/>
   </div>
   <div class="row mt-1 g-0">
     <LabelInputValid AutoPostback="" For="@(() => Model!.Status1)" VerticalColClass="form-group col-md-2"/>
@@ -120,10 +120,10 @@
     };
       if (dt == BlazorSpa.Core.Base.DialogTypeEnum.Edit || dt == DialogTypeEnum.Delete || dt == DialogTypeEnum.Copy)
       {
-        // TODO Lesen des Models aus der Datenbank, z.B.:
+        // Lesen des Models aus der Datenbank.
         var r = PedigreeService.GetAncestor(daten, id ?? "");
-        //if (r.Ok && r.Ergebnis != null)
-        //  Model.From(r.Ergebnis);
+        if (r.Ok && r.Ergebnis != null)
+          Model.From(r.Ergebnis, daten, PedigreeService);
       }
       Model.SetMhrf(dt);
     }
@@ -133,12 +133,17 @@
     // Lesen der Listen für Auswahlfelder.
     if (Model.AuswahlGeschlecht == null)
       Model.AuswahlGeschlecht = [ new ListItem(CSBP.Services.Apis.Enums.GenderEnum.MAENNLICH.ToString(), "männlich"),new ListItem(CSBP.Services.Apis.Enums.GenderEnum.WEIBLICH.ToString(), "weiblich"), new ListItem(CSBP.Services.Apis.Enums.GenderEnum.NEUTRUM.ToString(), "unbekannt") ];
+    if (Model.AuswahlQuelle == null)
+    {
+      var ls = Get(PedigreeService.GetSourceList(daten, null));
+      Model.AuswahlQuelle = InsertEmpty(ls?.Select(s => new ListItem(s.Uid, s.Beschreibung)).ToList());
+    }
   }
 
   /// <summary>Initialisierung der Komponente.</summary>
   protected override void OnInitialized()
   {
-    if (OnInitializedFormular("SB210", "TODO Titel - SB210", Id, false))
+    if (OnInitializedFormular("SB210", "Ahn - SB210", Id, false))
       return;
   }
  
@@ -179,5 +184,6 @@
     model.DialogType = model0.DialogType;
     model.ReadonlyHiddenError = model0.ReadonlyHiddenError;
     model.AuswahlGeschlecht = model0.AuswahlGeschlecht;
+    model.AuswahlQuelle = model0.AuswahlQuelle;
   }
 }

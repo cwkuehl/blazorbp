@@ -13,7 +13,7 @@
     <TableColumn Field="@nameof(SB200TableRowModel.Geburtsname)" SortField="@nameof(SbPerson.Geburtsname)" TModel="SB200Model" TRTable="SB200TableRowModel"/>
     <TableColumn Field="@nameof(SB200TableRowModel.Vorname)" SortField="@nameof(SbPerson.Vorname)" TModel="SB200Model" TRTable="SB200TableRowModel"/>
     <TableColumn Field="@nameof(SB200TableRowModel.Name)" SortField="@nameof(SbPerson.Name)" TModel="SB200Model" TRTable="SB200TableRowModel"/>
-    <TableColumn Field="@nameof(SB200TableRowModel.Geschlecht0)" SortField="@nameof(SbPerson.Geschlecht)" TModel="SB200Model" TRTable="SB200TableRowModel"/>
+    <TableColumn Field="@nameof(SB200TableRowModel.Geschlecht)" SortField="@nameof(SbPerson.Geschlecht)" TModel="SB200Model" TRTable="SB200TableRowModel"/>
     @* <TableColumn Field="@nameof(SB200TableRowModel.Bilddaten)" SortField="@nameof(SbPerson.Bilddaten)" TModel="SB200Model" TRTable="SB200TableRowModel"/> *@
     <TableColumn Field="@nameof(SB200TableRowModel.Geburtsdatum)" SortField="@nameof(SbPerson.Birthdate)" TModel="SB200Model" TRTable="SB200TableRowModel"/>
     @* <TableColumn Field="@nameof(SB200TableRowModel.Geburtsbem)" SortField="@nameof(SbPerson.Geburtsbem)" TModel="SB200Model" TRTable="SB200TableRowModel"/>
@@ -30,12 +30,8 @@
     <TableColumn Field="@nameof(SB200TableRowModel.Konfession)" SortField="@nameof(SbPerson.Konfession)" TModel="SB200Model" TRTable="SB200TableRowModel"/>
     <TableColumn Field="@nameof(SB200TableRowModel.Bemerkung)" SortField="@nameof(SbPerson.Bemerkung)" TModel="SB200Model" TRTable="SB200TableRowModel"/>
     <TableColumn Field="@nameof(SB200TableRowModel.Titel)" SortField="@nameof(SbPerson.Titel)" TModel="SB200Model" TRTable="SB200TableRowModel"/>
-    <TableColumn Field="@nameof(SB200TableRowModel.Gatte)" SortField="@nameof(SbPerson.Gatte)" TModel="SB200Model" TRTable="SB200TableRowModel"/>
-    <TableColumn Field="@nameof(SB200TableRowModel.GatteNr)" SortField="@nameof(SbPerson.GatteNr)" TModel="SB200Model" TRTable="SB200TableRowModel"/>
     <TableColumn Field="@nameof(SB200TableRowModel.Vater)" SortField="@nameof(SbPerson.Vater)" TModel="SB200Model" TRTable="SB200TableRowModel"/>
-    <TableColumn Field="@nameof(SB200TableRowModel.VaterNr)" SortField="@nameof(SbPerson.VaterNr)" TModel="SB200Model" TRTable="SB200TableRowModel"/>
     <TableColumn Field="@nameof(SB200TableRowModel.Mutter)" SortField="@nameof(SbPerson.Mutter)" TModel="SB200Model" TRTable="SB200TableRowModel"/>
-    <TableColumn Field="@nameof(SB200TableRowModel.MutterNr)" SortField="@nameof(SbPerson.MutterNr)" TModel="SB200Model" TRTable="SB200TableRowModel"/>
     <TableColumn Field="@nameof(SB200TableRowModel.Quelle)" SortField="@nameof(SbPerson.Quelle)" TModel="SB200Model" TRTable="SB200TableRowModel"/>
     <TableColumn Field="@nameof(SB200TableRowModel.Status1)" SortField="@nameof(SbPerson.Status1)" TModel="SB200Model" TRTable="SB200TableRowModel"/>
     <TableColumn Field="@nameof(SB200TableRowModel.Status2)" SortField="@nameof(SbPerson.Status2)" TModel="SB200Model" TRTable="SB200TableRowModel"/>
@@ -72,7 +68,7 @@
   <div class="modal-footer mt-2 p-0">
     <SubmitButton class="btn btn-secondary col-md-1 ms-1" imageclass="bi bi-printer-fill-nav-menu" For="@(() => Model!.Print)"/>
     <SubmitButton class="btn btn-secondary col-md-1 ms-1" imageclass="bi bi-floppy-button" For="@(() => Model!.Floppy)"/>
-    <SubmitButton class="btn btn-primary col-md-2 ms-1" imageclass="bi bi-arrow-clockwise-button" For="@(() => Model!.Refresh)"/>
+    <SubmitButton class="btn btn-primary col-md-1 ms-1" imageclass="bi bi-arrow-clockwise-button" For="@(() => Model!.Refresh)"/>
     <SubmitButton class="btn btn-secondary col-md-2 ms-1" imageclass="bi bi-x-lg-button" For="@(() => Model!.Schliessen)"/>
   </div>
 </EditForm>
@@ -164,7 +160,7 @@
           return true;
       }
     }
-    if (submit == nameof(Model.Refresh))
+    if (submit == nameof(Model.Name) || submit == nameof(Model.Vorname) || submit == nameof(Model.Refresh))
       Refresh();
     if (submit == nameof(Model.Schliessen))
       return true;
@@ -181,7 +177,7 @@
   {
     var rm = m?.ReadModel;
     var daten = ServiceDaten;
-    var l0 = Get(PedigreeService.GetAncestorList(daten, rm), messages);
+    var l0 = Get(PedigreeService.GetAncestorList(daten, rm, Model.Filtern ? Model.Name : null, Model.Filtern ? Model.Vorname : null), messages);
     var l = l0?.Select(a => SB200TableRowModel.From(a)).ToList() ?? new List<SB200TableRowModel>();
     return UpdateTable(m, rm, l);
   }
