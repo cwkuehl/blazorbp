@@ -42,6 +42,9 @@ public class SB210Model : PageModelBase
   [MaxLength(50, ErrorMessage = "Name darf maximal {1} Zeichen lang sein.")]
   public string? Name { get; set; }
 
+  /// <summary>Holt oder setzt die Liste von Bildern.</summary>
+  public List<ByteDaten>? ListeBilder { get; set; }
+
   /// <summary>Holt oder setzt Bilder.</summary>
   [Display(Name = "Bilder", Description = "Bilder zum Ahnen")]
   public string? Bilder { get; set; }
@@ -211,22 +214,26 @@ public class SB210Model : PageModelBase
     if (r.Ok && r?.Ergebnis != null)
     {
       foreach (var p in r.Ergebnis)
-      {
         Functions.Append(gatte, "; ", p.AncestorName);
-      }
     }
     Nummer = m.Uid;
     Geburtsname = m.Geburtsname;
     Vorname = m.Vorname;
     Name = m.Name;
     Geschlecht = m.Geschlecht;
-    var r1 = service.GetBytes(daten, m.Uid);
-    if (r1.Ok && r1?.Ergebnis != null)
+    var r0 = service.GetBytes(daten, m.Uid);
+    Bilddaten = "";
+    if (r0.Ok && r0?.Ergebnis != null)
     {
-      foreach (var b in r1.Ergebnis)
+      ListeBilder ??= new();
+      ListeBilder.Clear();
+      foreach (var b in r0.Ergebnis)
       {
-        // TODO AppendImage(b.Bytes, b.Metadaten);
+        // AppendImage(b.Bytes, b.Metadaten);
+        ListeBilder.Add(b);
+        Bilddaten = Functions.Append(Bilddaten, Konstanten.CrLf, b.Metadaten);
       }
+      //// ListeBilder = r0?.Ergebnis;
     }
     Bilder = null; // TODO Bilder
     Geburtsdatum = m.Birthdate;

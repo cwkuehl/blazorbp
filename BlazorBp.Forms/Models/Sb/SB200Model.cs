@@ -88,8 +88,8 @@ public class SB200Model : PageModelBase
   //// [MaxLength(255, ErrorMessage = "Familien-Kind darf maximal {1} Zeichen lang sein.")]
   public string? SpFamilienKind { get; set; }
 
-  /// <summary>Holt oder setzt Action.print.</summary>
-  [Display(Name = "Action.print", Description = "Action.print")]
+  /// <summary>Holt oder setzt Drucken.</summary>
+  [Display(Name = "Drucken", Description = "Drucken von Ahnen")]
   public string? Print { get; set; }
 
   /// <summary>Holt oder setzt Importieren und Exportieren.</summary>

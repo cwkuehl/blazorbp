@@ -17,7 +17,7 @@
   <input type="hidden" name="SubmitControl"/>
   <div class="row mt-1 g-0">
     <div class="col-md-6">
-      <div class="row">
+      <div class="row mt-1 g-0">
         <LabelInputValid AutoPostback="" For="@(() => Model!.Nummer)" VerticalColClass="form-group col-md-4"/>
         <LabelInputValid AutoPostback="" For="@(() => Model!.Geburtsname)" VerticalColClass="form-group col ms-1"/>
       </div>
@@ -36,7 +36,7 @@
     </div>
   </div>
   <div class="row mt-1 g-0">
-    <LabelInputValid AutoPostback="" For="@(() => Model!.Bilddaten)" VerticalColClass="form-group col"/>
+    <LabelInputValid rows="2" maxlength="25500" AutoPostback="" For="@(() => Model!.Bilddaten)" VerticalColClass="form-group col"/>
   </div>
   <div class="row mt-1 g-0">
     <LabelInputValid AutoPostback="" For="@(() => Model!.Geburtsdatum)" VerticalColClass="form-group col-md-3"/>
@@ -107,17 +107,17 @@
   /// <param name="table">Evtl. gelesenes Table-Model.</param>
   protected override void Init(string? id0, SB210Model? model = null, TableModelBase<TableRowModelBase>? table = null)
   {
-      var daten = ServiceDaten;
-      var (dt, id) = Formular.GetDtId(id0);
-      if (model != null)
-          Model = model;
-      if (Model == null)
-      {
-          Model = new SB210Model
+    var daten = ServiceDaten;
+    var (dt, id) = Formular.GetDtId(id0);
+    if (model != null)
+        Model = model;
+    if (Model == null)
     {
-      DialogType = dt,
-      Nr = id,
-    };
+      Model = new SB210Model
+      {
+        DialogType = dt,
+        Nr = id,
+      };
       if (dt == BlazorSpa.Core.Base.DialogTypeEnum.Edit || dt == DialogTypeEnum.Delete || dt == DialogTypeEnum.Copy)
       {
         // Lesen des Models aus der Datenbank.
@@ -183,6 +183,7 @@
   {
     model.DialogType = model0.DialogType;
     model.ReadonlyHiddenError = model0.ReadonlyHiddenError;
+    model.ListeBilder = model0.ListeBilder;
     model.AuswahlGeschlecht = model0.AuswahlGeschlecht;
     model.AuswahlQuelle = model0.AuswahlQuelle;
   }
