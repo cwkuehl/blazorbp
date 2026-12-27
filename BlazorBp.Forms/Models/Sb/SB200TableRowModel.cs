@@ -38,10 +38,6 @@ public class SB200TableRowModel : TableRowModelBase
   [Display(Name = "Geschlecht", Description = "")]
   public string? Geschlecht { get; set; }
 
-  /// <summary>Holt oder setzt Bilddaten.</summary>
-  [Display(Name = "Bilddaten", Description = "")]
-  public string? Bilddaten { get; set; }
-
   /// <summary>Holt oder setzt Geboren.</summary>
   [Display(Name = "Geboren", Description = "Geburtsdatum")]
   public string? Geburtsdatum { get; set; }
@@ -154,7 +150,6 @@ public class SB200TableRowModel : TableRowModelBase
       Vorname = m.Vorname,
       Name = m.Name,
       Geschlecht = m.Geschlecht,
-      //// TODO Bilddaten = m.Bilddaten,
       Geburtsdatum = m.Birthdate,
       Geburtsbem = m.Birthdate,
       Geburtsort = m.Birthplace,

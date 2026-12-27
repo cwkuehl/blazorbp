@@ -390,6 +390,35 @@ public static partial class Funktionen
   }
 
   /// <summary>
+  /// Returns the MIME type for a given image file extension.
+  /// </summary>
+  /// <param name="ext">Affected image file extension.</param>
+  /// <returns>MIME type for the given image file extension.</returns>
+  public static object GetImageMimeType(string ext)
+  {
+    if (string.IsNullOrEmpty(ext))
+      return "image/png";
+    ext = ext.ToLower();
+    if (ext == ".jpg" || ext == ".jpeg")
+      return "image/jpeg";
+    if (ext == ".gif")
+      return "image/gif";
+    if (ext == ".bmp")
+      return "image/bmp";
+    if (ext == ".tif" || ext == ".tiff")
+      return "image/tiff";
+    if (ext == ".ico")
+      return "image/x-icon";
+    if (ext == ".svg")
+      return "image/svg+xml";
+    if (ext == ".webp")
+      return "image/webp";
+    if (ext == ".png")
+      return "image/png";
+    return "image/png";
+  }
+
+  /// <summary>
   /// Gets a random integer.
   /// </summary>
   /// <returns>Random integer.</returns>

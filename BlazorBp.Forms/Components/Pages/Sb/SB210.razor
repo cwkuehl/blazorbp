@@ -31,7 +31,15 @@
     </div>
     <div class="col ms-1">
       <div class="row mt-1 g-0">
-        <LabelInputValid rows="7" AutoPostback="" For="@(() => Model!.Bilder)" VerticalColClass="form-group col"/>
+        @if (Model!.ListeBilder != null && Model!.ListeBilder.Count > 0)
+        {
+          foreach (var b in Model!.ListeBilder)
+          {
+            <div class="col">
+              <img src="@b.Base64Url" class="img-fluid rounded" title="@b.Description" alt="@b.Description" />
+            </div>
+          }
+        }
       </div>
     </div>
   </div>
@@ -157,17 +165,25 @@
     var daten = ServiceDaten;
     if (Valid && submit == nameof(Model.Ok))
     {
-      // var o = Model.To(daten);
-      // var r = Model.DialogType == DialogTypeEnum.Delete
-      //   ? StockService.DeleteStock(daten, o)
-      //   : StockService.SaveStock(daten, o.Uid, o.Bezeichnung, o.Kuerzel, o.SignalPrice1, o.Sorting, o.Datenquelle, o.Status, o.Relation_Uid, o.Notiz, o.Type, o.Currency, Model.Anlage);
-      // if (r.Ok)
-      // {
-      //   SetFormRefresh();
-      //   return true;
-      // }
-      // else
-      //   Get(r, ModalMessages);
+      var o = Model.To(daten);
+      var r = Model.DialogType == DialogTypeEnum.Delete
+        ? PedigreeService.DeleteAncestor(daten, o)
+        : PedigreeService.SaveAncestor(daten, o.Uid, o.Name, o.Vorname, o.Geburtsname, o.Geschlecht, o.Titel, o.Konfession, o.Bemerkung,
+          o.Quelle_Uid, o.Status1, o.Status2, o.Status3, o.Birthdate, o.Birthplace, o.Birthmemo, null,
+          o.Christdate, o.Christplace, o.Christmemo, null, o.Deathdate, o.Deathplace, o.Deathmemo, null,
+          o.Burialdate, o.Burialplace, o.Burialmemo, null, Model.GatteNr, Model.VaterNr, Model.MutterNr, Model.ListeBilder, Model.Bilddaten);
+      if (r.Ok)
+      {
+        SetFormRefresh();
+        return true;
+      }
+      else
+        Get(r, ModalMessages);
+    }
+    if (submit == nameof(Model.Hinzufuegen))
+    {
+      // TODO: Hinzufügen von Bildern
+      return true;
     }
     if (submit == nameof(Model.Abbrechen))
       return true;

@@ -45,10 +45,6 @@ public class SB210Model : PageModelBase
   /// <summary>Holt oder setzt die Liste von Bildern.</summary>
   public List<ByteDaten>? ListeBilder { get; set; }
 
-  /// <summary>Holt oder setzt Bilder.</summary>
-  [Display(Name = "Bilder", Description = "Bilder zum Ahnen")]
-  public string? Bilder { get; set; }
-
   /// <summary>Holt oder setzt die Liste von Geschlecht.</summary>
   public List<ListItem>? AuswahlGeschlecht { get; set; }
 
@@ -235,7 +231,6 @@ public class SB210Model : PageModelBase
       }
       //// ListeBilder = r0?.Ergebnis;
     }
-    Bilder = null; // TODO Bilder
     Geburtsdatum = m.Birthdate;
     Geburtsort = m.Birthplace;
     Geburtsbem = m.Birthmemo;
@@ -267,6 +262,41 @@ public class SB210Model : PageModelBase
     Geaendert = ModelBase.FormatDateOf(m.Geaendert_Am, m.Geaendert_Von);
   }
 
+  /// <summary>Kopiert die Werte in ein Model.</summary>
+  /// <param name="daten">Service-Daten für den Datenbankzugriff.</param>
+  /// <returns>Das kopierte Model.</returns>
+  public SbPerson To(ServiceDaten daten)
+  {
+    var v = new SbPerson
+    {
+      Mandant_Nr = daten.MandantNr,
+      Uid = Nummer,
+      Geburtsname = Geburtsname,
+      Vorname = Vorname,
+      Name = Name,
+      Geschlecht = Geschlecht,
+      Bemerkung = Bemerkung,
+      Birthdate = Geburtsdatum,
+      Birthplace = Geburtsort,
+      Birthmemo = Geburtsbem,
+      Christdate = Taufdatum,
+      Christplace = Taufort,
+      Christmemo = Taufbem,
+      Deathdate = Todesdatum,
+      Deathplace = Todesort,
+      Deathmemo = Todesbem,
+      Burialdate = Begraebnisdatum,
+      Burialplace = Begraebnisort,
+      Burialmemo = Begraebnisbem,
+      Konfession = Konfession,
+      Titel = Titel,
+      Status1 = Functions.ToInt32(Status1),
+      Status2 = Functions.ToInt32(Status2),
+      Status3 = Functions.ToInt32(Status3),
+    };
+    return v;
+  }
+
   /// <summary>Setzt die Werte und Modi für das Model.</summary>
   /// <param name="mode">Betroffener Modus.</param>
   public void SetMhrf(DialogTypeEnum mode)
@@ -284,7 +314,6 @@ public class SB210Model : PageModelBase
     SetMandatoryHiddenReadonly(nameof(Vorname), false, false, mode == Delete, false);
     SetMandatoryHiddenReadonly(nameof(Name), false, false, mode == Delete, false);
     SetMandatoryHiddenReadonly(nameof(Geschlecht), true, false, mode == Delete, false);
-    SetMandatoryHiddenReadonly(nameof(Bilder), false, false, mode == Delete, false);
     SetMandatoryHiddenReadonly(nameof(Bilddaten), false, false, mode == Delete, false);
     SetMandatoryHiddenReadonly(nameof(Geburtsdatum), false, false, mode == Delete, false);
     SetMandatoryHiddenReadonly(nameof(Geburtsbem), false, false, mode == Delete, false);
