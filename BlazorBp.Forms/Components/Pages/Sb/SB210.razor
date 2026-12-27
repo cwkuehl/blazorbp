@@ -1,4 +1,5 @@
 @page "/sb/sb210/{id?}"
+@using System.Text.RegularExpressions
 @using CSBP.Services.Apis.Models
 @inherits BlazorComponent<SB210Model, TableRowModelBase>
 @attribute [Authorize(Roles = "User, Admin, Superadmin")]
@@ -9,7 +10,7 @@
 <CascadingValue Value="this">
 </CascadingValue>
 
-<EditForm Enhance method="post" EditContext="EditContext" OnSubmit="Submit" FormName="sb210">
+<EditForm Enhance method="post" EditContext="EditContext" OnSubmit="Submit" FormName="sb210" enctype="multipart/form-data">
   <DataAnnotationsValidator/>
   <ValidationSummary class="text-danger"/>
   <InputText type="hidden" @bind-Value="Model!.Nr"/>
@@ -33,11 +34,14 @@
       <div class="row mt-1 g-0">
         @if (Model!.ListeBilder != null && Model!.ListeBilder.Count > 0)
         {
+          var i = 1;
           foreach (var b in Model!.ListeBilder)
           {
-            <div class="col">
-              <img src="@b.Base64Url" class="img-fluid rounded" title="@b.Description" alt="@b.Description" />
+            <div class="form-group col d-flex flex-column align-items-center">
+              <img src="@b.Base64Url" class="img-fluid rounded" title="(Bild @b.Lfd_Nr) @b.Description" alt="@b.Description" />
+              <button class="btn btn-secondary btn-sm mt-1" type="submit" name="Model.SubmitControl" value="Loeschen @i" title="Bild @i löschen">Löschen</button>
             </div>
+            i++;
           }
         }
       </div>
@@ -95,9 +99,12 @@
     <LabelInputValid AutoPostback="" For="@(() => Model!.Angelegt)" VerticalColClass="form-group col-md-6"/>
     <LabelInputValid AutoPostback="" For="@(() => Model!.Geaendert)" VerticalColClass="form-group col ms-1"/>
   </div>
+  <div class="row mt-1 g-0">
+    <input type="file" class="btn btn-secondary col-md-4" value="" name="filehochladen" id="filehochladen" title="Bild-Datei auswählen"/>
+    <SubmitButton class="btn btn-secondary col-md-2 ms-1" For="@(() => Model!.Hinzufuegen)"/>
+  </div>
   <div class="modal-footer mt-2 p-0">
     <SubmitButton class="btn btn-primary col-md-2 ms-1" For="@(() => Model!.Ok)"/>
-    <SubmitButton class="btn btn-secondary col-md-2 ms-1" For="@(() => Model!.Hinzufuegen)"/>
     <SubmitButton class="btn btn-secondary col-md-2 ms-1" For="@(() => Model!.Abbrechen)"/>
   </div>
 </EditForm>
@@ -153,6 +160,31 @@
   {
     if (OnInitializedFormular("SB210", "Ahn - SB210", Id, false))
       return;
+
+    // Alle Submit-Aktionen, die vor dem Rendern der Komponenten ausgeführt werden müssen.
+    var submit = Model.Submit ?? "";
+    if (submit == nameof(Model.Hinzufuegen))
+    {
+      var l = SaveUploadFiles("SB210", "filehochladen", true);
+      if (l != null)
+      {
+        var fn = l.FirstOrDefault();
+        if (!string.IsNullOrEmpty(fn))
+        {
+          var bytes = File.ReadAllBytes(fn);
+          var date = File.GetCreationTimeUtc(fn);
+          var length = bytes.Length;
+          var metadaten = $"<image><text>Bild</text><file>{fn}</file><date>{date:yyyy-MM-dd'T'hh:mm:ss'Z'}</date><size>{length}</size></image>";
+          Model.Bilddaten = Functions.Append(Model.Bilddaten, Konstanten.CrLf, metadaten);
+          Model.ListeBilder?.Add(new ByteDaten
+          {
+            Metadaten = metadaten,
+            Bytes = bytes,
+          });
+          WriteFormularModel(Model.Nr ?? "0", Model);
+        }
+      }
+    }
   }
  
   /// <summary>
@@ -163,6 +195,16 @@
   protected override bool Submit(string? submit)
   {
     var daten = ServiceDaten;
+    if (submit?.StartsWith("Loeschen ") ?? false)
+    {
+      var i = Funktionen.ToInt32(submit.Substring(9));
+      if (i >= 1 && Model.ListeBilder != null && Model.ListeBilder.Count >= i)
+      {
+        Model.ListeBilder.RemoveAt(i - 1);
+        Model.Bilddaten = RemoveNthImage(Model.Bilddaten ?? "", i);
+        WriteFormularModel(Model.Nr ?? "0", Model);
+      }
+    }
     if (Valid && submit == nameof(Model.Ok))
     {
       var o = Model.To(daten);
@@ -179,11 +221,6 @@
       }
       else
         Get(r, ModalMessages);
-    }
-    if (submit == nameof(Model.Hinzufuegen))
-    {
-      // TODO: Hinzufügen von Bildern
-      return true;
     }
     if (submit == nameof(Model.Abbrechen))
       return true;
@@ -202,5 +239,32 @@
     model.ListeBilder = model0.ListeBilder;
     model.AuswahlGeschlecht = model0.AuswahlGeschlecht;
     model.AuswahlQuelle = model0.AuswahlQuelle;
+  }
+
+  private static string RemoveNthImage(string input, int n)
+  {
+    if (n < 1)
+      return input; // Ungültiger Index, nichts zu entfernen.
+
+    // Finde alle <image>...</image> Blöcke (non-greedy, inkl. Newlines)
+    var matches = Regex.Matches(input, @"<image>.*?</image>", RegexOptions.Singleline);
+
+    if (n > matches.Count)
+      return input; // Ungültiger Index, nichts zu entfernen.
+
+    // Das n-te Match (1-basiert) löschen
+    var target = matches[n - 1];
+
+    // Optional: umgebende Whitespace/Zeilenumbrüche mit löschen, damit keine leeren Zeulen bleiben
+    string before = input.Substring(0, target.Index);
+    string after = input.Substring(target.Index + target.Length);
+
+    // Entferne nachfolgende Zeilenumbrüche nach dem Match
+    string afterTrimmed = Regex.Replace(after, @"^\s*", "");
+
+    // Entferne vorangehende Zeilenumbrüche vor dem Match (wenn das Match nicht am String-Anfang ist)
+    string beforeTrimmed = Regex.Replace(before, @"\s*$", "");
+
+    return beforeTrimmed + afterTrimmed;
   }
 }

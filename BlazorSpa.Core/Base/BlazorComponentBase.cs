@@ -828,8 +828,9 @@ public class BlazorComponentBase<T, TV> : LayoutComponentBase
   /// </summary>
   /// <param name="fileprefix">Erster Teil des Dateinamens.</param>
   /// <param name="fileid">Betroffene ID des input-Elements kann null sein.</param>
+  /// <param name="mitdateiname">Gibt an, ob der Original-Dateiname enthalten sein soll.</param>
   /// <returns>Liste der gespeicherten Dateinamen.</returns>
-  protected List<string> SaveUploadFiles(string fileprefix, string? fileid = null)
+  protected List<string> SaveUploadFiles(string fileprefix, string? fileid = null, bool mitdateiname = false)
   {
     var fliste = new List<string>();
     var folderPath = System.IO.Path.Combine(System.IO.Directory.GetCurrentDirectory(), "wwwroot", "uploads");
@@ -842,6 +843,8 @@ public class BlazorComponentBase<T, TV> : LayoutComponentBase
         if (fileid != null && f.Name != fileid)
           continue; // Andere Dateien ignorieren.
         var extension = Path.GetExtension(f.FileName);
+        if (mitdateiname)
+          fileprefix = $"{fileprefix}_{Path.GetFileNameWithoutExtension(f.FileName)}";
         var fn = Funktionen.GetDateiname(fileprefix, true, false, true, extension);
         var filePath = Path.Combine(folderPath, fn);
         try
