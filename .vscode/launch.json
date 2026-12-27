@@ -5,7 +5,7 @@
       // IntelliSense verwenden, um herauszufinden, welche Attribute für das C#-Debuggen vorhanden sind
       // Hover für die Beschreibung der vorhandenen Attribute verwenden
       // Weitere Informationen finden Sie unter https://github.com/dotnet/vscode-csharp/blob/main/debugger-launchjson.md.
-      "name": ".NET Launch (web)",
+      "name": "BlazorBp: Debug mit Hot Reload",
       "type": "coreclr",
       "request": "launch",
       "preLaunchTask": "build",
@@ -29,6 +29,12 @@
       "sourceFileMap": {
         "/Views": "${workspaceFolder}/Views"
       }
+    },
+    {
+      "name": "BlazorBp: Attach an dotnet watch",
+      "type": "coreclr",
+      "request": "attach",
+      "processId": "${command:pickProcess}"
     },
     {
       "name": ".NET Attach",

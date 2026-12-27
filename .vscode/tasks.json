@@ -33,8 +33,13 @@
         "watch",
         "run",
         "--project",
-        "${workspaceFolder}/blazorbp.sln"
+        "${workspaceFolder}/BlazorBp/BlazorBp.csproj",
+        "--launch-profile",
+        "http"
       ],
+      "options": {
+        "cwd": "${workspaceFolder}/BlazorBp"
+      },
       "problemMatcher": "$msCompile"
     }
   ]
