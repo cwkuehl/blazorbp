@@ -1,0 +1,195 @@
+@page "/sb/sb300/{id?}"
+@using CSBP.Services.Apis.Models
+@inherits BlazorComponent<SB300Model, SB300TableRowModel>
+@attribute [Authorize(Roles = "User, Admin, Superadmin")]
+
+<SectionContent SectionName="title">@Title</SectionContent>
+<PageTitle>@Title</PageTitle>
+
+<CascadingValue Value="this">
+<SortableTable Table="Table" NoData="" FormName="sb300" NoModal="true" EditAktion="true" DeleteAktion="true" CopyAktion="true" NewAktion="true" TModel="SB300Model" TRTable="SB300TableRowModel">
+  <ChildContent>
+    <TableColumn Field="@nameof(SB300TableRowModel.Nummer)" SortField="@nameof(SB300TodoModel.Nummer)" TModel="SB300Model" TRTable="SB300TableRowModel"/>
+    <TableColumn Field="@nameof(SB300TableRowModel.Vater)" SortField="@nameof(SB300TodoModel.Vater)" TModel="SB300Model" TRTable="SB300TableRowModel"/>
+    <TableColumn Field="@nameof(SB300TableRowModel.Mutter)" SortField="@nameof(SB300TodoModel.Mutter)" TModel="SB300Model" TRTable="SB300TableRowModel"/>
+    <TableColumn Field="@nameof(SB300TableRowModel.Heiratsdatum)" SortField="@nameof(SB300TodoModel.Heiratsdatum)" TModel="SB300Model" TRTable="SB300TableRowModel"/>
+    <TableColumn Field="@nameof(SB300TableRowModel.Heiratsort)" SortField="@nameof(SB300TodoModel.Heiratsort)" TModel="SB300Model" TRTable="SB300TableRowModel"/>
+    <TableColumn Field="@nameof(SB300TableRowModel.Heiratsbem)" SortField="@nameof(SB300TodoModel.Heiratsbem)" TModel="SB300Model" TRTable="SB300TableRowModel"/>
+    <TableColumn Field="@nameof(SB300TableRowModel.Kinder)" SortField="@nameof(SB300TodoModel.Kinder)" TModel="SB300Model" TRTable="SB300TableRowModel"/>
+    <TableColumn Field="@nameof(SB300TableRowModel.Kind)" SortField="@nameof(SB300TodoModel.Kind)" TModel="SB300Model" TRTable="SB300TableRowModel"/>
+    <TableColumn Field="@nameof(SB300TableRowModel.Hinzufuegen)" SortField="@nameof(SB300TodoModel.Hinzufuegen)" TModel="SB300Model" TRTable="SB300TableRowModel"/>
+    <TableColumn Field="@nameof(SB300TableRowModel.Entfernen)" SortField="@nameof(SB300TodoModel.Entfernen)" TModel="SB300Model" TRTable="SB300TableRowModel"/>
+    <TableColumn Field="@nameof(SB300TableRowModel.AngelegtAm)" SortField="@nameof(SB300TodoModel.Angelegt_Am)" TModel="SB300Model" TRTable="SB300TableRowModel"/>
+    <TableColumn Field="@nameof(SB300TableRowModel.AngelegtVon)" SortField="@nameof(SB300TodoModel.Angelegt_Von)" TModel="SB300Model" TRTable="SB300TableRowModel"/>
+    <TableColumn Field="@nameof(SB300TableRowModel.GeaendertAm)" SortField="@nameof(SB300TodoModel.Geaendert_Am)" TModel="SB300Model" TRTable="SB300TableRowModel"/>
+    <TableColumn Field="@nameof(SB300TableRowModel.GeaendertVon)" SortField="@nameof(SB300TodoModel.Geaendert_Von)" TModel="SB300Model" TRTable="SB300TableRowModel"/>
+  </ChildContent>
+</SortableTable>
+</CascadingValue>
+
+<EditForm Enhance method="post" EditContext="EditContext" OnValidSubmit="Submit" FormName="sb300">
+  <DataAnnotationsValidator/>
+  <ValidationSummary class="text-danger"/>
+  <InputText type="hidden" @bind-Value="Model!.Nr"/>
+  <input type="hidden" name="SubmitControl"/>
+  <div class="row mt-1 g-0">
+  </div>
+  <div class="row mt-1 g-0">
+    <SubmitButton class="btn btn-secondary col-md-2 ms-1" For="@(() => Model!.Refresh)"/>
+  </div>
+  <div class="row mt-1 g-0">
+    <LabelInputValid AutoPostback="" For="@(() => Model!.Familien)" maxlength="255" VerticalColClass="form-group col-md-2"/>
+  </div>
+  <div class="row mt-1 g-0">
+    <LabelInputValid AutoPostback="" For="@(() => Model!.Springen0)" maxlength="255" VerticalColClass="form-group col-md-2"/>
+    <SubmitButton class="btn btn-secondary col-md-2 ms-1" For="@(() => Model!.SpVater)"/>
+    <SubmitButton class="btn btn-secondary col-md-2 ms-1" For="@(() => Model!.SpMutter)"/>
+    <SubmitButton class="btn btn-secondary col-md-2 ms-1" For="@(() => Model!.SpKind)"/>
+  </div>
+  <div class="row mt-1 g-0">
+    <SubmitButton class="btn btn-secondary col-md-2 ms-1" For="@(() => Model!.Schliessen)"/>
+  </div>
+  <!-- TODO btn-primary festlegen -->
+</EditForm>
+
+@code {
+
+  /// <summary>Holt oder setzt den betroffenen Service.</summary>
+  [Inject]
+  private CSBP.Services.Apis.Services.IStockService StockService { get; set; } = default!;
+
+  /// <summary>
+  /// Initialisierung des Models.
+  /// </summary>
+  /// <param name="id">Betroffene Id.</param>
+  /// <param name="model">Evtl. gelesenes Model.</param>
+  /// <param name="table">Evtl. gelesenes Table-Model.</param>
+  protected override void Init(string? id, SB300Model? model = null, TableModelBase<SB300TableRowModel>? table = null)
+  {
+    var daten = ServiceDaten;
+    if (model != null)
+      Model = model;
+    if (Model == null)
+    {
+      Model = new SB300Model
+      {
+        Nr = id,
+      };
+      Model.SetMhrf(DialogTypeEnum.New);
+    }
+    Model.Nr = id;
+    if (table != null)
+      Table = table;
+    if (Table == null)
+      Table = new TableModelBase<SB300TableRowModel>
+      {
+        SelectedPage = 1,
+        RowsPerPage = GetRowsPerPage(),
+        SelectedRow = 1,
+        SortColumn = $"{nameof(SB300TodoModel.Nummer)}#+",
+      };
+    Table.Nr = id;
+    InitEditContext(Model);
+    // TODO Lesen der Listen für Auswahlfelder, z.B.:
+    // var lk = Get(StockService.GetConfigurationList(daten, null, "1"));
+    // Model.AuswahlKonfiguration = InsertEmpty(lk?.Select(a => new ListItem(a.Uid, a.Bezeichnung)).ToList());
+  }
+
+  /// <summary>
+  /// Initialisierung des Formulars kann wegen EditContext nicht asynchron sein:
+  /// -Formular-Manager braucht eine Id, ansonsten Redirect mit neuer Guid.
+  /// -Lesen des Models aus der Session, ansonsten Initialisierung des Models.
+  /// </summary>
+  protected override void OnInitialized()
+  {
+    if (OnInitializedFormular("SB300", "Familien - SB300", Id, true))
+      return;
+
+    // TODO Alle Submit-Aktionen, die vor dem Rendern der Komponenten ausgeführt werden müssen.
+    // var handler = HttpContext.Request.Query["handler"];
+    // if (handler == "Table_All")
+    // {
+    //   Model.SetMhrf(DialogTypeEnum.Copy, ServiceDaten);
+    //   WriteFormularModel(Model.Nr ?? "0", Model);
+    // }
+    // var submit = Model.Submit ?? "";
+    // if (submit == nameof(Model.Import))
+    // {
+    //   var l = SaveUploadFiles("SB300", "filehochladen");
+    // }
+  }
+
+  /// <summary>
+  /// Dialog wird über Tabellen-Aktion informiert und kann für den Aufruf eines nicht modalen Dialogs benutzt werden.
+  /// </summary>
+  /// <param name="form">Betroffenes Postback-Formular.</param>
+  /// <param name="handler">Handler aus Tabellen-Aktion.</param>
+  /// <param name="id">Id aus Tabellen-Aktion.</param>
+  public override void HandleNoModal(string? form, string? handler, string? id)
+  {
+    HandleNoModal1(form, handler, id, "SB310");
+  }
+
+  /// <summary>
+  /// Verarbeitung des Postbacks.
+  /// </summary>
+  /// <param name="submit">Betroffener Submit-Parameter.</param>
+  /// <returns>True, wenn das Formular geschlossen werden soll, sonst false.</returns>
+  protected override bool Submit(string? submit)
+  {
+    if (Valid && submit == "OK")
+    {
+      var daten = ServiceDaten;
+      var r = new ServiceErgebnis(); // TODO xxxService.yyy(daten, Model.abc);
+      if (r != null)
+      {
+        Get(r);
+        if (r.Ok)
+          return true;
+      }
+    }
+    if (submit == nameof(Model.Refresh))
+      Refresh();
+    if (submit == nameof(Model.Schliessen))
+      return true;
+    return false;
+  }
+
+  /// <summary>
+  /// Bereitstellen der Tabellen-Daten mit Berücksichtigung der Filterung, Sortierung und Paginierung.
+  /// </summary>
+  /// <param name="m">Betroffenes TableRowModel.</param>
+  /// <param name="messages">Betroffene Fehlermeldungen.</param>
+  /// <returns>Tabellen-Daten als Liste.</returns>
+  protected override List<SB300TableRowModel> TableData(TableModelBase<SB300TableRowModel>? m, ValidationMessageStore? messages)
+  {
+    var rm = m?.ReadModel;
+    var daten = ServiceDaten;
+    var r = new ServiceErgebnis<List<SB300TodoModel>>(new List<SB300TodoModel>());
+    r.Ergebnis.Add(new SB300TodoModel()
+    {
+      Nummer = "1",
+      Heiratsbem = "Heiratsbem1",
+      Vater = "Vater1",
+      Mutter = "Mutter1",
+      Heiratsdatum = "Heiratsdatum1",
+      Heiratsort = "Heiratsort1",
+      Kind = "Kind1",
+    });
+    if (rm != null)
+      rm.PageCount = 0;
+    // TODO var l0 = Get(PrivateService.GetClientList(daten, rm), messages);
+    var l = r.Ergebnis?.Select(a => SB300TableRowModel.From(a)).ToList() ?? new List<SB300TableRowModel>();
+    return UpdateTable(m, rm, l);
+  }
+
+  /// <summary>
+  /// Kopieren von Daten im Model, die nicht über Postback gesendet werden.
+  /// </summary>
+  /// <param name="model">Betroffenes Model, das geändert werden soll.</param>
+  /// <param name="model0">Model, aus dem kopiert werden soll.</param>
+  protected override void CopyNotPostbackData(SB300Model model, SB300Model model0)
+  {
+    model.ReadonlyHiddenError = model0.ReadonlyHiddenError;
+  }
+}

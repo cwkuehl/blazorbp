@@ -64,6 +64,7 @@ public class FormsModule : IFormModule
       ]),
       new MainMenu("Stammbaum", 140, "submenupedigree", "bi bi-person-nav-menu", true, [], [
         new("Ahnen", "Ahnen bearbeiten", "/sb/sb200", "bi bi-dot-nav-menu"),
+        new("Familien", "Familien bearbeiten", "/sb/sb300", "bi bi-dot-nav-menu"),
         new("Quellen", "Quellen bearbeiten", "/sb/sb400", "bi bi-dot-nav-menu"),
       ]),
       new MainMenu("Wertpapiere", 150, "submenustocks", "bi bi-person-nav-menu", true, [], [
@@ -135,6 +136,8 @@ public class FormsModule : IFormModule
       { "HH510", new Formular { Action = "hh510", Area = "hh", Name = "Drucken" } },
       { "SB200", new Formular { Action = "sb200", Area = "sb", Name = "Ahnen" } },
       { "SB210", new Formular { Action = "sb210", Area = "sb", Name = "Ahn" } },
+      { "SB300", new Formular { Action = "sb300", Area = "sb", Name = "Familien" } },
+      { "SB310", new Formular { Action = "sb310", Area = "sb", Name = "Familie" } },
       { "SB400", new Formular { Action = "sb400", Area = "sb", Name = "Quellen" } },
       { "SB410", new Formular { Action = "sb410", Area = "sb", Name = "Quelle" } },
       { "TB100", new Formular { Action = "tb100", Area = "tb", Name = "Tagebuch" } },
