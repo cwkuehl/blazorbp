@@ -32,6 +32,7 @@
       "args": [
         "watch",
         "run",
+        "--no-build",
         "--project",
         "${workspaceFolder}/BlazorBp/BlazorBp.csproj",
         "--launch-profile",
