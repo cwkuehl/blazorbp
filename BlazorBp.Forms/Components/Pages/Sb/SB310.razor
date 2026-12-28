@@ -19,25 +19,25 @@
     <LabelInputValid AutoPostback="" For="@(() => Model!.Nummer)" VerticalColClass="form-group col-md-2"/>
   </div>
   <div class="row mt-1 g-0">
-    <LabelInputValid AutoPostback="" For="@(() => Model!.Vater)" VerticalColClass="form-group col"/>
+    <LabelInputValid type="combobox" AutoPostback="" For="@(() => Model!.Vater)" DataList="Model!.AuswahlVater" VerticalColClass="form-group col ms-1"/>
   </div>
   <div class="row mt-1 g-0">
-    <LabelInputValid AutoPostback="" For="@(() => Model!.Mutter)" VerticalColClass="form-group col"/>
+    <LabelInputValid type="combobox" AutoPostback="" For="@(() => Model!.Mutter)" DataList="Model!.AuswahlMutter" VerticalColClass="form-group col ms-1"/>
   </div>
   <div class="row mt-1 g-0">
-    <LabelInputValid AutoPostback="" For="@(() => Model!.Heiratsdatum)" VerticalColClass="form-group col-md-2"/>
-    <LabelInputValid AutoPostback="" For="@(() => Model!.Heiratsort)" VerticalColClass="form-group col-md-2"/>
-    <LabelInputValid AutoPostback="" For="@(() => Model!.Heiratsbem)" VerticalColClass="form-group col-md-2"/>
+    <LabelInputValid AutoPostback="" For="@(() => Model!.Heiratsdatum)" VerticalColClass="form-group col-md-3"/>
+    <LabelInputValid AutoPostback="" For="@(() => Model!.Heiratsort)" VerticalColClass="form-group col-md-3 ms-1"/>
+    <LabelInputValid rows="1" AutoPostback="" For="@(() => Model!.Heiratsbem)" VerticalColClass="form-group col ms-1"/>
   </div>
   <div class="row mt-1 g-0">
     <LabelInputValid AutoPostback="" For="@(() => Model!.Angelegt)" VerticalColClass="form-group col-md-6"/>
     <LabelInputValid AutoPostback="" For="@(() => Model!.Geaendert)" VerticalColClass="form-group col ms-1"/>
   </div>
   <div class="row mt-1 g-0">
-    <LabelInputValid AutoPostback="" For="@(() => Model!.Kinder)" VerticalColClass="form-group col"/>
+    <LabelInputValid type="listbox" size="6" class="font-monospace" AutoPostback="" DataList="Model!.AuswahlKinder" For="@(() => Model!.Kinder)" VerticalColClass="form-group col"/>
   </div>
   <div class="row mt-1 g-0">
-    <LabelInputValid AutoPostback="" For="@(() => Model!.Kind)" VerticalColClass="form-group col"/>
+    <LabelInputValid type="combobox" AutoPostback="" For="@(() => Model!.Kind)" DataList="Model!.AuswahlKind" VerticalColClass="form-group col"/>
   </div>
   <div class="modal-footer mt-2 p-0">
     <SubmitButton class="btn btn-primary col-md-2 ms-1" For="@(() => Model!.Ok)"/>
@@ -48,6 +48,10 @@
 </EditForm>
 
 @code {
+  /// <summary>Holt oder setzt den betroffenen Service.</summary>
+  [Inject]
+  private CSBP.Services.Apis.Services.IPedigreeService PedigreeService { get; set; } = default!;
+
   /// <summary>
   /// Initialisierung des Models.
   /// </summary>
@@ -63,24 +67,52 @@
     if (Model == null)
     {
       Model = new SB310Model
-      {
-        DialogType = dt,
-        Nr = id,
-      };
+    {
+      DialogType = dt,
+      Nr = id,
+    };
       if (dt == DialogTypeEnum.Edit || dt == DialogTypeEnum.Delete || dt == DialogTypeEnum.Copy)
       {
-        // TODO Lesen des Models aus der Datenbank, z.B.:
-        // var r = StockService.GetStock(daten, id ?? "");
-        // if (r.Ok && r.Ergebnis != null)
-        //   Model.From(r.Ergebnis);
+        // Lesen des Models aus der Datenbank.
+        var r = PedigreeService.GetFamily(daten, id ?? "");
+        if (r.Ok && r.Ergebnis != null)
+          Model.From(r.Ergebnis);
       }
       Model.SetMhrf(dt);
     }
     Model.Nr = id;
     InitEditContext(Model);
-    // TODO Lesen der Listen für Auswahlfelder, z.B.:
-    // var l0 = Get(StockService.GetStateList(daten));
-    // Model.AuswahlStatus = InsertEmpty(l0?.Select(a => new ListItem(a.Schluessel, a.Wert)).ToList());
+
+    // Lesen der Listen für Auswahlfelder.
+    if (Model.AuswahlVater == null || Model.AuswahlMutter == null || Model.AuswahlKind == null)
+    {
+      var l = Get(PedigreeService.GetAncestorList(daten)) ?? new List<SbPerson>();
+      Model.AuswahlVater = new();
+      Model.AuswahlMutter = new();
+      Model.AuswahlKind = new();
+      InsertEmpty(Model.AuswahlVater);
+      InsertEmpty(Model.AuswahlMutter);
+      InsertEmpty(Model.AuswahlKind);
+      foreach (var p in l)
+      {
+        if (p.Geschlecht == CSBP.Services.Apis.Enums.GenderEnum.WEIBLICH.ToString())
+          Model.AuswahlMutter.Add(new ListItem(p.Uid, p.AncestorName));
+        else
+          Model.AuswahlVater.Add(new ListItem(p.Uid, p.AncestorName));
+        if (p.Father == null && p.Mother == null && p.Uid != Model.Vater && p.Uid != Model.Mutter)
+          Model.AuswahlKind.Add(new ListItem(p.Uid, p.AncestorName));
+      }
+    }
+    if (Model.AuswahlKinder == null)
+    {
+      var r1 = PedigreeService.GetChildList(daten, id ?? "");
+      if (r1.Ok && r1.Ergebnis != null)
+      {
+        Model.AuswahlKinder = InsertEmptyIfEmpty(r1.Ergebnis.Select(a => new ListItem(Funktionen.ToString(a.Uid), $"{Functions.CutOrPadRight(Funktionen.ToString(a.Geburtsname),25, '\u00A0')}|{Functions.CutOrPadLeft(Funktionen.ToString(a.Vorname),25, '\u00A0')}|{Functions.CutOrPadLeft(Funktionen.ToString(a.Name),25, '\u00A0')}|{Functions.CutOrPadLeft(Funktionen.ToString(a.Geschlecht), 1, '\u00A0')}|{Funktionen.ToString(a.Geaendert_Am, true)}|{a.Geaendert_Von}|{Funktionen.ToString(a.Angelegt_Am, true)}|{a.Angelegt_Von}")).ToList());
+      }
+      else
+        Model.AuswahlKinder = InsertEmpty(new());
+    }
   }
 
   /// <summary>Initialisierung der Komponente.</summary>
@@ -100,17 +132,25 @@
     var daten = ServiceDaten;
     if (Valid && submit == nameof(Model.Ok))
     {
-      // var o = Model.To(daten);
-      // var r = Model.DialogType == DialogTypeEnum.Delete
-      //   ? StockService.DeleteStock(daten, o)
-      //   : StockService.SaveStock(daten, o.Uid, o.Bezeichnung, o.Kuerzel, o.SignalPrice1, o.Sorting, o.Datenquelle, o.Status, o.Relation_Uid, o.Notiz, o.Type, o.Currency, Model.Anlage);
-      // if (r.Ok)
-      // {
-      //   SetFormRefresh();
-      //   return true;
-      // }
-      // else
-      //   Get(r, ModalMessages);
+      var o = Model.To(daten);
+      var r = Model.DialogType == DialogTypeEnum.Delete
+        ? PedigreeService.DeleteFamily(daten, o)
+        : PedigreeService.SaveFamily(daten, o.Uid, o.Mann_Uid, o.Frau_Uid, o.Marriagedate, o.Marriageplace, o.Marriagememo, null, Model.AuswahlKinder?.Select(a => a.Key).ToList());
+      if (r.Ok)
+      {
+        SetFormRefresh();
+        return true;
+      }
+      else
+        Get(r, ModalMessages);
+    }
+    if (submit == nameof(Model.Hinzufuegen))
+    {
+      // TODO return true;
+    }
+    if (submit == nameof(Model.Entfernen))
+    {
+      // TODO return true;
     }
     if (submit == nameof(Model.Abbrechen))
       return true;
@@ -126,5 +166,9 @@
   {
     model.DialogType = model0.DialogType;
     model.ReadonlyHiddenError = model0.ReadonlyHiddenError;
+    model.AuswahlVater = model0.AuswahlVater;
+    model.AuswahlMutter = model0.AuswahlMutter;
+    model.AuswahlKinder = model0.AuswahlKinder;
+    model.AuswahlKind = model0.AuswahlKind;
   }
 }

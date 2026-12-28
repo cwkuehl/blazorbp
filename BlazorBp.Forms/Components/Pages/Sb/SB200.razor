@@ -50,9 +50,9 @@
   <InputText type="hidden" @bind-Value="Model!.Nr"/>
   <input type="hidden" name="SubmitControl"/>
   <div class="row mt-1 g-0">
-    <LabelInputValid AutoPostback="" For="@(() => Model!.Name)" maxlength="255" VerticalColClass="form-group col-md-2"/>
-    <LabelInputValid AutoPostback="" For="@(() => Model!.Vorname)" maxlength="255" VerticalColClass="form-group col-md-2 ms-1"/>
-    <LabelInputValid type="checkbox" AutoPostback="" For="@(() => Model!.Filtern)" maxlength="255" VerticalColClass="form-group col-md-2 ms-1"/>
+    <LabelInputValid AutoPostback="x" For="@(() => Model!.Name)" maxlength="255" VerticalColClass="form-group col-md-2"/>
+    <LabelInputValid AutoPostback="x" For="@(() => Model!.Vorname)" maxlength="255" VerticalColClass="form-group col-md-2 ms-1"/>
+    <LabelInputValid type="checkbox" AutoPostback="x" For="@(() => Model!.Filtern)" maxlength="255" VerticalColClass="form-group col-md-2 ms-1"/>
   </div>
   <div class="row mt-1 g-0">
     <LabelInputValid type="label" AutoPostback="" For="@(() => Model!.Springen0)" VerticalColClass="form-group col-md-1"/>
@@ -153,7 +153,7 @@
     {
       // TODO return true;
     }
-    if (submit == nameof(Model.Name) || submit == nameof(Model.Vorname) || submit == nameof(Model.Refresh))
+    if (submit == nameof(Model.Name) || submit == nameof(Model.Vorname) || submit == nameof(Model.Filtern) || submit == nameof(Model.Refresh))
       Refresh();
     if (submit == nameof(Model.Schliessen))
       return true;

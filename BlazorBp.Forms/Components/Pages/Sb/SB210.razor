@@ -76,11 +76,6 @@
     <LabelInputValid rows="1" AutoPostback="" For="@(() => Model!.Bemerkung)" VerticalColClass="form-group col ms-1"/>
   </div>
   <div class="row mt-1 g-0">
-    <LabelInputValid AutoPostback="" For="@(() => Model!.Status1)" VerticalColClass="form-group col-md-2"/>
-    <LabelInputValid AutoPostback="" For="@(() => Model!.Status2)" VerticalColClass="form-group col-md-2 ms-1"/>
-    <LabelInputValid AutoPostback="" For="@(() => Model!.Status3)" VerticalColClass="form-group col-md-2 ms-1"/>
-  </div>
-  <div class="row mt-1 g-0">
     <LabelInputValid AutoPostback="" For="@(() => Model!.Gatte)" VerticalColClass="form-group col-md-6"/>
     <LabelInputValid AutoPostback="" For="@(() => Model!.GatteNr)" VerticalColClass="form-group col ms-1"/>
   </div>
@@ -93,7 +88,12 @@
     <LabelInputValid AutoPostback="" For="@(() => Model!.MutterNr)" VerticalColClass="form-group col ms-1"/>
   </div>
   <div class="row mt-1 g-0">
-    <LabelInputValid AutoPostback="" For="@(() => Model!.Quelle)" VerticalColClass="form-group col"/>
+    <LabelInputValid type="combobox" AutoPostback="" For="@(() => Model!.Quelle)" DataList="Model!.AuswahlQuelle" VerticalColClass="form-group col ms-1"/>
+  </div>
+  <div class="row mt-1 g-0">
+    <LabelInputValid AutoPostback="" For="@(() => Model!.Status1)" VerticalColClass="form-group col-md-2"/>
+    <LabelInputValid AutoPostback="" For="@(() => Model!.Status2)" VerticalColClass="form-group col-md-2 ms-1"/>
+    <LabelInputValid AutoPostback="" For="@(() => Model!.Status3)" VerticalColClass="form-group col-md-2 ms-1"/>
   </div>
   <div class="row mt-1 g-0">
     <LabelInputValid AutoPostback="" For="@(() => Model!.Angelegt)" VerticalColClass="form-group col-md-6"/>
@@ -151,7 +151,7 @@
     if (Model.AuswahlQuelle == null)
     {
       var ls = Get(PedigreeService.GetSourceList(daten, null));
-      Model.AuswahlQuelle = InsertEmpty(ls?.Select(s => new ListItem(s.Uid, s.Beschreibung)).ToList());
+      Model.AuswahlQuelle = InsertEmpty(ls?.Select(s => new ListItem(s.Uid, s.SourceName)).ToList());
     }
   }
 

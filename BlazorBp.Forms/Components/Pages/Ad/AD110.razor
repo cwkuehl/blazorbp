@@ -157,7 +157,7 @@
         var uid = newuid ? null : Model.Nummer;
         var suid = newuid ? null : Model.SitzNr;
         var auid = newuid ? null : Model.AdressNr;
-        r = FactoryService.AddressService.SaveSite(daten, uid, Model.Geschlecht,
+        r = AddressService.SaveSite(daten, uid, Model.Geschlecht,
           Model.Geburt, Model.Name1, Model.Name2, Model.Praedikat, Model.Vorname,
           Model.Titel, Model.PersonStatus == "0" ? 0 : 1, suid, Model.Name, Model.Telefon,
           Model.Fax, Model.Mobil, Model.Email, Model.Homepage, Model.Postfach, Model.Notiz,
@@ -167,7 +167,7 @@
       else if (Model.DialogType == DialogTypeEnum.Delete)
       {
         var e = new AdSitz { Person_Uid = Model.Nummer, Uid = Model.SitzNr };
-        r = FactoryService.AddressService.DeleteSite(ServiceDaten, e);
+        r = AddressService.DeleteSite(ServiceDaten, e);
       }
       if (r != null)
       {

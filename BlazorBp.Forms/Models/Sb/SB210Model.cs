@@ -225,11 +225,9 @@ public class SB210Model : PageModelBase
       ListeBilder.Clear();
       foreach (var b in r0.Ergebnis)
       {
-        // AppendImage(b.Bytes, b.Metadaten);
         ListeBilder.Add(b);
         Bilddaten = Functions.Append(Bilddaten, Konstanten.CrLf, b.Metadaten);
       }
-      //// ListeBilder = r0?.Ergebnis;
     }
     Geburtsdatum = m.Birthdate;
     Geburtsort = m.Birthplace;
@@ -255,6 +253,7 @@ public class SB210Model : PageModelBase
       VaterNr = m.Father?.Uid;
       MutterNr = m.Mother?.Uid;
     }
+    Quelle = m.Quelle_Uid;
     Status1 = Funktionen.ToString(m.Status1);
     Status2 = Funktionen.ToString(m.Status2);
     Status3 = Funktionen.ToString(m.Status3);
@@ -275,7 +274,6 @@ public class SB210Model : PageModelBase
       Vorname = Vorname,
       Name = Name,
       Geschlecht = Geschlecht,
-      Bemerkung = Bemerkung,
       Birthdate = Geburtsdatum,
       Birthplace = Geburtsort,
       Birthmemo = Geburtsbem,
@@ -290,6 +288,8 @@ public class SB210Model : PageModelBase
       Burialmemo = Begraebnisbem,
       Konfession = Konfession,
       Titel = Titel,
+      Bemerkung = Bemerkung,
+      Quelle_Uid = Quelle,
       Status1 = Functions.ToInt32(Status1),
       Status2 = Functions.ToInt32(Status2),
       Status3 = Functions.ToInt32(Status3),

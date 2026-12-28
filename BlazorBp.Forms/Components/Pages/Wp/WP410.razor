@@ -64,6 +64,10 @@
 @code {
   /// <summary>Holt oder setzt den betroffenen Service.</summary>
   [Inject]
+  private CSBP.Services.Apis.Services.IBudgetService BudgetService { get; set; } = default!;
+
+  /// <summary>Holt oder setzt den betroffenen Service.</summary>
+  [Inject]
   private CSBP.Services.Apis.Services.IStockService StockService { get; set; } = default!;
 
   /// <summary>
@@ -100,7 +104,7 @@
             k.BookingUid = null;
           if (!string.IsNullOrEmpty(k.BookingUid))
           {
-            b = Get(FactoryService.BudgetService.GetBooking(daten, k.BookingUid));
+            b = Get(BudgetService.GetBooking(daten, k.BookingUid));
             if (b != null)
               EventList(k.Anlage_Uid);
           }
@@ -231,7 +235,7 @@
       else if (Model.DialogType == DialogTypeEnum.Delete)
       {
         var o = Model.To(daten);
-        r = FactoryService.StockService.DeleteBooking(ServiceDaten, o);
+        r = StockService.DeleteBooking(ServiceDaten, o);
       }
       if (r != null)
       {
@@ -289,9 +293,9 @@
     var daten = ServiceDaten;
     var inuid = Model.Anlage;
     var inv = string.IsNullOrWhiteSpace(inuid) ? null :
-      Get(FactoryService.StockService.GetInvestment(daten, inuid));
+      Get(StockService.GetInvestment(daten, inuid));
     var p = inv == null || !Model.Valuta.HasValue ? null :
-      Get(FactoryService.StockService.GetPrice(daten, inv.Wertpapier_Uid, Model.Valuta.Value));
+      Get(StockService.GetPrice(daten, inv.Wertpapier_Uid, Model.Valuta.Value));
     Model.Preis = Funktionen.ToString(p?.Stueckpreis, 4);
     if (string.IsNullOrEmpty(Model.Hhbuchung))
       Model.Hhvaluta = Model.Valuta;
@@ -320,7 +324,7 @@
   {
     if (Model.AnlageEreignis != inuid || (Model.AuswahlHhEreignis == null && string.IsNullOrEmpty(inuid)))
     {
-      var le = Get(FactoryService.StockService.GetEventList(ServiceDaten, inuid)) ?? new List<HhEreignis>();
+      var le = Get(StockService.GetEventList(ServiceDaten, inuid)) ?? new List<HhEreignis>();
       Model.AuswahlHhEreignis0 = le;
       Model.AuswahlHhEreignis = InsertEmpty(le?.Select(a => new ListItem(a.Uid, a.Bezeichnung)).ToList() ?? []);
       Model.AnlageEreignis = inuid;
