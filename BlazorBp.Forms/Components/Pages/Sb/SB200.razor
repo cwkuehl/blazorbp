@@ -55,7 +55,7 @@
     <LabelInputValid type="checkbox" AutoPostback="" For="@(() => Model!.Filtern)" maxlength="255" VerticalColClass="form-group col-md-2 ms-1"/>
   </div>
   <div class="row mt-1 g-0">
-    <LabelInputValid type="label" AutoPostback="" For="@(() => Model!.Springen0)" VerticalColClass="form-group col-md-2"/>
+    <LabelInputValid type="label" AutoPostback="" For="@(() => Model!.Springen0)" VerticalColClass="form-group col-md-1"/>
     <SubmitButton class="btn btn-secondary col-md-1 ms-1" For="@(() => Model!.SpName)"/>
     <SubmitButton class="btn btn-secondary col-md-1 ms-1" For="@(() => Model!.SpVater)"/>
     <SubmitButton class="btn btn-secondary col-md-1 ms-1" For="@(() => Model!.SpMutter)"/>
@@ -149,16 +149,9 @@
   /// <returns>True, wenn das Formular geschlossen werden soll, sonst false.</returns>
   protected override bool Submit(string? submit)
   {
-    if (Valid && submit == "OK")
+    if (submit == nameof(Model.SpName) || submit == nameof(Model.SpVater) || submit == nameof(Model.SpMutter) || submit == nameof(Model.SpKind) || submit == nameof(Model.SpEhegatte) || submit == nameof(Model.SpGeschwister) || submit == nameof(Model.SpFamilie) || submit == nameof(Model.SpFamilienKind))
     {
-      var daten = ServiceDaten;
-      var r = new ServiceErgebnis(); // TODO xxxService.yyy(daten, Model.abc);
-      if (r != null)
-      {
-        Get(r);
-        if (r.Ok)
-          return true;
-      }
+      // TODO return true;
     }
     if (submit == nameof(Model.Name) || submit == nameof(Model.Vorname) || submit == nameof(Model.Refresh))
       Refresh();

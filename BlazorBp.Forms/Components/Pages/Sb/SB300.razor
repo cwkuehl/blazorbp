@@ -9,20 +9,16 @@
 <CascadingValue Value="this">
 <SortableTable Table="Table" NoData="" FormName="sb300" NoModal="true" EditAktion="true" DeleteAktion="true" CopyAktion="true" NewAktion="true" TModel="SB300Model" TRTable="SB300TableRowModel">
   <ChildContent>
-    <TableColumn Field="@nameof(SB300TableRowModel.Nummer)" SortField="@nameof(SB300TodoModel.Nummer)" TModel="SB300Model" TRTable="SB300TableRowModel"/>
-    <TableColumn Field="@nameof(SB300TableRowModel.Vater)" SortField="@nameof(SB300TodoModel.Vater)" TModel="SB300Model" TRTable="SB300TableRowModel"/>
-    <TableColumn Field="@nameof(SB300TableRowModel.Mutter)" SortField="@nameof(SB300TodoModel.Mutter)" TModel="SB300Model" TRTable="SB300TableRowModel"/>
-    <TableColumn Field="@nameof(SB300TableRowModel.Heiratsdatum)" SortField="@nameof(SB300TodoModel.Heiratsdatum)" TModel="SB300Model" TRTable="SB300TableRowModel"/>
-    <TableColumn Field="@nameof(SB300TableRowModel.Heiratsort)" SortField="@nameof(SB300TodoModel.Heiratsort)" TModel="SB300Model" TRTable="SB300TableRowModel"/>
-    <TableColumn Field="@nameof(SB300TableRowModel.Heiratsbem)" SortField="@nameof(SB300TodoModel.Heiratsbem)" TModel="SB300Model" TRTable="SB300TableRowModel"/>
-    <TableColumn Field="@nameof(SB300TableRowModel.Kinder)" SortField="@nameof(SB300TodoModel.Kinder)" TModel="SB300Model" TRTable="SB300TableRowModel"/>
-    <TableColumn Field="@nameof(SB300TableRowModel.Kind)" SortField="@nameof(SB300TodoModel.Kind)" TModel="SB300Model" TRTable="SB300TableRowModel"/>
-    <TableColumn Field="@nameof(SB300TableRowModel.Hinzufuegen)" SortField="@nameof(SB300TodoModel.Hinzufuegen)" TModel="SB300Model" TRTable="SB300TableRowModel"/>
-    <TableColumn Field="@nameof(SB300TableRowModel.Entfernen)" SortField="@nameof(SB300TodoModel.Entfernen)" TModel="SB300Model" TRTable="SB300TableRowModel"/>
-    <TableColumn Field="@nameof(SB300TableRowModel.AngelegtAm)" SortField="@nameof(SB300TodoModel.Angelegt_Am)" TModel="SB300Model" TRTable="SB300TableRowModel"/>
-    <TableColumn Field="@nameof(SB300TableRowModel.AngelegtVon)" SortField="@nameof(SB300TodoModel.Angelegt_Von)" TModel="SB300Model" TRTable="SB300TableRowModel"/>
-    <TableColumn Field="@nameof(SB300TableRowModel.GeaendertAm)" SortField="@nameof(SB300TodoModel.Geaendert_Am)" TModel="SB300Model" TRTable="SB300TableRowModel"/>
-    <TableColumn Field="@nameof(SB300TableRowModel.GeaendertVon)" SortField="@nameof(SB300TodoModel.Geaendert_Von)" TModel="SB300Model" TRTable="SB300TableRowModel"/>
+    <TableColumn Field="@nameof(SB300TableRowModel.Nummer)" SortField="@nameof(SbFamilie.Uid)" TModel="SB300Model" TRTable="SB300TableRowModel"/>
+    <TableColumn Field="@nameof(SB300TableRowModel.Vater)" SortField="@nameof(SbFamilie.FatherName)" TModel="SB300Model" TRTable="SB300TableRowModel"/>
+    <TableColumn Field="@nameof(SB300TableRowModel.Mutter)" SortField="@nameof(SbFamilie.MotherName)" TModel="SB300Model" TRTable="SB300TableRowModel"/>
+    <TableColumn Field="@nameof(SB300TableRowModel.Heiratsdatum)" SortField="@nameof(SbFamilie.Marriagedate)" TModel="SB300Model" TRTable="SB300TableRowModel"/>
+    <TableColumn Field="@nameof(SB300TableRowModel.Heiratsort)" SortField="@nameof(SbFamilie.Marriageplace)" TModel="SB300Model" TRTable="SB300TableRowModel"/>
+    <TableColumn Field="@nameof(SB300TableRowModel.Heiratsbem)" SortField="@nameof(SbFamilie.Marriagememo)" TModel="SB300Model" TRTable="SB300TableRowModel"/>
+    <TableColumn Field="@nameof(SB300TableRowModel.AngelegtAm)" SortField="@nameof(SbFamilie.Angelegt_Am)" TModel="SB300Model" TRTable="SB300TableRowModel"/>
+    <TableColumn Field="@nameof(SB300TableRowModel.AngelegtVon)" SortField="@nameof(SbFamilie.Angelegt_Von)" TModel="SB300Model" TRTable="SB300TableRowModel"/>
+    <TableColumn Field="@nameof(SB300TableRowModel.GeaendertAm)" SortField="@nameof(SbFamilie.Geaendert_Am)" TModel="SB300Model" TRTable="SB300TableRowModel"/>
+    <TableColumn Field="@nameof(SB300TableRowModel.GeaendertVon)" SortField="@nameof(SbFamilie.Geaendert_Von)" TModel="SB300Model" TRTable="SB300TableRowModel"/>
   </ChildContent>
 </SortableTable>
 </CascadingValue>
@@ -33,30 +29,21 @@
   <InputText type="hidden" @bind-Value="Model!.Nr"/>
   <input type="hidden" name="SubmitControl"/>
   <div class="row mt-1 g-0">
+    <LabelInputValid type="label" AutoPostback="" For="@(() => Model!.Springen0)" VerticalColClass="form-group col-md-1"/>
+    <SubmitButton class="btn btn-secondary col-md-1 ms-1" For="@(() => Model!.SpVater)"/>
+    <SubmitButton class="btn btn-secondary col-md-1 ms-1" For="@(() => Model!.SpMutter)"/>
+    <SubmitButton class="btn btn-secondary col-md-1 ms-1" For="@(() => Model!.SpKind)"/>
   </div>
-  <div class="row mt-1 g-0">
-    <SubmitButton class="btn btn-secondary col-md-2 ms-1" For="@(() => Model!.Refresh)"/>
+  <div class="modal-footer mt-2 p-0">
+    <SubmitButton class="btn btn-primary col-md-1 ms-1" imageclass="bi bi-arrow-clockwise-button" For="@(() => Model!.Refresh)"/>
+    <SubmitButton class="btn btn-secondary col-md-2 ms-1" imageclass="bi bi-x-lg-button" For="@(() => Model!.Schliessen)"/>
   </div>
-  <div class="row mt-1 g-0">
-    <LabelInputValid AutoPostback="" For="@(() => Model!.Familien)" maxlength="255" VerticalColClass="form-group col-md-2"/>
-  </div>
-  <div class="row mt-1 g-0">
-    <LabelInputValid AutoPostback="" For="@(() => Model!.Springen0)" maxlength="255" VerticalColClass="form-group col-md-2"/>
-    <SubmitButton class="btn btn-secondary col-md-2 ms-1" For="@(() => Model!.SpVater)"/>
-    <SubmitButton class="btn btn-secondary col-md-2 ms-1" For="@(() => Model!.SpMutter)"/>
-    <SubmitButton class="btn btn-secondary col-md-2 ms-1" For="@(() => Model!.SpKind)"/>
-  </div>
-  <div class="row mt-1 g-0">
-    <SubmitButton class="btn btn-secondary col-md-2 ms-1" For="@(() => Model!.Schliessen)"/>
-  </div>
-  <!-- TODO btn-primary festlegen -->
 </EditForm>
 
 @code {
-
   /// <summary>Holt oder setzt den betroffenen Service.</summary>
   [Inject]
-  private CSBP.Services.Apis.Services.IStockService StockService { get; set; } = default!;
+  private CSBP.Services.Apis.Services.IPedigreeService PedigreeService { get; set; } = default!;
 
   /// <summary>
   /// Initialisierung des Models.
@@ -86,13 +73,10 @@
         SelectedPage = 1,
         RowsPerPage = GetRowsPerPage(),
         SelectedRow = 1,
-        SortColumn = $"{nameof(SB300TodoModel.Nummer)}#+",
+        SortColumn = $"{nameof(SbFamilie.FatherName)}#+",
       };
     Table.Nr = id;
     InitEditContext(Model);
-    // TODO Lesen der Listen für Auswahlfelder, z.B.:
-    // var lk = Get(StockService.GetConfigurationList(daten, null, "1"));
-    // Model.AuswahlKonfiguration = InsertEmpty(lk?.Select(a => new ListItem(a.Uid, a.Bezeichnung)).ToList());
   }
 
   /// <summary>
@@ -104,19 +88,6 @@
   {
     if (OnInitializedFormular("SB300", "Familien - SB300", Id, true))
       return;
-
-    // TODO Alle Submit-Aktionen, die vor dem Rendern der Komponenten ausgeführt werden müssen.
-    // var handler = HttpContext.Request.Query["handler"];
-    // if (handler == "Table_All")
-    // {
-    //   Model.SetMhrf(DialogTypeEnum.Copy, ServiceDaten);
-    //   WriteFormularModel(Model.Nr ?? "0", Model);
-    // }
-    // var submit = Model.Submit ?? "";
-    // if (submit == nameof(Model.Import))
-    // {
-    //   var l = SaveUploadFiles("SB300", "filehochladen");
-    // }
   }
 
   /// <summary>
@@ -137,16 +108,9 @@
   /// <returns>True, wenn das Formular geschlossen werden soll, sonst false.</returns>
   protected override bool Submit(string? submit)
   {
-    if (Valid && submit == "OK")
+    if (submit == nameof(Model.SpVater) || submit == nameof(Model.SpMutter) || submit == nameof(Model.SpKind))
     {
-      var daten = ServiceDaten;
-      var r = new ServiceErgebnis(); // TODO xxxService.yyy(daten, Model.abc);
-      if (r != null)
-      {
-        Get(r);
-        if (r.Ok)
-          return true;
-      }
+      // TODO return true;
     }
     if (submit == nameof(Model.Refresh))
       Refresh();
@@ -165,21 +129,8 @@
   {
     var rm = m?.ReadModel;
     var daten = ServiceDaten;
-    var r = new ServiceErgebnis<List<SB300TodoModel>>(new List<SB300TodoModel>());
-    r.Ergebnis.Add(new SB300TodoModel()
-    {
-      Nummer = "1",
-      Heiratsbem = "Heiratsbem1",
-      Vater = "Vater1",
-      Mutter = "Mutter1",
-      Heiratsdatum = "Heiratsdatum1",
-      Heiratsort = "Heiratsort1",
-      Kind = "Kind1",
-    });
-    if (rm != null)
-      rm.PageCount = 0;
-    // TODO var l0 = Get(PrivateService.GetClientList(daten, rm), messages);
-    var l = r.Ergebnis?.Select(a => SB300TableRowModel.From(a)).ToList() ?? new List<SB300TableRowModel>();
+    var l0 = Get(PedigreeService.GetFamilyList(daten, rm), messages);
+    var l = l0?.Select(a => SB300TableRowModel.From(a)).ToList() ?? new List<SB300TableRowModel>();
     return UpdateTable(m, rm, l);
   }
 

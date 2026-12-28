@@ -18,74 +18,50 @@ public class SB200Model : PageModelBase
 {
   /// <summary>Holt oder setzt Name.</summary>
   [Display(Name = "_Name", Description = "Selektions-Name")]
-  //// [Required(ErrorMessage = "Name muss angegeben werden.")]
-  //// [MaxLength(255, ErrorMessage = "Name darf maximal {1} Zeichen lang sein.")]
   public string? Name { get; set; }
 
   /// <summary>Holt oder setzt Vornamen.</summary>
   [Display(Name = "_Vornamen", Description = "Selektions-Vornamen")]
-  //// [Required(ErrorMessage = "Vornamen muss angegeben werden.")]
-  //// [MaxLength(255, ErrorMessage = "Vornamen darf maximal {1} Zeichen lang sein.")]
   public string? Vorname { get; set; }
 
   /// <summary>Holt oder setzt filtern.</summary>
   [Display(Name = "filtern", Description = "Sollen die Ahnen nach dem Namen gefiltert werden?")]
-  //// [Required(ErrorMessage = "filtern muss angegeben werden.")]
-  //// [MaxLength(255, ErrorMessage = "filtern darf maximal {1} Zeichen lang sein.")]
   public bool Filtern { get; set; }
 
   /// <summary>Holt oder setzt Springe zu.</summary>
-  [Display(Name = "Springe zu", Description = "")]
-  //// [Required(ErrorMessage = "Springe zu muss angegeben werden.")]
-  //// [MaxLength(255, ErrorMessage = "Springe zu darf maximal {1} Zeichen lang sein.")]
+  [Display(Name = "Springe zu", Description = "Springe zu")]
   public string? Springen0 { get; set; }
 
   /// <summary>Holt oder setzt Name.</summary>
   [Display(Name = "Name", Description = "Springe zu nächstem passenden Namen")]
-  //// [Required(ErrorMessage = "Name muss angegeben werden.")]
-  //// [MaxLength(255, ErrorMessage = "Name darf maximal {1} Zeichen lang sein.")]
   public string? SpName { get; set; }
 
   /// <summary>Holt oder setzt Vater.</summary>
   [Display(Name = "Vater", Description = "Springe zum Vater")]
-  //// [Required(ErrorMessage = "Vater muss angegeben werden.")]
-  //// [MaxLength(255, ErrorMessage = "Vater darf maximal {1} Zeichen lang sein.")]
   public string? SpVater { get; set; }
 
   /// <summary>Holt oder setzt Mutter.</summary>
   [Display(Name = "Mutter", Description = "Springe zur Mutter")]
-  //// [Required(ErrorMessage = "Mutter muss angegeben werden.")]
-  //// [MaxLength(255, ErrorMessage = "Mutter darf maximal {1} Zeichen lang sein.")]
   public string? SpMutter { get; set; }
 
   /// <summary>Holt oder setzt 1. Kind.</summary>
   [Display(Name = "1. Kind", Description = "Springe zum 1. Kind")]
-  //// [Required(ErrorMessage = "1. Kind muss angegeben werden.")]
-  //// [MaxLength(255, ErrorMessage = "1. Kind darf maximal {1} Zeichen lang sein.")]
   public string? SpKind { get; set; }
 
   /// <summary>Holt oder setzt Ehegatte.</summary>
   [Display(Name = "Ehegatte", Description = "Springe zum nächsten Ehegatten")]
-  //// [Required(ErrorMessage = "Ehegatte muss angegeben werden.")]
-  //// [MaxLength(255, ErrorMessage = "Ehegatte darf maximal {1} Zeichen lang sein.")]
   public string? SpEhegatte { get; set; }
 
   /// <summary>Holt oder setzt Geschwister.</summary>
   [Display(Name = "Geschwister", Description = "Springe zum nächsten Geschwister")]
-  //// [Required(ErrorMessage = "Geschwister muss angegeben werden.")]
-  //// [MaxLength(255, ErrorMessage = "Geschwister darf maximal {1} Zeichen lang sein.")]
   public string? SpGeschwister { get; set; }
 
   /// <summary>Holt oder setzt Familie.</summary>
   [Display(Name = "Familie", Description = "Springe zur Familie")]
-  //// [Required(ErrorMessage = "Familie muss angegeben werden.")]
-  //// [MaxLength(255, ErrorMessage = "Familie darf maximal {1} Zeichen lang sein.")]
   public string? SpFamilie { get; set; }
 
   /// <summary>Holt oder setzt Familien-Kind.</summary>
   [Display(Name = "Familien-Kind", Description = "Springe zum Familien-Kind")]
-  //// [Required(ErrorMessage = "Familien-Kind muss angegeben werden.")]
-  //// [MaxLength(255, ErrorMessage = "Familien-Kind darf maximal {1} Zeichen lang sein.")]
   public string? SpFamilienKind { get; set; }
 
   /// <summary>Holt oder setzt Drucken.</summary>
