@@ -146,6 +146,43 @@ public class BlazorComponentBase<T, TV> : LayoutComponentBase
   }
 
   /// <summary>
+  /// Sucht die gewünschte Id und setzt sie als aktuellen Datensatz.
+  /// </summary>
+  /// <param name="id">Id des zu setzenden Datensatzes.</param>
+  public void SetTableRowId(string id)
+  {
+    if (Table == null)
+      return;
+    var i = Table.SelectedRow ?? 0;
+    var l = Table.Liste ?? TableData(Table, Messages);
+    if (l != null && i >= 1 && l.Count() >= i)
+    {
+      var j = l.FindIndex(a => a.Id == id);
+      if (j >= 0)
+        Table.SelectedRow = j + 1;
+      else if (Table.PageCount > 1)
+      {
+        // Alle Datensätze durchsuchen.
+        var rpp = Table.RowsPerPage ?? 1;
+        var sp = Table.SelectedPage ?? 1;
+        Table.SelectedPage = 1;
+        Table.RowsPerPage = Table.PageCount * Table.RowsPerPage;
+        l = TableData(Table, Messages);
+        j = l.FindIndex(a => a.Id == id);
+        if (j >= 0)
+        {
+          sp = (j / rpp) + 1;
+          i = (j % rpp) + 1;
+        }
+        Table.RowsPerPage = rpp;
+        Table.SelectedPage = sp;
+        Table.SelectedRow = i;
+        l = TableData(Table, Messages);
+      }
+    }
+  }
+
+  /// <summary>
   /// Dialog wird über Tabellen-Aktion informiert und kann für den Aufruf eines modalen Dialogs benutzt werden.
   /// </summary>
   /// <param name="form">Betroffenes Postback-Formular.</param>

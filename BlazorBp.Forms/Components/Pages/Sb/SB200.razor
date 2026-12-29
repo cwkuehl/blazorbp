@@ -149,12 +149,28 @@
   /// <returns>True, wenn das Formular geschlossen werden soll, sonst false.</returns>
   protected override bool Submit(string? submit)
   {
-    if (submit == nameof(Model.SpName) || submit == nameof(Model.SpVater) || submit == nameof(Model.SpMutter) || submit == nameof(Model.SpKind) || submit == nameof(Model.SpEhegatte) || submit == nameof(Model.SpGeschwister) || submit == nameof(Model.SpFamilie) || submit == nameof(Model.SpFamilienKind))
+    var daten = ServiceDaten;
+    if (submit == nameof(Model.SpName))
+    {
+      var uid = GetTableRowId();
+      var r = Get(PedigreeService.GetNextAncestorName(daten, uid, Model.Name, Model.Vorname));
+      if (!string.IsNullOrEmpty(r))
+        SetTableRowId(r);
+    }
+    if (submit == nameof(Model.SpVater) || submit == nameof(Model.SpMutter) || submit == nameof(Model.SpKind) || submit == nameof(Model.SpEhegatte) || submit == nameof(Model.SpGeschwister) || submit == nameof(Model.SpFamilie) || submit == nameof(Model.SpFamilienKind))
     {
       // TODO return true;
     }
     if (submit == nameof(Model.Name) || submit == nameof(Model.Vorname) || submit == nameof(Model.Filtern) || submit == nameof(Model.Refresh))
       Refresh();
+    if (submit == nameof(Model.Print))
+    {
+      // TODO Formular SB220 Drucken öffnen.
+    }
+    if (submit == nameof(Model.Floppy))
+    {
+      // TODO Formular SB500 GEDCOM öffnen.
+    }
     if (submit == nameof(Model.Schliessen))
       return true;
     return false;

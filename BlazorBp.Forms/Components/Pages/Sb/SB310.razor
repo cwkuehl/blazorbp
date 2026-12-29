@@ -150,12 +150,16 @@
       {
         var p = Get(PedigreeService.GetAncestor(daten, Model.Kind));
         if (p != null)
+        {
           Model.AuswahlKinder?.Add(new ListItem(p.Uid, GetAncestorListItem(p)));
+          WriteFormularModel(Model.Nr ?? "0", Model);
+        }
       }
     }
     if (submit == nameof(Model.Entfernen) && Model.Kinder != null &&Model.AuswahlKinder != null)
     {
       Model.AuswahlKinder = Model.AuswahlKinder.Where(a => a.Key != Model.Kinder).ToList();
+      WriteFormularModel(Model.Nr ?? "0", Model);
     }
     if (submit == nameof(Model.Abbrechen))
       return true;
