@@ -49,7 +49,7 @@
     if (Model.AuswahlAdressen == null)
     {
       var l = Get(AddressService.GetAddressList(daten)) ?? new List<AdAdresse>();
-      Model.AuswahlAdressen = InsertEmptyIfEmpty(l.Select(a => new ListItem(Funktionen.ToString(a.Uid), $"{Functions.CutOrPadRight(a.Staat ?? "",3, '\u00A0')}|{Functions.CutOrPadRight(a.Plz, 5, '\u00A0')}|{Functions.CutOrPadRight(a.Strasse, 40, '\u00A0')}|{Functions.CutOrPadRight(a.HausNr, 10, '\u00A0')}|{Functions.CutOrPadRight(Funktionen.ToString(a.Geaendert_Am, true), 18, '\u00A0')}|{Functions.CutOrPadRight(a.Geaendert_Von, 20, '\u00A0')}|{Functions.CutOrPadRight(Funktionen.ToString(a.Angelegt_Am, true), 18, '\u00A0')}|{Functions.CutOrPadRight(a.Angelegt_Von, 20, '\u00A0')}")).ToList());
+      Model.AuswahlAdressen = InsertEmptyIfEmpty(l.Select(a => new ListItem(Funktionen.ToString(a.Uid), $"{Functions.CutOrPadRight(a.Staat ?? "",3, '\u00A0')}|{Functions.CutOrPadRight(a.Plz, 5, '\u00A0')}|{Functions.CutOrPadRight(a.Strasse, 40, '\u00A0')}|{Functions.CutOrPadRight(a.HausNr, 10, '\u00A0')}|{Functions.CutOrPadRight(Funktionen.ToString(a.Geaendert_Am, true), 19, '\u00A0')}|{Functions.CutOrPadRight(a.Geaendert_Von, 20, '\u00A0')}|{Functions.CutOrPadRight(Funktionen.ToString(a.Angelegt_Am, true), 19, '\u00A0')}|{Functions.CutOrPadRight(a.Angelegt_Von, 20, '\u00A0')}")).ToList());
     }
   }
 

@@ -108,7 +108,7 @@
       var r1 = PedigreeService.GetChildList(daten, id ?? "");
       if (r1.Ok && r1.Ergebnis != null)
       {
-        Model.AuswahlKinder = InsertEmptyIfEmpty(r1.Ergebnis.Select(a => new ListItem(Funktionen.ToString(a.Uid), $"{Functions.CutOrPadRight(Funktionen.ToString(a.Geburtsname),25, '\u00A0')}|{Functions.CutOrPadLeft(Funktionen.ToString(a.Vorname),25, '\u00A0')}|{Functions.CutOrPadLeft(Funktionen.ToString(a.Name),25, '\u00A0')}|{Functions.CutOrPadLeft(Funktionen.ToString(a.Geschlecht), 1, '\u00A0')}|{Funktionen.ToString(a.Geaendert_Am, true)}|{a.Geaendert_Von}|{Funktionen.ToString(a.Angelegt_Am, true)}|{a.Angelegt_Von}")).ToList());
+        Model.AuswahlKinder = InsertEmptyIfEmpty(r1.Ergebnis.Select(a => new ListItem(Funktionen.ToString(a.Uid), GetAncestorListItem(a))).ToList());
       }
       else
         Model.AuswahlKinder = InsertEmpty(new());
@@ -121,7 +121,7 @@
     if (OnInitializedFormular("SB310", "Familie - SB310", Id, false))
       return;
   }
- 
+
   /// <summary>
   /// Verarbeitung des Postbacks.
   /// </summary>
@@ -144,13 +144,18 @@
       else
         Get(r, ModalMessages);
     }
-    if (submit == nameof(Model.Hinzufuegen))
+    if (submit == nameof(Model.Hinzufuegen) && Model.Kind != null)
     {
-      // TODO return true;
+      if (!Model.AuswahlKinder?.Any(a => a.Key == Model.Kind) ?? false)
+      {
+        var p = Get(PedigreeService.GetAncestor(daten, Model.Kind));
+        if (p != null)
+          Model.AuswahlKinder?.Add(new ListItem(p.Uid, GetAncestorListItem(p)));
+      }
     }
-    if (submit == nameof(Model.Entfernen))
+    if (submit == nameof(Model.Entfernen) && Model.Kinder != null &&Model.AuswahlKinder != null)
     {
-      // TODO return true;
+      Model.AuswahlKinder = Model.AuswahlKinder.Where(a => a.Key != Model.Kinder).ToList();
     }
     if (submit == nameof(Model.Abbrechen))
       return true;
@@ -170,5 +175,17 @@
     model.AuswahlMutter = model0.AuswahlMutter;
     model.AuswahlKinder = model0.AuswahlKinder;
     model.AuswahlKind = model0.AuswahlKind;
+  }
+
+  /// <summary>
+  /// Liefert den Text für einen Vorfahren-Listeneintrag.
+  /// </summary>
+  /// <param name="a">Betroffener Vorfahre.</param>
+  /// <returns>Text für einen Vorfahren-Listeneintrag.</returns>
+  private string GetAncestorListItem(SbPerson a)
+  {
+    if (a == null)
+      return "";
+    return $"{Functions.CutOrPadRight(Funktionen.ToString(a.Geburtsname),25, '\u00A0')}|{Functions.CutOrPadRight(Funktionen.ToString(a.Vorname),25, '\u00A0')}|{Functions.CutOrPadRight(Funktionen.ToString(a.Name), 25, '\u00A0')}|{Functions.CutOrPadLeft(Funktionen.ToString(a.Geschlecht), 1, '\u00A0')}|{Functions.CutOrPadRight(Funktionen.ToString(a.Geaendert_Am, true), 19, '\u00A0')}|{Functions.CutOrPadRight(a.Geaendert_Von, 20, '\u00A0')}|{Functions.CutOrPadRight(Funktionen.ToString(a.Angelegt_Am, true), 19, '\u00A0')}|{Functions.CutOrPadRight(a.Angelegt_Von, 20, '\u00A0')}";
   }
 }
