@@ -15,8 +15,9 @@ public static class SessionExtensions
   private const char FormParameterTrenner = '+';
 
   /// <summary>Lesen eines JSON-Objekts aus der Session.</summary>
+  /// <typeparam name="T">Typ des JSON-Objekts.</typeparam>
   /// <param name="session">Betroffene Session.</param>
-  /// <param name="key">Betroffener Schlüssel.</param>
+  /// <param name="key">Betroffener Schlüssel.</param>
   /// <returns>JSON-Objekt oder null.</returns>
   public static T? GetObjectFromJson<T>(this ISession session, string key)
   {

@@ -110,6 +110,13 @@
       };
     Table.Nr = id;
     InitEditContext(Model);
+    var arr = HttpContext?.Session?.GetFormParameter() ?? [];
+    var uid = arr.Length > 0 ? arr[0] : "";
+    if (!string.IsNullOrEmpty(uid))
+    {
+      HttpContext?.Session?.SetFormParameter(null);
+      SetTableRowId(uid);
+    }
   }
 
   /// <summary>
@@ -157,9 +164,58 @@
       if (!string.IsNullOrEmpty(r))
         SetTableRowId(r);
     }
-    if (submit == nameof(Model.SpVater) || submit == nameof(Model.SpMutter) || submit == nameof(Model.SpKind) || submit == nameof(Model.SpEhegatte) || submit == nameof(Model.SpGeschwister) || submit == nameof(Model.SpFamilie) || submit == nameof(Model.SpFamilienKind))
+    if (submit == nameof(Model.SpVater))
     {
-      // TODO return true;
+      var r = GetAncestor();
+      if (r != null && r.Father != null)
+        SetTableRowId(r.Father.Uid);
+    }
+    if (submit == nameof(Model.SpMutter))
+    {
+      var r = GetAncestor();
+      if (r != null && r.Mother != null)
+        SetTableRowId(r.Mother.Uid);
+    }
+    if (submit == nameof(Model.SpKind))
+    {
+      var uid = GetTableRowId();
+      var r = Get(PedigreeService.GetFirstChild(daten, uid));
+      if (!string.IsNullOrEmpty(r))
+        SetTableRowId(r);
+    }
+    if (submit == nameof(Model.SpEhegatte))
+    {
+      var uid = GetTableRowId();
+      var r = Get(PedigreeService.GetNextSpouse(daten, uid));
+      if (r != null)
+        SetTableRowId(r.Uid);
+    }
+    if (submit == nameof(Model.SpGeschwister))
+    {
+      var uid = GetTableRowId();
+      var r = Get(PedigreeService.GetNextSibling(daten, uid));
+      if (r != null)
+        SetTableRowId(r.Uid);
+    }
+    if (submit == nameof(Model.SpFamilie))
+    {
+      var uid = GetTableRowId();
+      var r = Get(PedigreeService.GetFamily(ServiceDaten, null, uid));
+      if (r != null)
+      {
+        HttpContext?.Session?.SetFormParameter(null, [r.Uid]);
+        OpenExistingFormular("SB300");
+      }
+    }
+    if (submit == nameof(Model.SpFamilienKind))
+    {
+      var uid = GetTableRowId();
+      var r = Get(PedigreeService.GetFamily(ServiceDaten, null, null, uid));
+      if (r != null)
+      {
+        HttpContext?.Session?.SetFormParameter(null, [r.Uid]);
+        OpenExistingFormular("SB300");
+      }
     }
     if (submit == nameof(Model.Name) || submit == nameof(Model.Vorname) || submit == nameof(Model.Filtern) || submit == nameof(Model.Refresh))
       Refresh();
@@ -199,5 +255,14 @@
   protected override void CopyNotPostbackData(SB200Model model, SB200Model model0)
   {
     model.ReadonlyHiddenError = model0.ReadonlyHiddenError;
+  }
+
+  /// <summary>Liefert ausgewählten Ahnen.</summary>
+  /// <returns>Ausgewählten Ahnen.</returns>
+  private SbPerson? GetAncestor()
+  {
+    var uid = GetTableRowId();
+    var r = Get(PedigreeService.GetAncestor(ServiceDaten, uid));
+    return r;
   }
 }

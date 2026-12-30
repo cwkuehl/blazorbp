@@ -479,6 +479,26 @@ public class BlazorComponentBase<T, TV> : LayoutComponentBase
   }
 
   /// <summary>
+  /// Wechsel zu einem geöffneten Usecase oder Öffnen eines neuen Formulars als neuer Usecase.
+  /// </summary>
+  /// <param name="action">Name der Action, Formularname oder "" für aktuelles Formular.</param>
+  protected void OpenExistingFormular(string action)
+  {
+    // Jede Formular-Instanz bekommt nach dem Aufruf eine ID (Guid) und ist somit eindeutig.
+    var fz = HttpContext.Session?.GetFormState() ?? new FormularZustand();
+    Formular? f = null;
+    if (!string.IsNullOrEmpty(action))
+    {
+      var uc0 = fz.UseCases.FirstOrDefault(a => (a.Id?.StartsWith(action) ?? false) && a.Formulare.Count() == 1);
+      if (uc0 != null)
+        f = uc0.Formulare.LastOrDefault();
+      if (f == null)
+        f = OpenFormular(action, null, true);
+      OpenFormular(f);
+    }
+  }
+
+  /// <summary>
   /// Öffnen eines Formulars.
   /// </summary>
   /// <param name="f">Betroffenes Formular oder aktuelles Formular, falls null.</param>

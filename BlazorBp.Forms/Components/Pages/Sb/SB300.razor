@@ -9,7 +9,7 @@
 <CascadingValue Value="this">
 <SortableTable Table="Table" NoData="" FormName="sb300" NoModal="true" EditAktion="true" DeleteAktion="true" CopyAktion="true" NewAktion="true" TModel="SB300Model" TRTable="SB300TableRowModel">
   <ChildContent>
-    <TableColumn Field="@nameof(SB300TableRowModel.Nummer)" SortField="@nameof(SbFamilie.Uid)" TModel="SB300Model" TRTable="SB300TableRowModel"/>
+    @* <TableColumn Field="@nameof(SB300TableRowModel.Nummer)" SortField="@nameof(SbFamilie.Uid)" TModel="SB300Model" TRTable="SB300TableRowModel"/> *@
     <TableColumn Field="@nameof(SB300TableRowModel.Vater)" SortField="@nameof(SbFamilie.FatherName)" TModel="SB300Model" TRTable="SB300TableRowModel"/>
     <TableColumn Field="@nameof(SB300TableRowModel.Mutter)" SortField="@nameof(SbFamilie.MotherName)" TModel="SB300Model" TRTable="SB300TableRowModel"/>
     <TableColumn Field="@nameof(SB300TableRowModel.Heiratsdatum)" SortField="@nameof(SbFamilie.Marriagedate)" TModel="SB300Model" TRTable="SB300TableRowModel"/>
@@ -77,6 +77,13 @@
       };
     Table.Nr = id;
     InitEditContext(Model);
+    var arr = HttpContext?.Session?.GetFormParameter() ?? [];
+    var uid = arr.Length > 0 ? arr[0] : "";
+    if (!string.IsNullOrEmpty(uid))
+    {
+      HttpContext?.Session?.SetFormParameter(null);
+      SetTableRowId(uid);
+    }
   }
 
   /// <summary>
@@ -108,9 +115,35 @@
   /// <returns>True, wenn das Formular geschlossen werden soll, sonst false.</returns>
   protected override bool Submit(string? submit)
   {
-    if (submit == nameof(Model.SpVater) || submit == nameof(Model.SpMutter) || submit == nameof(Model.SpKind))
+    if (submit == nameof(Model.SpVater))
     {
-      // TODO return true;
+      var uid = GetTableRowId();
+      var r = Get(PedigreeService.GetFamily(ServiceDaten, uid));
+      if (r != null && !string.IsNullOrEmpty(r.Mann_Uid))
+      {
+        HttpContext?.Session?.SetFormParameter(null, [r.Mann_Uid]);
+        OpenExistingFormular("SB200");
+      }
+    }
+    if (submit == nameof(Model.SpMutter))
+    {
+      var uid = GetTableRowId();
+      var r = Get(PedigreeService.GetFamily(ServiceDaten, uid));
+      if (r != null && !string.IsNullOrEmpty(r.Frau_Uid))
+      {
+        HttpContext?.Session?.SetFormParameter(null, [r.Frau_Uid]);
+        OpenExistingFormular("SB200");
+      }
+    }
+    if (submit == nameof(Model.SpKind))
+    {
+      var uid = GetTableRowId();
+      var r = Get(PedigreeService.GetFirstChild(ServiceDaten, null, uid));
+      if (!string.IsNullOrEmpty(r))
+      {
+        HttpContext?.Session?.SetFormParameter(null, [r]);
+        OpenExistingFormular("SB200");
+      }
     }
     if (submit == nameof(Model.Refresh))
       Refresh();
