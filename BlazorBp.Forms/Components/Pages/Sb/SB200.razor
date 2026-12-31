@@ -230,7 +230,12 @@
     }
     if (submit == nameof(Model.Floppy))
     {
-      // TODO Formular SB500 GEDCOM öffnen.
+      // Formular SB500 GEDCOM öffnen.
+      var kuid = "";
+      HttpContext?.Session?.SetFormParameter(null, [kuid]);
+      var f = OpenFormular("SB500", $"P{Guid.NewGuid().ToString()}");
+      if (f != null)
+        OpenFormular(f);
     }
     if (submit == nameof(Model.Schliessen))
       return true;

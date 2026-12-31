@@ -13,10 +13,6 @@
   <InputText type="hidden" @bind-Value="Model!.Nr"/>
   <input type="hidden" name="SubmitControl"/>
   <div class="row mt-1 g-0">
-  </div>
-  <div class="row mt-1 g-0">
-  </div>
-  <div class="row mt-1 g-0">
     <input type="file" class="btn btn-secondary col-md-4" value="" name="filehochladen" id="filehochladen" title="Import-Datei auswählen"/>
     <LabelInputValid AutoPostback="" type="checkbox" NoLabel="true" TrailingLabel="true" For="@(() => Model!.Loeschen)" VerticalColClass="form-group col-md-2 ms-1"/>
     <SubmitButton class="btn btn-secondary col-md-2 ms-1" For="@(() => Model!.Importieren)"/>
@@ -93,6 +89,10 @@
   /// <returns>True, wenn das Formular geschlossen werden soll, sonst false.</returns>
   protected override bool Submit(string? submit)
   {
+    if (submit == nameof(Model.Export))
+    {
+      // Bericht wird als Link heruntergeladen.
+    }
     if (submit == nameof(Model.Abbrechen))
       return true;
     return false;

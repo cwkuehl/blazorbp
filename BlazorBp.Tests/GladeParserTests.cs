@@ -37,6 +37,7 @@ public class GladeParserTests
     // Generator.Generate($"{basepath}/SB/SB400Sources.glade", null, $"{basepath}/SB/SB410Source.glade", resfile, genpath);
     // Generator.Generate($"{basepath}/SB/SB200Ancestors.glade", null, $"{basepath}/SB/SB210Ancestor.glade", resfile, genpath);
     // Generator.Generate($"{basepath}/SB/SB300Families.glade", null, $"{basepath}/SB/SB310Family.glade", resfile, genpath);
-    Generator.Generate($"{basepath}/SB/SB220Print.glade", null, null, resfile, genpath);
+    // Generator.Generate($"{basepath}/SB/SB220Print.glade", null, null, resfile, genpath);
+    Generator.Generate($"{basepath}/SB/SB500Gedcom.glade", null, null, resfile, genpath);
   }
 }

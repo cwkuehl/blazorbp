@@ -12,6 +12,7 @@ using BlazorBp.Forms.Models.Hh;
 using BlazorBp.Forms.Models.Sb;
 using BlazorBp.Forms.Models.Tb;
 using BlazorBp.Forms.Models.Wp;
+using BlazorSpa.Base;
 using BlazorSpa.Base.Services;
 using BlazorSpa.Core.Base;
 using CSBP.Services.Apis.Services;
@@ -220,6 +221,26 @@ public static class DownloadData
           {
             var sv = sp.GetService(typeof(IPedigreeService)) as IPedigreeService;
             r = sv?.GetAncestorReport(daten, pm.Person, pm.Generation, pm.Geschwister, pm.Nachfahren, pm.Vorfahren);
+          }
+          break;
+        }
+        case "SB500":
+        {
+          var pm = BlazorComponentBaseStatic.ReadFormularFormModel<SB500Model>(s, "SB500", id);
+          if (pm != null)
+          {
+            var sv = sp.GetService(typeof(IPedigreeService)) as IPedigreeService;
+            var r1 = sv?.ExportAncestorList(daten, "ahnen.ged", pm.Name, pm.Filter);
+            if (r1 != null)
+            {
+              r = new ServiceErgebnis<byte[]>();
+              r.AddMeldungen(r1);
+              if (r1.Ok && r1.Ergebnis != null)
+              {
+                var bytes = System.Text.Encoding.UTF8.GetBytes(string.Join(Konstanten.CrLf, r1.Ergebnis));
+                r.Ergebnis = bytes;
+              }
+            }
           }
           break;
         }
