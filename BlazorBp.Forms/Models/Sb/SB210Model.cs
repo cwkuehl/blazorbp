@@ -22,8 +22,6 @@ public class SB210Model : PageModelBase
 {
   /// <summary>Holt oder setzt Nr..</summary>
   [Display(Name = "Nr.", Description = "Ahn-Nr.")]
-  //// [Required(ErrorMessage = "Nr. muss angegeben werden.")]
-  //// [MaxLength(255, ErrorMessage = "Nr. darf maximal {1} Zeichen lang sein.")]
   public string? Nummer { get; set; }
 
   /// <summary>Holt oder setzt Geburtsname.</summary>

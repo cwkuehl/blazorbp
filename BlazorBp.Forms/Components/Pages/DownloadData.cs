@@ -213,6 +213,16 @@ public static class DownloadData
           }
           break;
         }
+        case "SB220":
+        {
+          var pm = BlazorComponentBaseStatic.ReadFormularFormModel<SB220Model>(s, "SB220", id);
+          if (pm != null)
+          {
+            var sv = sp.GetService(typeof(IPedigreeService)) as IPedigreeService;
+            r = sv?.GetAncestorReport(daten, pm.Person, pm.Generation, pm.Geschwister, pm.Nachfahren, pm.Vorfahren);
+          }
+          break;
+        }
         default:
           break;
       }

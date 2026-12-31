@@ -1,0 +1,123 @@
+@page "/sb/sb220/{id?}"
+@using CSBP.Services.Apis.Models
+@inherits BlazorComponent<SB220Model, TableRowModelBase>
+@attribute [Authorize(Roles = "User, Admin, Superadmin")]
+
+<SectionContent SectionName="title">@Title</SectionContent>
+<PageTitle>@Title</PageTitle>
+
+<EditForm Enhance method="post" EditContext="EditContext" OnValidSubmit="Submit" FormName="sb220">
+  <DataAnnotationsValidator/>
+  <ValidationSummary class="text-danger"/>
+  <InputText type="hidden" @bind-Value="Model!.Nr"/>
+  <input type="hidden" name="SubmitControl"/>
+  <div class="row mt-1 g-0">
+    <LabelInputValid type="combobox" AutoPostback="x" For="@(() => Model!.Person)" DataList="Model!.AuswahlPerson" VerticalColClass="form-group col"/>
+  </div>
+  <div class="row mt-1 g-0">
+    <LabelInputValid step="1" min="1" max="999" AutoPostback="x" For="@(() => Model!.Generation)" VerticalColClass="form-group col-md-2"/>
+  </div>
+  <div class="row mt-1 g-0">
+    <LabelInputValid type="checkbox" AutoPostback="x" For="@(() => Model!.Vorfahren)" VerticalColClass="form-group col-md-2"/>
+  </div>
+  <div class="row mt-1 g-0">
+    <LabelInputValid type="checkbox" AutoPostback="x" For="@(() => Model!.Geschwister)" VerticalColClass="form-group col-md-2"/>
+  </div>
+  <div class="row mt-1 g-0">
+    <LabelInputValid type="checkbox" AutoPostback="x" For="@(() => Model!.Nachfahren)" VerticalColClass="form-group col-md-2"/>
+  </div>
+  <div class="modal-footer mt-2 p-0">
+    @* <SubmitButton class="btn btn-primary col-md-2 ms-1" For="@(() => Model!.Ok)"/> *@
+    <SubmitButton class="btn btn-primary col-md-2 ms-1" href="@($"/downloadhtml/SB220/{Model!.Nr}")" download="ahnenliste.html" imageclass="bi bi-printer-fill-nav-menu" For="@(() => Model!.Ok)"/>
+    <SubmitButton class="btn btn-secondary col-md-2 ms-1" For="@(() => Model!.Abbrechen)"/>
+  </div>
+</EditForm>
+
+@code {
+  /// <summary>Holt oder setzt den betroffenen Service.</summary>
+  [Inject]
+  private CSBP.Services.Apis.Services.IPedigreeService PedigreeService { get; set; } = default!;
+
+  /// <summary>
+  /// Initialisierung des Models.
+  /// </summary>
+  /// <param name="id">Betroffene Id.</param>
+  /// <param name="model">Evtl. gelesenes Model.</param>
+  /// <param name="table">Evtl. gelesenes Table-Model.</param>
+  protected override void Init(string? id, SB220Model? model = null, TableModelBase<TableRowModelBase>? table = null)
+  {
+    var daten = ServiceDaten;
+    if (model != null)
+      Model = model;
+    if (Model == null)
+    {
+      Model = new SB220Model
+      {
+        Nr = id,
+      };
+      Model.SetMhrf(DialogTypeEnum.New);
+      Model.Person = GetStringData("SB220Ahn");
+      Model.Generation = Funktionen.ToInt32(GetStringData("SB220Generation", "3"));
+      Model.Vorfahren = Funktionen.ToBool(GetStringData("SB220Vorfahren", "0")) ?? false;
+      Model.Geschwister = Funktionen.ToBool(GetStringData("SB220Geschwister", "0")) ?? false;
+      Model.Nachfahren = Funktionen.ToBool(GetStringData("SB220Nachfahren", "0")) ?? false;
+    }
+    Model.Nr = id;
+    InitEditContext(Model);
+
+    // Lesen der Listen für Auswahlfelder.
+    if (Model.AuswahlPerson == null)
+    {
+      var l = Get(PedigreeService.GetAncestorList(daten)) ?? new List<SbPerson>();
+      Model.AuswahlPerson = InsertEmpty(l?.Select(x => new ListItem(x.Uid, x.AncestorName)).ToList() ?? new List<ListItem>());
+    }
+  }
+
+  /// <summary>
+  /// Initialisierung des Formulars kann wegen EditContext nicht asynchron sein:
+  /// -Formular-Manager braucht eine Id, ansonsten Redirect mit neuer Guid.
+  /// -Lesen des Models aus der Session, ansonsten Initialisierung des Models.
+  /// </summary>
+  protected override void OnInitialized()
+  {
+    if (OnInitializedFormular("SB220", "Ahn-Drucken - SB220", Id, true))
+      return;
+  }
+
+  /// <summary>
+  /// Verarbeitung des Postbacks.
+  /// </summary>
+  /// <param name="submit">Betroffener Submit-Parameter.</param>
+  /// <returns>True, wenn das Formular geschlossen werden soll, sonst false.</returns>
+  protected override bool Submit(string? submit)
+  {
+    if (submit == nameof(Model.Person))
+      SetStringData("SB220Ahn", Model.Person);
+    if (submit == nameof(Model.Generation))
+      SetStringData("SB220Generation", Funktionen.ToString(Model.Generation));
+    if (submit == nameof(Model.Vorfahren))
+      SetStringData("SB220Vorfahren", Funktionen.ToString(Model.Vorfahren));
+    if (submit == nameof(Model.Geschwister))
+      SetStringData("SB220Geschwister", Funktionen.ToString(Model.Geschwister));
+    if (submit == nameof(Model.Nachfahren))
+      SetStringData("SB220Nachfahren", Funktionen.ToString(Model.Nachfahren));
+    if (submit == nameof(Model.Ok))
+    {
+      // Bericht wird als Link heruntergeladen.
+    }
+    if (submit == nameof(Model.Abbrechen))
+      return true;
+    return false;
+  }
+
+  /// <summary>
+  /// Kopieren von Daten im Model, die nicht über Postback gesendet werden.
+  /// </summary>
+  /// <param name="model">Betroffenes Model, das geändert werden soll.</param>
+  /// <param name="model0">Model, aus dem kopiert werden soll.</param>
+  protected override void CopyNotPostbackData(SB220Model model, SB220Model model0)
+  {
+    model.ReadonlyHiddenError = model0.ReadonlyHiddenError;
+    model.AuswahlPerson = model0.AuswahlPerson;
+  }
+}

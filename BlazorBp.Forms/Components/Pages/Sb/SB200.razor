@@ -221,7 +221,12 @@
       Refresh();
     if (submit == nameof(Model.Print))
     {
-      // TODO Formular SB220 Drucken öffnen.
+      // Formular SB220 Drucken öffnen.
+      var kuid = "";
+      HttpContext?.Session?.SetFormParameter(null, [kuid]);
+      var f = OpenFormular("SB220", $"P{Guid.NewGuid().ToString()}");
+      if (f != null)
+        OpenFormular(f);
     }
     if (submit == nameof(Model.Floppy))
     {
