@@ -44,7 +44,8 @@ public class CsvWriter
         if (f != null)
         {
           // Spalten mit null werden ignoriert.
-          if (f.Contains(trenner) || f.Contains(af) || f.Contains("\r") || f.Contains("\n"))
+          if (f.Contains(trenner) || f.Contains(af) || f.Contains("\r") || f.Contains("\n")
+            || (trenner == "," && f.Contains(";")) || (trenner == ";" && f.Contains(",")))
           {
             sb.Append(af).Append(f.Replace(af, "\"\"")).Append(af);
           }
