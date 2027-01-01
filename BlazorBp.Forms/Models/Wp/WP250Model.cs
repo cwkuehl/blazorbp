@@ -31,8 +31,6 @@ public class WP250Model : PageModelBase
 
   /// <summary>Holt oder setzt auch inaktive.</summary>
   [Display(Name = "auch inaktive", Description = "Sollen auch inaktive Anlagen angezeigt werden?")]
-  //// [Required(ErrorMessage = "auch inaktive muss angegeben werden.")]
-  //// [MaxLength(255, ErrorMessage = "auch inaktive darf maximal {1} Zeichen lang sein.")]
   public bool Auchinaktiv { get; set; }
 
   /// <summary>Holt oder setzt Bewertungen berechnen.</summary>

@@ -197,6 +197,14 @@ public static class DownloadData
             r = sv?.GetCsvString(daten, page, rm);
             break;
           }
+        case "WP250":
+          {
+            var rm = BlazorComponentBaseStatic.ReadFormularTableModel<TableModelBase<WP250TableRowModel>>(s, page, id)?.ReadModel;
+            var pm = BlazorComponentBaseStatic.ReadFormularFormModel<WP250Model>(s, page, id);
+            var sv = sp.GetService(typeof(IStockService)) as IStockService;
+            r = sv?.GetCsvString(daten, page, rm, pm?.Wertpapier, !(pm?.Auchinaktiv ?? false));
+            break;
+          }
         case "WP300":
           {
             var rm = BlazorComponentBaseStatic.ReadFormularTableModel<TableModelBase<WP300TableRowModel>>(s, page, id)?.ReadModel;
@@ -207,15 +215,17 @@ public static class DownloadData
         case "WP400":
           {
             var rm = BlazorComponentBaseStatic.ReadFormularTableModel<TableModelBase<WP400TableRowModel>>(s, page, id)?.ReadModel;
+            var pm = BlazorComponentBaseStatic.ReadFormularFormModel<WP400Model>(s, page, id);
             var sv = sp.GetService(typeof(IStockService)) as IStockService;
-            r = sv?.GetCsvString(daten, page, rm);
+            r = sv?.GetCsvString(daten, page, rm, pm?.Anlage);
             break;
           }
         case "WP500":
           {
             var rm = BlazorComponentBaseStatic.ReadFormularTableModel<TableModelBase<WP500TableRowModel>>(s, page, id)?.ReadModel;
+            var pm = BlazorComponentBaseStatic.ReadFormularFormModel<WP500Model>(s, page, id);
             var sv = sp.GetService(typeof(IStockService)) as IStockService;
-            r = sv?.GetCsvString(daten, page, rm);
+            r = sv?.GetCsvString(daten, page, rm, pm?.Wertpapier, false, pm?.Von, pm?.Bis);
             break;
           }
         default:
