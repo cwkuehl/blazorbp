@@ -7,6 +7,7 @@ namespace BlazorBp.Forms.Components.Pages;
 using BlazorBp.Forms.Models.Ad;
 using BlazorBp.Forms.Models.Ag;
 using BlazorBp.Forms.Models.Am;
+using BlazorBp.Forms.Models.En;
 using BlazorBp.Forms.Models.Fz;
 using BlazorBp.Forms.Models.Hh;
 using BlazorBp.Forms.Models.Sb;
@@ -67,6 +68,14 @@ public static class DownloadData
             var rm = BlazorComponentBaseStatic.ReadFormularTableModel<TableModelBase<AM500TableRowModel>>(s, page, id)?.ReadModel;
             var sv = sp.GetService(typeof(IClientService)) as IClientService;
             r = sv?.GetCsvString(daten, page, rm);
+            break;
+          }
+        case "EN100":
+          {
+            var rm = BlazorComponentBaseStatic.ReadFormularTableModel<TableModelBase<EN100TableRowModel>>(s, page, id)?.ReadModel;
+            var pm = BlazorComponentBaseStatic.ReadFormularFormModel<EN100Model>(s, page, id);
+            var sv = sp.GetService(typeof(IEnergyService)) as IEnergyService;
+            r = sv?.GetCsvString(daten, page, rm, !(pm?.Auchinaktiv ?? false));
             break;
           }
         case "FZ200":
