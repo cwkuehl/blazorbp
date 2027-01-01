@@ -42,6 +42,13 @@ public static class DownloadData
       ServiceErgebnis<string>? r = null;
       switch (page)
       {
+        case "AD100":
+          {
+            var rm = BlazorComponentBaseStatic.ReadFormularFormModel<TableModelBase<AG100TableRowModel>>(s, page, id)?.ReadModel;
+            var sv = sp.GetService(typeof(IAddressService)) as IAddressService;
+            r = sv?.GetCsvString(daten, page, rm);
+            break;
+          }
         case "AD200":
           {
             var rm = BlazorComponentBaseStatic.ReadFormularFormModel<TableModelBase<AD200Model>>(s, page, id)?.ReadModel;
@@ -121,10 +128,23 @@ public static class DownloadData
             r = sv?.GetCsvString(daten, page, rm, pm?.Kennzeichen != "0", pm?.Von, pm?.Bis, pm?.Konto, pm?.Betrag);
             break;
           }
+        case "SB200":
+          {
+            var rm = BlazorComponentBaseStatic.ReadFormularTableModel<TableModelBase<SB200TableRowModel>>(s, page, id)?.ReadModel;
+            var sv = sp.GetService(typeof(IPedigreeService)) as IPedigreeService;
+            r = sv?.GetCsvString(daten, page, rm);
+            break;
+          }
+        case "SB300":
+          {
+            var rm = BlazorComponentBaseStatic.ReadFormularTableModel<TableModelBase<SB300TableRowModel>>(s, page, id)?.ReadModel;
+            var sv = sp.GetService(typeof(IPedigreeService)) as IPedigreeService;
+            r = sv?.GetCsvString(daten, page, rm);
+            break;
+          }
         case "SB400":
           {
             var rm = BlazorComponentBaseStatic.ReadFormularTableModel<TableModelBase<SB400TableRowModel>>(s, page, id)?.ReadModel;
-            var pm = BlazorComponentBaseStatic.ReadFormularFormModel<SB400Model>(s, page, id);
             var sv = sp.GetService(typeof(IPedigreeService)) as IPedigreeService;
             r = sv?.GetCsvString(daten, page, rm);
             break;
