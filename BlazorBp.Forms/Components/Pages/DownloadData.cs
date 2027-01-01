@@ -99,6 +99,28 @@ public static class DownloadData
             r = sv?.GetCsvString(daten, page, rm);
             break;
           }
+        case "FZ300":
+          {
+            var rm = BlazorComponentBaseStatic.ReadFormularTableModel<TableModelBase<FZ300TableRowModel>>(s, page, id)?.ReadModel;
+            var sv = sp.GetService(typeof(IPrivateService)) as IPrivateService;
+            r = sv?.GetCsvString(daten, page, rm);
+            break;
+          }
+        case "FZ320":
+          {
+            var rm = BlazorComponentBaseStatic.ReadFormularTableModel<TableModelBase<FZ320TableRowModel>>(s, page, id)?.ReadModel;
+            var sv = sp.GetService(typeof(IPrivateService)) as IPrivateService;
+            r = sv?.GetCsvString(daten, page, rm);
+            break;
+          }
+        case "FZ340":
+          {
+            var rm = BlazorComponentBaseStatic.ReadFormularTableModel<TableModelBase<FZ340TableRowModel>>(s, page, id)?.ReadModel;
+            var pm = BlazorComponentBaseStatic.ReadFormularFormModel<FZ340Model>(s, page, id);
+            var sv = sp.GetService(typeof(IPrivateService)) as IPrivateService;
+            r = sv?.GetCsvString(daten, page, rm, pm?.Autor, pm?.Serie);
+            break;
+          }
         case "FZ700":
           {
             var rm = BlazorComponentBaseStatic.ReadFormularTableModel<TableModelBase<FZ700TableRowModel>>(s, page, id)?.ReadModel;
@@ -178,6 +200,20 @@ public static class DownloadData
         case "WP300":
           {
             var rm = BlazorComponentBaseStatic.ReadFormularTableModel<TableModelBase<WP300TableRowModel>>(s, page, id)?.ReadModel;
+            var sv = sp.GetService(typeof(IStockService)) as IStockService;
+            r = sv?.GetCsvString(daten, page, rm);
+            break;
+          }
+        case "WP400":
+          {
+            var rm = BlazorComponentBaseStatic.ReadFormularTableModel<TableModelBase<WP400TableRowModel>>(s, page, id)?.ReadModel;
+            var sv = sp.GetService(typeof(IStockService)) as IStockService;
+            r = sv?.GetCsvString(daten, page, rm);
+            break;
+          }
+        case "WP500":
+          {
+            var rm = BlazorComponentBaseStatic.ReadFormularTableModel<TableModelBase<WP500TableRowModel>>(s, page, id)?.ReadModel;
             var sv = sp.GetService(typeof(IStockService)) as IStockService;
             r = sv?.GetCsvString(daten, page, rm);
             break;
